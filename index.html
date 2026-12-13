@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>相方さん 個人・親方版｜日報・出面・見積＆締日請求アプリ</title>
+  <meta name="application-name" content="相方さん" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="相方さん" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1F3A52" />
+  <!-- 紺色×金文字「相」正式アプリアイコン内蔵（ホーム画面見分け用） -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231F3A52'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23FBBF24' stroke-width='12'/%3E%3Ctext x='256' y='345' fill='%23FCD34D' font-family='sans-serif' font-size='270' font-weight='bold' text-anchor='middle'%3E%E7%9B%B8%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Meiryo UI', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .doc-tpl-classic { border: 2px solid #1F3A52 !important; }
+    .doc-tpl-modern { border-top: 6px solid #0F172A !important; border-radius: 16px !important; }
+    .doc-tpl-craft { border: 2px double #78350F !important; background-color: #FFFDF9 !important; }
+
+    /* 着せ替えテーマ 4種スタイル定義 */
+    /* 1. ダーク・プロ仕様（黒×ゴールド） */
+    body.theme-dark { background-color: #090D16; color: #F8FAFC; }
+    body.theme-dark #soloHeader { background-color: #0F172A; border-bottom: 1px solid #334155; }
+    body.theme-dark #soloNavBar { background-color: #111827; border-color: #1F2937; color: #CBD5E1; }
+    body.theme-dark main .bg-white,
+    body.theme-dark main .bg-slate-50\/70,
+    body.theme-dark main .bg-slate-50 { background-color: #111827 !important; border-color: #334155 !important; color: #F1F5F9 !important; }
+    body.theme-dark main .text-slate-900,
+    body.theme-dark main .text-slate-800,
+    body.theme-dark main .text-slate-700 { color: #F8FAFC !important; }
+    body.theme-dark main .text-slate-600,
+    body.theme-dark main .text-slate-500 { color: #94A3B8 !important; }
+    body.theme-dark main .text-\[\#1F3A52\] { color: #FBBF24 !important; }
+    body.theme-dark main input:not([type="file"]),
+    body.theme-dark main select,
+    body.theme-dark main textarea { background-color: #1E293B !important; border-color: #475569 !important; color: #F8FAFC !important; }
+    body.theme-dark #soloDocumentSheet,
+    body.theme-dark #soloDocumentSheet * { background-color: #FFFFFF !important; color: #0F172A !important; }
+
+    /* 2. 職人・和モダン（墨黒×木目ベージュ） */
+    body.theme-wafuu { background-color: #F5EFE6; color: #292524; }
+    body.theme-wafuu #soloHeader { background-color: #292524; border-bottom: 2px solid #B45309; }
+    body.theme-wafuu #soloNavBar { background-color: #FAF6F0; border-color: #E7DEC8; }
+    body.theme-wafuu main .bg-white { background-color: #FFFDF9 !important; border-color: #D6C7B2 !important; }
+    body.theme-wafuu main .bg-\[\#1F3A52\] { background-color: #78350F !important; }
+    body.theme-wafuu main .text-\[\#1F3A52\] { color: #78350F !important; }
+
+    /* 3. 現場ハイコントラスト（チャコール×安全オレンジ） */
+    body.theme-safety { background-color: #E5E7EB; color: #111827; }
+    body.theme-safety #soloHeader { background-color: #18181B; border-bottom: 3px solid #F97316; }
+    body.theme-safety #soloNavBar { background-color: #FAFAFA; border-color: #D4D4D8; }
+    body.theme-safety main .bg-\[\#1F3A52\] { background-color: #EA580C !important; }
+    body.theme-safety main .text-\[\#1F3A52\] { color: #C2410C !important; }
+
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .print-only-container { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER（元請けゲートなし・着せ替え対応・開いてすぐ使える個人専用）      -->
+  <!-- ===================================================================== -->
+  <header id="soloHeader" class="no-print bg-[#1F3A52] text-white shadow-sm sticky top-0 z-30 transition-colors">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 border border-amber-300/50 flex items-center justify-center font-extrabold text-lg text-amber-300 shadow-inner shrink-0">
+          相
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight">相方さん <span class="text-amber-300 font-bold text-xs">個人・親方エディション</span></h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">完全自己完結版</span>
+          </div>
+          <p class="text-[11px] text-slate-300 truncate max-w-[240px] sm:max-w-md" id="headerSoloName">屋号・氏名未設定（設定から変更可）</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <select id="soloThemeSelect" onchange="changeSoloTheme(this.value)" title="デザインテーマ着せ替え" class="rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 px-2.5 py-1.5 font-extrabold cursor-pointer">
+          <option value="navy" class="text-slate-900">🎨 紺色プロ（標準）</option>
+          <option value="dark" class="text-slate-900">🖤 ダーク・黒×金</option>
+          <option value="wafuu" class="text-slate-900">🪵 職人・和モダン</option>
+          <option value="safety" class="text-slate-900">🦺 現場オレンジ</option>
+        </select>
+        <button onclick="exportSoloBackupJson()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 font-bold transition flex items-center gap-1">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">バックアップ</span>
+        </button>
+        <button onclick="openModal('soloSettingsModal')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow-xs transition flex items-center gap-1">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          <span>自社・インボイス設定</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3大スッキリメニュー -->
+    <nav id="soloNavBar" class="bg-white text-slate-700 border-b border-slate-200 overflow-x-auto transition-colors">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4 flex items-center gap-1" id="soloNavTabs">
+        <button onclick="switchSoloTab('daily')" id="soloTabBtn-daily" class="px-4 py-2.5 text-xs font-extrabold whitespace-nowrap border-b-2 border-[#1F3A52] text-[#1F3A52] bg-sky-50/50">
+          📅 日報・出面・経費記録
+        </button>
+        <button onclick="switchSoloTab('billing')" id="soloTabBtn-billing" class="px-4 py-2.5 text-xs font-extrabold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-slate-900">
+          🧾 締日請求・御見積書作成
+        </button>
+        <button onclick="switchSoloTab('summary')" id="soloTabBtn-summary" class="px-4 py-2.5 text-xs font-extrabold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-slate-900">
+          📊 月別売上・手残り集計
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5 space-y-5">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: 日報・出面・経費記録 (daily)                                 -->
+    <!-- =================================================================== -->
+    <section id="soloPanel-daily" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- カレンダー -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-3 h-fit">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="changeCalMonth(-1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">◀ 前月</button>
+            <h2 id="calMonthTitle" class="font-extrabold text-sm text-slate-900">2026年12月</h2>
+            <button type="button" onclick="changeCalMonth(1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">翌月 ▶</button>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-500">
+            <div class="text-rose-500">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-sky-600">土</div>
+          </div>
+          <div id="calGridContainer" class="grid grid-cols-7 gap-1 text-xs"></div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">選択中の日付：</span>
+            <strong id="selectedDateLabel" class="text-[#1F3A52] font-mono"></strong>
+          </div>
+        </div>
+
+        <!-- 日報入力フォーム -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="font-bold text-sm text-slate-900">📝 本日の稼働・経費記録（前日コピー・応援先手入力対応）</h3>
+            <button type="button" onclick="copyLastLogToForm()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow-2xs">
+              📋 前日の日報をコピー（3秒入力）
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6">
+              <label class="block font-bold text-slate-700 mb-1">取引先会社（登録選択 または 応援先手入力）</label>
+              <input type="text" id="dlClientInput" list="soloClientDatalist" placeholder="選択または応援先を手入力" oninput="onClientInputAutoRate(this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 font-bold">
+              <datalist id="soloClientDatalist"></datalist>
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block font-bold text-slate-700 mb-1">現場名</label>
+              <input type="text" id="dlSiteInput" placeholder="例：高石市羽衣 山田様邸" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 font-bold">
+            </div>
+
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">人工数</label>
+              <input type="number" step="0.1" id="dlDaysInput" placeholder="1.0" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-right font-extrabold tabular-nums">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">人工単価（円）</label>
+              <input type="number" id="dlRateInput" placeholder="25000" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-right font-bold tabular-nums">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">駐車場代（円）</label>
+              <input type="number" id="dlParkingInput" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-right tabular-nums">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-700 mb-1">立替経費（円）</label>
+              <input type="number" id="dlExpenseInput" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-right tabular-nums">
+            </div>
+
+            <div class="sm:col-span-8">
+              <label class="block font-bold text-slate-700 mb-1">作業内容・立替資材メモ</label>
+              <input type="text" id="dlNoteInput" placeholder="例：床下地・ボード貼り／コインP代・ビス代立替" class="w-full rounded-lg border border-slate-300 px-2.5 py-2">
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block font-bold text-slate-700 mb-1">📷 レシート写真メモ</label>
+              <label class="w-full py-2 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold cursor-pointer flex items-center justify-center gap-1">
+                <span>領収書を添付</span>
+                <input type="file" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <div id="receiptPreviewWrap" class="hidden flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200">
+            <img id="receiptPreviewImg" src="" alt="レシート" class="w-14 h-14 object-cover rounded border">
+            <span class="text-emerald-700 font-bold">✓ レシート写真添付済み</span>
+            <button type="button" onclick="clearReceiptPhoto()" class="ml-auto text-rose-600 font-bold">✕ 削除</button>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <input type="hidden" id="dlEditId" value="">
+            <button type="button" onclick="clearDailyForm()" class="px-3.5 py-2 rounded-lg bg-slate-200 text-slate-800 font-bold">クリア</button>
+            <button type="button" onclick="saveDailyEntry()" class="px-5 py-2.5 rounded-xl bg-[#1F3A52] hover:bg-slate-700 text-white font-extrabold shadow-xs">
+              💾 この日の日報を保存する
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 当月の登録履歴一覧 -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-sm text-slate-900">📋 当月の日報・出面・経費一覧</h3>
+          <span id="monthTotalBanner" class="text-xs font-extrabold text-[#1F3A52] tabular-nums"></span>
+        </div>
+        <div id="dailyHistoryList" class="divide-y divide-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 締日請求・御見積書・御請求書作成 (billing)                   -->
+    <!-- =================================================================== -->
+    <section id="soloPanel-billing" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-xl border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex rounded-lg bg-slate-100 p-1 gap-1 text-xs">
+          <button type="button" onclick="setBillingSubView('closing')" id="billSubBtn-closing" class="px-3.5 py-1.5 rounded-md font-extrabold bg-[#1F3A52] text-white">
+            🏢 取引先マスタ＆締日別請求集計
+          </button>
+          <button type="button" onclick="setBillingSubView('docEditor')" id="billSubBtn-docEditor" class="px-3.5 py-1.5 rounded-md font-extrabold text-slate-600 hover:bg-white">
+            📄 御見積書・御請求書 作成＆PDF出力
+          </button>
+        </div>
+      </div>
+
+      <!-- BILLING SUB 1: 取引先マスタ＆締日別請求集計 -->
+      <div id="billSubView-closing" class="space-y-5">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3 text-xs">
+          <h3 class="font-bold text-sm text-slate-900">🏢 取引先会社の事前登録（締日・標準人工単価）</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <input type="text" id="newClientNameInput" placeholder="取引先会社名（例：株式会社 匠リフォーム工務店）" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 font-bold">
+            </div>
+            <div class="sm:col-span-3">
+              <select id="newClientClosingSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white font-bold">
+                <option value="31">末日締め</option>
+                <option value="20">20日締め</option>
+                <option value="25">25日締め</option>
+                <option value="15">15日締め</option>
+                <option value="10">10日締め</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <input type="number" id="newClientRateInput" placeholder="単価（25000）" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-right font-bold">
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" onclick="addClientMaster()" class="w-full h-full py-2 rounded-lg bg-[#1F3A52] text-white font-extrabold">
+                ＋ 登録
+              </button>
+            </div>
+          </div>
+          <div id="registeredClientsChips" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-slate-900">💰 取引先別・締日別 請求集計＆ワンタップ御請求書発行</h3>
+            <input type="month" id="closingMonthFilter" onchange="renderClosingSummaryCards()" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold">
+          </div>
+          <div id="closingSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- BILLING SUB 2: 御見積書・御請求書 作成＆PDF出力 -->
+      <div id="billSubView-docEditor" class="hidden space-y-5">
+        <div class="no-print bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <select id="docTypeSelect" onchange="renderSoloDocumentSheet()" class="rounded-lg border-2 border-[#1F3A52] px-3 py-1.5 font-extrabold text-sm bg-sky-50 text-slate-900">
+                <option value="invoice">🧾 御請求書として作成・印刷</option>
+                <option value="estimate">📄 御見積書として作成・印刷</option>
+              </select>
+              <select id="docTplSelect" onchange="renderSoloDocumentSheet()" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white text-slate-900">
+                <option value="classic">① 標準トラディショナル（紺枠）</option>
+                <option value="modern">② モダンビジネス（黒ライン）</option>
+                <option value="craft">③ 職人・工務店和風（二重枠）</option>
+              </select>
+              <select id="docDetailModeSelect" onchange="renderSoloDocumentSheet()" class="rounded-lg border border-sky-300 px-2.5 py-1.5 font-extrabold bg-sky-50 text-[#1F3A52]">
+                <option value="with_details">📋 明細あり（詳細一覧）</option>
+                <option value="summary_only">📦 明細なし（一式まとめ）</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openDocTemplateModal()" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold">📋 テンプレ読込</button>
+              <button type="button" onclick="saveCurrentDocAsTemplate()" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-bold">⭐ テンプレ保存</button>
+              <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold">🖨️ 印刷 / PDF保存</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-5">
+              <label class="block font-bold text-slate-600 mb-1">宛先（取引先会社名・お客様名）</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="docClientNameInput" placeholder="例：株式会社 匠リフォーム工務店" oninput="renderSoloDocumentSheet()" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-2 font-bold">
+                <select id="docHonorificSelect" onchange="renderSoloDocumentSheet()" class="w-20 rounded-lg border border-slate-300 px-2 py-2 bg-white font-bold">
+                  <option value="御中">御中</option>
+                  <option value="様">様</option>
+                </select>
+              </div>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block font-bold text-slate-600 mb-1">件名・工事名称</label>
+              <input type="text" id="docSubjectInput" placeholder="例：12月度 工事・常用出面および経費ご請求分" oninput="renderSoloDocumentSheet()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 font-bold">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block font-bold text-slate-600 mb-1">発行日</label>
+              <input type="date" id="docIssueDateInput" oninput="renderSoloDocumentSheet()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2">
+            </div>
+
+            <div class="sm:col-span-5">
+              <label class="block font-bold text-slate-600 mb-1">調整値引き・目標着地金額逆算</label>
+              <div class="flex gap-1.5">
+                <select id="docRoundingSelect" onchange="renderSoloDocumentSheet()" class="flex-1 rounded-lg border border-slate-300 px-2 py-2 bg-white font-bold">
+                  <option value="none">調整値引きなし</option>
+                  <option value="tax_included_1000">税込1,000円未満切捨</option>
+                  <option value="subtotal_1000">税抜1,000円未満切捨</option>
+                  <option value="target_gross">🎯 税込を指定金額に逆算</option>
+                  <option value="target_subtotal">🎯 税抜を指定金額に逆算</option>
+                </select>
+                <input type="number" id="docTargetAmtInput" placeholder="目標額" oninput="renderSoloDocumentSheet()" class="hidden w-28 rounded-lg border-2 border-rose-400 px-2 py-1.5 text-right font-extrabold">
+              </div>
+            </div>
+            <div class="sm:col-span-7">
+              <label class="block font-bold text-slate-600 mb-1">備考欄（支払条件・有効期限など）</label>
+              <input type="text" id="docRemarksInput" placeholder="例：お振込手数料は貴社ご負担にてお願い申し上げます。" oninput="renderSoloDocumentSheet()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2">
+            </div>
+          </div>
+
+          <!-- 明細行エディタ -->
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[720px] text-xs">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                  <th class="py-2 px-2 w-10 text-center">No</th>
+                  <th class="py-2 px-2 w-56">項目・現場名称</th>
+                  <th class="py-2 px-2 w-48">仕様・備考</th>
+                  <th class="py-2 px-2 w-20 text-right">数量</th>
+                  <th class="py-2 px-2 w-16 text-center">単位</th>
+                  <th class="py-2 px-2 w-28 text-right">単価（税抜）</th>
+                  <th class="py-2 px-2 w-28 text-right">金額（税抜）</th>
+                  <th class="py-2 px-2 w-10 text-center">削除</th>
+                </tr>
+              </thead>
+              <tbody id="docItemsTbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+          <button type="button" onclick="addDocItemRow()" class="px-3.5 py-2 rounded-lg bg-[#1F3A52] text-white font-bold">＋ 明細行を追加</button>
+        </div>
+
+        <!-- 印刷・PDFプレビュー本体 -->
+        <div id="soloDocumentSheet" class="print-only-container bg-white p-6 sm:p-8 shadow-lg text-slate-900 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: 月別売上・経費・手残り利益集計 (summary)                     -->
+    <!-- =================================================================== -->
+    <section id="soloPanel-summary" class="hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-[11px] font-bold text-slate-500">選択月の人工・作業売上（税抜）</div>
+          <div id="sumLaborRevenue" class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">¥0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-[11px] font-bold text-slate-500">駐車場代・立替経費 合計</div>
+          <div id="sumExpensesTotal" class="text-xl font-extrabold text-amber-700 tabular-nums mt-1">¥0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-[11px] font-bold text-slate-500">合計請求見込（税込・経費込）</div>
+          <div id="sumGrandTotal" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-1">¥0</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-sm text-slate-900">📊 取引先別・現場別 内訳集計</h3>
+          <input type="month" id="summaryMonthInput" onchange="renderMonthlySummary()" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold">
+        </div>
+        <div id="summaryBreakdownList" class="divide-y divide-slate-200 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS（自社・インボイス3区分・振込口座設定 / テンプレート読込）       -->
+  <!-- ===================================================================== -->
+  <div id="soloSettingsModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto text-slate-900">
+      <div class="px-5 py-4 bg-[#1F3A52] text-white flex items-center justify-between rounded-t-2xl">
+        <h3 class="font-bold text-base">自社・屋号・インボイス・振込口座設定</h3>
+        <button onclick="closeModal('soloSettingsModal')" class="text-white/80 hover:text-white font-bold text-lg">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-600 mb-1">屋号・会社名</label><input type="text" id="setSoloName" placeholder="例：〇〇建築／個人屋号" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-bold"></div>
+          <div><label class="block font-bold text-slate-600 mb-1">代表者・氏名</label><input type="text" id="setSoloRep" placeholder="例：代表 〇〇 〇〇" class="w-full rounded-lg border border-slate-300 px-3 py-2"></div>
+          <div><label class="block font-bold text-slate-600 mb-1">郵便番号</label><input type="text" id="setSoloZip" placeholder="〒592-0001" class="w-full rounded-lg border border-slate-300 px-3 py-2"></div>
+          <div><label class="block font-bold text-slate-600 mb-1">電話番号</label><input type="text" id="setSoloTel" placeholder="090-0000-0000" class="w-full rounded-lg border border-slate-300 px-3 py-2"></div>
+          <div class="sm:col-span-2"><label class="block font-bold text-slate-600 mb-1">住所</label><input type="text" id="setSoloAddr" placeholder="大阪府高石市..." class="w-full rounded-lg border border-slate-300 px-3 py-2"></div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">インボイス・消費税区分</label>
+            <select id="setSoloTaxMode" class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white font-bold">
+              <option value="unregistered_taxable">インボイス登録なし・消費税あり（10%）</option>
+              <option value="registered">インボイス登録済（T番号記載・10%）</option>
+              <option value="exempt">免税事業者（消費税なし）</option>
+            </select>
+          </div>
+          <div><label class="block font-bold text-slate-600 mb-1">インボイス登録番号（登録済の場合）</label><input type="text" id="setSoloInvNo" placeholder="T1234567890123" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono"></div>
+          <div class="sm:col-span-2"><label class="block font-bold text-slate-600 mb-1">お振込先口座（御請求書に表示）</label><textarea id="setSoloBank" rows="2" placeholder="〇〇銀行 〇〇支店 普通 1234567&#10;口座名義：〇〇 〇〇" class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal('soloSettingsModal')" class="px-4 py-2 rounded-lg bg-slate-200 font-bold">キャンセル</button>
+          <button onclick="saveSoloProfile()" class="px-5 py-2 rounded-lg bg-[#1F3A52] text-white font-bold">保存する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="docTemplateModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden text-slate-900">
+      <div class="px-5 py-4 bg-[#1F3A52] text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">📋 保存済みテンプレート読込</h3>
+        <button onclick="closeModal('docTemplateModal')" class="text-white/80 hover:text-white font-bold text-lg">✕</button>
+      </div>
+      <div id="docTemplateListBox" class="p-4 overflow-y-auto space-y-2.5 flex-1 text-xs"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl"></div>
+
+  <script>
+    const STORAGE_KEY = "banto_san_solo_edition_v1";
+
+    let soloState = {
+      theme: "navy",
+      profile: {
+        name: "",
+        rep: "",
+        zip: "",
+        addr: "",
+        tel: "",
+        taxMode: "unregistered_taxable",
+        invoiceNo: "",
+        bankInfo: ""
+      },
+      clients: [
+        { id: "c1", name: "壱翔工務店", closingDay: 31, defaultRate: 25000 }
+      ],
+      logs: [],
+      templates: [
+        {
+          id: "tpl_1",
+          name: "標準常用・応援作業セット",
+          items: [
+            { name: "現場作業人工", spec: "大工・施工手間一式", qty: 1, unit: "人工", unitPrice: 25000 }
+          ]
+        }
+      ],
+      docDraft: {
+        clientName: "",
+        honorific: "御中",
+        subject: "",
+        issueDate: new Date().toISOString().slice(0, 10),
+        roundingRule: "none",
+        targetAmt: 0,
+        remarks: "お振込手数料は貴社ご負担にてお願い申し上げます。",
+        items: [
+          { name: "", spec: "", qty: 1, unit: "式", unitPrice: 0 }
+        ]
+      }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) soloState = { ...soloState, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    function persistSolo() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(soloState)); } catch (e) {}
+    }
+
+    window.changeSoloTheme = (themeName) => {
+      soloState.theme = themeName || "navy";
+      document.body.classList.remove("theme-navy", "theme-dark", "theme-wafuu", "theme-safety");
+      if (soloState.theme !== "navy") {
+        document.body.classList.add("theme-" + soloState.theme);
+      }
+      const sel = document.getElementById("soloThemeSelect");
+      if (sel) sel.value = soloState.theme;
+      persistSolo();
+    };
+
+    const fmtYen = (n) => "¥" + Math.round(Number(n) || 0).toLocaleString("ja-JP");
+    const escHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    window.openModal = (id) => document.getElementById(id)?.classList.remove("hidden");
+    window.closeModal = (id) => document.getElementById(id)?.classList.add("hidden");
+
+    // Tab Navigation
+    let currentTab = "daily";
+    window.switchSoloTab = (tab) => {
+      currentTab = tab;
+      ["daily", "billing", "summary"].forEach(t => {
+        document.getElementById("soloPanel-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("soloTabBtn-" + t).className = t === tab
+          ? "px-4 py-2.5 text-xs font-extrabold whitespace-nowrap border-b-2 border-[#1F3A52] text-[#1F3A52] bg-sky-50/50"
+          : "px-4 py-2.5 text-xs font-extrabold whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-slate-900";
+      });
+      if (tab === "daily") renderDailyView();
+      if (tab === "billing") { renderClosingSummaryCards(); renderDocItemsEditor(); renderSoloDocumentSheet(); }
+      if (tab === "summary") renderMonthlySummary();
+    };
+
+    // Calendar & Daily Logs
+    const nowObj = new Date();
+    let calYear = nowObj.getFullYear();
+    let calMonth = nowObj.getMonth();
+    let selectedDate = nowObj.toISOString().slice(0, 10);
+    let pendingReceipt = "";
+
+    window.changeCalMonth = (delta) => {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderDailyView();
+    };
+
+    window.selectCalDate = (dStr) => {
+      selectedDate = dStr;
+      renderDailyView();
+    };
+
+    window.onClientInputAutoRate = (val) => {
+      const hit = (soloState.clients || []).find(c => c.name === val);
+      if (hit && !document.getElementById("dlRateInput").value) {
+        document.getElementById("dlRateInput").value = hit.defaultRate || "";
+      }
+    };
+
+    window.copyLastLogToForm = () => {
+      const sorted = (soloState.logs || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+      const last = sorted[0];
+      if (!last) return showToast("コピー元の過去日報がまだありません");
+      document.getElementById("dlClientInput").value = last.clientName || "";
+      document.getElementById("dlSiteInput").value = last.siteName || "";
+      document.getElementById("dlDaysInput").value = last.manDays || 1.0;
+      document.getElementById("dlRateInput").value = last.unitPrice || "";
+      document.getElementById("dlParkingInput").value = last.parkingFee || 0;
+      document.getElementById("dlExpenseInput").value = 0;
+      document.getElementById("dlNoteInput").value = last.note || "";
+      showToast("直近の日報内容をコピーしました！");
+    };
+
+    window.handleReceiptUpload = (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingReceipt = e.target.result;
+        document.getElementById("receiptPreviewImg").src = pendingReceipt;
+        document.getElementById("receiptPreviewWrap").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearReceiptPhoto = () => {
+      pendingReceipt = "";
+      document.getElementById("receiptPreviewWrap").classList.add("hidden");
+    };
+
+    window.clearDailyForm = () => {
+      document.getElementById("dlEditId").value = "";
+      document.getElementById("dlClientInput").value = "";
+      document.getElementById("dlSiteInput").value = "";
+      document.getElementById("dlDaysInput").value = "";
+      document.getElementById("dlRateInput").value = "";
+      document.getElementById("dlParkingInput").value = "";
+      document.getElementById("dlExpenseInput").value = "";
+      document.getElementById("dlNoteInput").value = "";
+      clearReceiptPhoto();
+    };
+
+    window.saveDailyEntry = () => {
+      const clientName = document.getElementById("dlClientInput").value.trim() || "応援・その他取引先";
+      const siteName = document.getElementById("dlSiteInput").value.trim() || "現場作業";
+      const manDays = Number(document.getElementById("dlDaysInput").value) || 0;
+      const unitPrice = Number(document.getElementById("dlRateInput").value) || 0;
+      const parkingFee = Number(document.getElementById("dlParkingInput").value) || 0;
+      const otherExpense = Number(document.getElementById("dlExpenseInput").value) || 0;
+      const note = document.getElementById("dlNoteInput").value.trim();
+      const editId = document.getElementById("dlEditId").value;
+
+      if (manDays <= 0 && parkingFee <= 0 && otherExpense <= 0) {
+        return showToast("人工数または経費を入力してください");
+      }
+
+      if (editId) {
+        const idx = soloState.logs.findIndex(x => x.id === editId);
+        if (idx >= 0) {
+          soloState.logs[idx] = {
+            ...soloState.logs[idx], date: selectedDate, clientName, siteName,
+            manDays, unitPrice, parkingFee, otherExpense, note,
+            receiptPhoto: pendingReceipt || soloState.logs[idx].receiptPhoto
+          };
+        }
+      } else {
+        soloState.logs.push({
+          id: "log_" + Date.now(), date: selectedDate, clientName, siteName,
+          manDays, unitPrice, parkingFee, otherExpense, note, receiptPhoto: pendingReceipt
+        });
+      }
+      clearDailyForm();
+      persistSolo();
+      renderDailyView();
+      showToast(`${selectedDate} の日報を保存しました`);
+    };
+
+    window.editDailyEntry = (id) => {
+      const log = soloState.logs.find(x => x.id === id);
+      if (!log) return;
+      selectedDate = log.date;
+      document.getElementById("dlEditId").value = log.id;
+      document.getElementById("dlClientInput").value = log.clientName;
+      document.getElementById("dlSiteInput").value = log.siteName;
+      document.getElementById("dlDaysInput").value = log.manDays;
+      document.getElementById("dlRateInput").value = log.unitPrice;
+      document.getElementById("dlParkingInput").value = log.parkingFee;
+      document.getElementById("dlExpenseInput").value = log.otherExpense;
+      document.getElementById("dlNoteInput").value = log.note;
+      if (log.receiptPhoto) {
+        pendingReceipt = log.receiptPhoto;
+        document.getElementById("receiptPreviewImg").src = log.receiptPhoto;
+        document.getElementById("receiptPreviewWrap").classList.remove("hidden");
+      }
+      renderDailyView();
+    };
+
+    window.deleteDailyEntry = (id) => {
+      soloState.logs = soloState.logs.filter(x => x.id !== id);
+      persistSolo();
+      renderDailyView();
+      showToast("日報を削除しました");
+    };
+
+    function renderDailyView() {
+      document.getElementById("selectedDateLabel").textContent = selectedDate;
+      document.getElementById("calMonthTitle").textContent = `${calYear}年${calMonth + 1}月`;
+      document.getElementById("soloClientDatalist").innerHTML = (soloState.clients || []).map(c => `<option value="${escHtml(c.name)}">`).join("");
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const ymPrefix = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+
+      let html = "";
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${ymPrefix}-${String(d).padStart(2, "0")}`;
+        const dLogs = (soloState.logs || []).filter(l => l.date === dStr);
+        const isSel = dStr === selectedDate;
+        html += `
+          <button type="button" onclick="selectCalDate('${dStr}')" class="p-1.5 rounded-lg border text-center transition ${
+            isSel ? "bg-[#1F3A52] text-white border-[#1F3A52] font-extrabold" : (dLogs.length > 0 ? "bg-emerald-50 border-emerald-300 font-bold text-emerald-950" : "bg-white border-slate-200 hover:bg-slate-50 text-slate-800")
+          }">
+            <div>${d}</div>
+            <div class="text-[9px] h-3">${dLogs.length > 0 ? `●${dLogs.reduce((s, x) => s + Number(x.manDays), 0)}人` : ""}</div>
+          </button>
+        `;
+      }
+      document.getElementById("calGridContainer").innerHTML = html;
+
+      const mLogs = (soloState.logs || []).filter(l => l.date.startsWith(ymPrefix)).sort((a, b) => b.date.localeCompare(a.date));
+      const mTotal = mLogs.reduce((s, l) => s + Math.round(l.manDays * l.unitPrice) + (Number(l.parkingFee) || 0) + (Number(l.otherExpense) || 0), 0);
+      document.getElementById("monthTotalBanner").textContent = `${ymPrefix} 合計見込：${fmtYen(mTotal)}`;
+
+      document.getElementById("dailyHistoryList").innerHTML = mLogs.map(l => {
+        const rowAmt = Math.round(l.manDays * l.unitPrice) + (Number(l.parkingFee) || 0) + (Number(l.otherExpense) || 0);
+        return `
+          <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-bold text-[#1F3A52]">${escHtml(l.date)}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold">${escHtml(l.clientName)}</span>
+                <strong class="text-slate-900">${escHtml(l.siteName)}</strong>
+              </div>
+              <div class="text-slate-600">
+                ${l.manDays}人工 × ${fmtYen(l.unitPrice)} ／ 駐車場代：${fmtYen(l.parkingFee)} ／ 立替経費：${fmtYen(l.otherExpense)}
+                ${l.note ? `（${escHtml(l.note)}）` : ""}
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              ${l.receiptPhoto ? `<img src="${l.receiptPhoto}" class="w-10 h-10 object-cover rounded border">` : ""}
+              <strong class="text-sm font-extrabold tabular-nums">${fmtYen(rowAmt)}</strong>
+              <button onclick="editDailyEntry('${l.id}')" class="px-2.5 py-1 rounded bg-slate-100 text-slate-800 font-bold">修正</button>
+              <button onclick="deleteDailyEntry('${l.id}')" class="text-rose-600 font-bold">削除</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="py-6 text-center text-xs text-slate-500">この月の日報はまだありません。日付を選んで入力してください。</div>`;
+    }
+
+    // Billing & Closing
+    window.setBillingSubView = (v) => {
+      ["closing", "docEditor"].forEach(k => {
+        document.getElementById("billSubView-" + k).classList.toggle("hidden", k !== v);
+        document.getElementById("billSubBtn-" + k).className = k === v
+          ? "px-3.5 py-1.5 rounded-md font-extrabold bg-[#1F3A52] text-white"
+          : "px-3.5 py-1.5 rounded-md font-extrabold text-slate-600 hover:bg-white";
+      });
+      if (v === "closing") renderClosingSummaryCards();
+      if (v === "docEditor") { renderDocItemsEditor(); renderSoloDocumentSheet(); }
+    };
+
+    window.addClientMaster = () => {
+      const name = document.getElementById("newClientNameInput").value.trim();
+      const closingDay = Number(document.getElementById("newClientClosingSelect").value) || 31;
+      const defaultRate = Number(document.getElementById("newClientRateInput").value) || 25000;
+      if (!name) return showToast("取引先会社名を入力してください");
+      soloState.clients.push({ id: "c_" + Date.now(), name, closingDay, defaultRate });
+      document.getElementById("newClientNameInput").value = "";
+      persistSolo();
+      renderClosingSummaryCards();
+      showToast("取引先を登録しました");
+    };
+
+    function renderClosingSummaryCards() {
+      const mFilter = document.getElementById("closingMonthFilter");
+      if (!mFilter.value) mFilter.value = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+      const ym = mFilter.value;
+
+      document.getElementById("registeredClientsChips").innerHTML = (soloState.clients || []).map(c => `
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-800 font-bold text-[11px]">
+          ${escHtml(c.name)}（${c.closingDay >= 31 ? "末日締め" : c.closingDay + "日締め"} / ${fmtYen(c.defaultRate)}）
+        </span>
+      `).join("");
+
+      const names = new Set((soloState.clients || []).map(c => c.name));
+      (soloState.logs || []).filter(l => l.date.startsWith(ym)).forEach(l => names.add(l.clientName));
+
+      const isTaxable = soloState.profile.taxMode !== "exempt";
+
+      document.getElementById("closingSummaryGrid").innerHTML = Array.from(names).map(cName => {
+        const master = (soloState.clients || []).find(c => c.name === cName);
+        const closingLabel = master ? (master.closingDay >= 31 ? "末日締め" : `${master.closingDay}日締め`) : "随時・応援先";
+        const logs = (soloState.logs || []).filter(l => l.date.startsWith(ym) && l.clientName === cName);
+        const days = logs.reduce((s, l) => s + Number(l.manDays), 0);
+        const labor = logs.reduce((s, l) => s + Math.round(l.manDays * l.unitPrice), 0);
+        const exp = logs.reduce((s, l) => s + (Number(l.parkingFee) || 0) + (Number(l.otherExpense) || 0), 0);
+        const sub = labor + exp;
+        const tax = isTaxable ? Math.floor(sub * 0.1) : 0;
+        const gross = sub + tax;
+
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-2.5 text-xs">
+            <div class="flex justify-between items-center">
+              <div>
+                <div class="font-extrabold text-sm text-slate-900">${escHtml(cName)} 御中</div>
+                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-bold text-[11px]">締日：${closingLabel}</span>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] text-slate-500">ご請求合計（${isTaxable ? "税込" : "非課税"}）</div>
+                <div class="text-lg font-extrabold text-[#1F3A52] tabular-nums">${fmtYen(gross)}</div>
+              </div>
+            </div>
+            <div class="border-t border-slate-200 pt-2 text-slate-600">
+              稼働：<strong>${days.toFixed(1)}人工</strong>（人工：${fmtYen(labor)} ／ 駐車場・立替経費：${fmtYen(exp)}）
+            </div>
+            <button type="button" onclick="createInvoiceFromClosing('${escHtml(cName)}', '${ym}')" class="w-full py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold">
+              🧾 この締日の御請求書を作成・PDF出力
+            </button>
+          </div>
+        `;
+      }).join("") || `<div class="text-xs text-slate-500">対象月の日報データがありません。</div>`;
+    }
+
+    window.createInvoiceFromClosing = (clientName, ym) => {
+      const logs = (soloState.logs || []).filter(l => l.date.startsWith(ym) && l.clientName === clientName);
+      if (logs.length === 0) return showToast("対象月の日報記録がありません");
+      const items = [];
+      logs.forEach(l => {
+        if (Number(l.manDays) > 0) {
+          items.push({ name: `${l.date} ${l.siteName}（作業人工）`, spec: l.note || "", qty: l.manDays, unit: "人工", unitPrice: l.unitPrice });
+        }
+        const exp = (Number(l.parkingFee) || 0) + (Number(l.otherExpense) || 0);
+        if (exp > 0) {
+          items.push({ name: `${l.date} ${l.siteName} 駐車場・立替経費`, spec: l.note || "", qty: 1, unit: "式", unitPrice: exp });
+        }
+      });
+      soloState.docDraft = {
+        clientName,
+        honorific: "御中",
+        subject: `${ym}度 工事・常用出面および経費ご請求分`,
+        issueDate: new Date().toISOString().slice(0, 10),
+        roundingRule: "none",
+        targetAmt: 0,
+        remarks: "お振込手数料は貴社ご負担にてお願い申し上げます。",
+        items
+      };
+      document.getElementById("docTypeSelect").value = "invoice";
+      persistSolo();
+      setBillingSubView("docEditor");
+      showToast("締日集計から御請求書を作成しました！");
+    };
+
+    // Document Editor
+    function renderDocItemsEditor() {
+      const d = soloState.docDraft;
+      document.getElementById("docClientNameInput").value = d.clientName || "";
+      document.getElementById("docHonorificSelect").value = d.honorific || "御中";
+      document.getElementById("docSubjectInput").value = d.subject || "";
+      document.getElementById("docIssueDateInput").value = d.issueDate || "";
+      document.getElementById("docRoundingSelect").value = d.roundingRule || "none";
+      document.getElementById("docTargetAmtInput").value = d.targetAmt || "";
+      document.getElementById("docRemarksInput").value = d.remarks || "";
+
+      document.getElementById("docItemsTbody").innerHTML = (d.items || []).map((it, i) => {
+        const amt = Math.round((Number(it.qty) || 0) * (Number(it.unitPrice) || 0));
+        return `
+          <tr>
+            <td class="py-1.5 px-2 text-center">${i + 1}</td>
+            <td class="py-1.5 px-2"><input type="text" value="${escHtml(it.name)}" placeholder="項目・工事内容を入力" oninput="updateDocItem(${i}, 'name', this.value)" class="w-full rounded border border-slate-200 px-2 py-1 font-bold"></td>
+            <td class="py-1.5 px-2"><input type="text" value="${escHtml(it.spec)}" placeholder="仕様・備考" oninput="updateDocItem(${i}, 'spec', this.value)" class="w-full rounded border border-slate-200 px-2 py-1"></td>
+            <td class="py-1.5 px-2"><input type="number" step="0.1" value="${it.qty}" oninput="updateDocItem(${i}, 'qty', Number(this.value))" class="w-full rounded border border-slate-200 px-1.5 py-1 text-right"></td>
+            <td class="py-1.5 px-2"><input type="text" value="${escHtml(it.unit)}" placeholder="式" oninput="updateDocItem(${i}, 'unit', this.value)" class="w-full rounded border border-slate-200 px-1 py-1 text-center"></td>
+            <td class="py-1.5 px-2"><input type="number" value="${it.unitPrice || ""}" placeholder="0" oninput="updateDocItem(${i}, 'unitPrice', Number(this.value))" class="w-full rounded border border-slate-200 px-1.5 py-1 text-right font-bold"></td>
+            <td class="py-1.5 px-2 text-right font-bold tabular-nums">${fmtYen(amt)}</td>
+            <td class="py-1.5 px-2 text-center"><button onclick="removeDocItem(${i})" class="text-rose-600 font-bold">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.updateDocItem = (i, f, v) => {
+      soloState.docDraft.items[i][f] = v;
+      persistSolo();
+      renderDocItemsEditor();
+      renderSoloDocumentSheet();
+    };
+
+    window.addDocItemRow = () => {
+      soloState.docDraft.items.push({ name: "", spec: "", qty: 1, unit: "式", unitPrice: 0 });
+      persistSolo();
+      renderDocItemsEditor();
+      renderSoloDocumentSheet();
+    };
+
+    window.removeDocItem = (i) => {
+      soloState.docDraft.items.splice(i, 1);
+      persistSolo();
+      renderDocItemsEditor();
+      renderSoloDocumentSheet();
+    };
+
+    window.saveCurrentDocAsTemplate = () => {
+      const name = document.getElementById("docSubjectInput").value.trim() || "マイ標準見積セット";
+      soloState.templates.push({ id: "tpl_" + Date.now(), name, items: JSON.parse(JSON.stringify(soloState.docDraft.items)) });
+      persistSolo();
+      showToast(`テンプレート「${name}」を保存しました`);
+    };
+
+    window.openDocTemplateModal = () => {
+      document.getElementById("docTemplateListBox").innerHTML = (soloState.templates || []).map(t => `
+        <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div><strong>${escHtml(t.name)}</strong>（${t.items.length}項目）</div>
+          <button onclick="applyDocTemplate('${t.id}')" class="px-3 py-1.5 rounded-lg bg-[#1F3A52] text-white font-bold">読込</button>
+        </div>
+      `).join("");
+      openModal("docTemplateModal");
+    };
+
+    window.applyDocTemplate = (tid) => {
+      const t = soloState.templates.find(x => x.id === tid);
+      if (!t) return;
+      soloState.docDraft.items = JSON.parse(JSON.stringify(t.items));
+      closeModal("docTemplateModal");
+      renderDocItemsEditor();
+      renderSoloDocumentSheet();
+    };
+
+    window.renderSoloDocumentSheet = () => {
+      const d = soloState.docDraft;
+      d.clientName = document.getElementById("docClientNameInput").value;
+      d.honorific = document.getElementById("docHonorificSelect").value;
+      d.subject = document.getElementById("docSubjectInput").value;
+      d.issueDate = document.getElementById("docIssueDateInput").value;
+      d.roundingRule = document.getElementById("docRoundingSelect").value;
+      d.targetAmt = Number(document.getElementById("docTargetAmtInput").value) || 0;
+      d.remarks = document.getElementById("docRemarksInput").value;
+      persistSolo();
+
+      const isTarget = d.roundingRule === "target_gross" || d.roundingRule === "target_subtotal";
+      document.getElementById("docTargetAmtInput").classList.toggle("hidden", !isTarget);
+
+      let rawSub = 0;
+      (d.items || []).forEach(it => rawSub += Math.round((Number(it.qty) || 0) * (Number(it.unitPrice) || 0)));
+      const isTaxable = soloState.profile.taxMode !== "exempt";
+      let adj = 0;
+      if (d.roundingRule === "subtotal_1000") adj = -(rawSub % 1000);
+      else if (d.roundingRule === "tax_included_1000") {
+        const g = isTaxable ? Math.floor(rawSub * 1.1) : rawSub;
+        const rem = g % 1000;
+        if (rem > 0) {
+          adj = isTaxable ? -Math.ceil(rem / 1.1) : -rem;
+          while (isTaxable && Math.floor((rawSub + adj) * 1.1) > g - rem) adj -= 1;
+        }
+      } else if (d.roundingRule === "target_subtotal" && d.targetAmt > 0) adj = d.targetAmt - rawSub;
+      else if (d.roundingRule === "target_gross" && d.targetAmt > 0) {
+        if (!isTaxable) adj = d.targetAmt - rawSub;
+        else {
+          adj = Math.round(d.targetAmt / 1.1) - rawSub;
+          while (Math.floor((rawSub + adj) * 1.1) > d.targetAmt) adj -= 1;
+          while (Math.floor((rawSub + adj + 1) * 1.1) <= d.targetAmt) adj += 1;
+        }
+      }
+
+      const sub = Math.max(0, rawSub + adj);
+      const tax = isTaxable ? Math.floor(sub * 0.1) : 0;
+      const grand = sub + tax;
+
+      const docType = document.getElementById("docTypeSelect").value;
+      const tpl = document.getElementById("docTplSelect").value;
+      const detailMode = document.getElementById("docDetailModeSelect")?.value || "with_details";
+      const isInv = docType === "invoice";
+      const p = soloState.profile;
+      const taxLine = p.taxMode === "registered"
+        ? `適格請求書登録番号：${escHtml(p.invoiceNo)}`
+        : (p.taxMode === "unregistered_taxable" ? "課税事業者（消費税10%対象）" : "免税事業者（非課税）");
+
+      const tableRowsHtml = detailMode === "summary_only"
+        ? `<tr class="border-b">
+            <td class="p-2 text-center">1</td>
+            <td class="p-2 font-bold">${escHtml(d.subject || (isInv ? "工事・作業代金一式" : "工事御見積一式"))}</td>
+            <td class="p-2 text-slate-600">内訳明細省略（一式請求）</td>
+            <td class="p-2 text-right">1</td>
+            <td class="p-2 text-center">式</td>
+            <td class="p-2 text-right">${fmtYen(rawSub)}</td>
+            <td class="p-2 text-right font-bold">${fmtYen(rawSub)}</td>
+          </tr>`
+        : (d.items || []).map((it, i) => `<tr class="border-b"><td class="p-1.5 text-center">${i + 1}</td><td class="p-1.5 font-bold">${escHtml(it.name)}</td><td class="p-1.5">${escHtml(it.spec)}</td><td class="p-1.5 text-right">${it.qty}</td><td class="p-1.5 text-center">${escHtml(it.unit)}</td><td class="p-1.5 text-right">${fmtYen(it.unitPrice)}</td><td class="p-1.5 text-right font-bold">${fmtYen(Math.round(it.qty * it.unitPrice))}</td></tr>`).join("");
+
+      document.getElementById("soloDocumentSheet").className = `print-only-container bg-white p-6 sm:p-8 shadow-lg text-slate-900 text-xs doc-tpl-${tpl}`;
+      document.getElementById("soloDocumentSheet").innerHTML = `
+        <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4">
+          <div class="space-y-1.5">
+            <div class="text-2xl font-extrabold tracking-widest">${isInv ? "御 請 求 書" : "御 見 積 書"}</div>
+            <div class="text-lg font-extrabold underline">${escHtml(d.clientName || "　　　　")} ${escHtml(d.honorific)}</div>
+            <div class="pt-1">件名：<strong>${escHtml(d.subject)}</strong></div>
+          </div>
+          <div class="text-right space-y-1">
+            <div>発行日：${escHtml(d.issueDate)}</div>
+            <div class="text-sm font-extrabold pt-1">${escHtml(p.name || "屋号未設定")}</div>
+            <div>${escHtml(p.rep)}</div>
+            <div>${escHtml(p.zip)} ${escHtml(p.addr)}</div>
+            <div>TEL：${escHtml(p.tel)}</div>
+            <div class="text-[11px]">${taxLine}</div>
+          </div>
+        </div>
+        <div class="my-4 p-3.5 bg-slate-100 border border-slate-400 flex justify-between items-center font-extrabold">
+          <span>${isInv ? "御請求合計金額" : "御見積合計金額"}（${isTaxable ? "税込" : "非課税"}）</span>
+          <span class="text-2xl tabular-nums">${fmtYen(grand)} -</span>
+        </div>
+        <table class="w-full border-collapse border border-slate-400">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="p-1.5 w-10">No</th>
+              <th class="p-1.5 text-left">項目・内容</th>
+              <th class="p-1.5 text-left">仕様・備考</th>
+              <th class="p-1.5 text-right w-16">数量</th>
+              <th class="p-1.5 w-14">単位</th>
+              <th class="p-1.5 text-right w-24">単価</th>
+              <th class="p-1.5 text-right w-28">金額</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml}
+            ${adj !== 0 ? `<tr class="bg-amber-50 font-bold"><td colspan="6" class="p-1.5 text-right">調整値引き</td><td class="p-1.5 text-right">${fmtYen(adj)}</td></tr>` : ""}
+            <tr class="bg-slate-100 font-bold"><td colspan="6" class="p-1.5 text-right">消費税等（${isTaxable ? "10%" : "非課税"}）</td><td class="p-1.5 text-right">${fmtYen(tax)}</td></tr>
+            <tr class="bg-slate-900 text-white font-extrabold"><td colspan="6" class="p-2 text-right">合計金額</td><td class="p-2 text-right text-sm">${fmtYen(grand)}</td></tr>
+          </tbody>
+        </table>
+        <div class="mt-4 grid grid-cols-12 gap-4">
+          <div class="col-span-${isInv ? "7" : "12"} border border-slate-300 p-3 rounded">
+            <div class="font-bold mb-1">【備考】</div>
+            <div class="whitespace-pre-wrap text-[11px]">${escHtml(d.remarks)}</div>
+          </div>
+          ${isInv ? `<div class="col-span-5 border border-slate-400 bg-slate-50 p-3 rounded"><div class="font-bold mb-1">【お振込先口座】</div><div class="whitespace-pre-wrap text-[11px] font-bold">${escHtml(p.bankInfo)}</div></div>` : ""}
+        </div>
+      `;
+    };
+
+    // Monthly Summary
+    function renderMonthlySummary() {
+      const mInput = document.getElementById("summaryMonthInput");
+      if (!mInput.value) mInput.value = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+      const ym = mInput.value;
+      const logs = (soloState.logs || []).filter(l => l.date.startsWith(ym));
+
+      const labor = logs.reduce((s, l) => s + Math.round(l.manDays * l.unitPrice), 0);
+      const exp = logs.reduce((s, l) => s + (Number(l.parkingFee) || 0) + (Number(l.otherExpense) || 0), 0);
+      const isTaxable = soloState.profile.taxMode !== "exempt";
+      const sub = labor + exp;
+      const grand = sub + (isTaxable ? Math.floor(sub * 0.1) : 0);
+
+      document.getElementById("sumLaborRevenue").textContent = fmtYen(labor);
+      document.getElementById("sumExpensesTotal").textContent = fmtYen(exp);
+      document.getElementById("sumGrandTotal").textContent = fmtYen(grand);
+
+      const byClient = {};
+      logs.forEach(l => {
+        if (!byClient[l.clientName]) byClient[l.clientName] = { days: 0, labor: 0, exp: 0 };
+        byClient[l.clientName].days += Number(l.manDays) || 0;
+        byClient[l.clientName].labor += Math.round(l.manDays * l.unitPrice);
+        byClient[l.clientName].exp += (Number(l.parkingFee) || 0) + (Number(l.otherExpense) || 0);
+      });
+
+      document.getElementById("summaryBreakdownList").innerHTML = Object.entries(byClient).map(([name, d]) => `
+        <div class="py-3 flex justify-between items-center">
+          <div>
+            <div class="font-extrabold text-slate-900">${escHtml(name)}</div>
+            <div class="text-slate-500">稼働：${d.days.toFixed(1)}人工 ／ 駐車場・立替経費：${fmtYen(d.exp)}</div>
+          </div>
+          <div class="font-extrabold text-sm text-[#1F3A52] tabular-nums">${fmtYen(d.labor + d.exp)}（税抜）</div>
+        </div>
+      `).join("") || `<div class="py-6 text-center text-slate-500">この月の稼働データはありません。</div>`;
+    }
+
+    // Profile Settings & Backup
+    function populateSoloProfile() {
+      const p = soloState.profile;
+      document.getElementById("headerSoloName").textContent = p.name || "屋号・氏名未設定（右上の設定から登録できます）";
+      document.getElementById("setSoloName").value = p.name || "";
+      document.getElementById("setSoloRep").value = p.rep || "";
+      document.getElementById("setSoloZip").value = p.zip || "";
+      document.getElementById("setSoloTel").value = p.tel || "";
+      document.getElementById("setSoloAddr").value = p.addr || "";
+      document.getElementById("setSoloTaxMode").value = p.taxMode || "unregistered_taxable";
+      document.getElementById("setSoloInvNo").value = p.invoiceNo || "";
+      document.getElementById("setSoloBank").value = p.bankInfo || "";
+    }
+
+    window.saveSoloProfile = () => {
+      soloState.profile = {
+        name: document.getElementById("setSoloName").value.trim(),
+        rep: document.getElementById("setSoloRep").value.trim(),
+        zip: document.getElementById("setSoloZip").value.trim(),
+        tel: document.getElementById("setSoloTel").value.trim(),
+        addr: document.getElementById("setSoloAddr").value.trim(),
+        taxMode: document.getElementById("setSoloTaxMode").value,
+        invoiceNo: document.getElementById("setSoloInvNo").value.trim(),
+        bankInfo: document.getElementById("setSoloBank").value
+      };
+      persistSolo();
+      populateSoloProfile();
+      closeModal("soloSettingsModal");
+      showToast("自社・インボイス設定を保存しました");
+    };
+
+    window.exportSoloBackupJson = () => {
+      const blob = new Blob([JSON.stringify(soloState, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `相方さんバックアップ_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      changeSoloTheme(soloState.theme || "navy");
+      populateSoloProfile();
+      renderDailyView();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
