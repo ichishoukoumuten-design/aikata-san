@@ -22,52 +22,24 @@
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
     body[data-theme="navy-pro"] {
-      --bg-app: #f1f4f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --primary: #162a4a;
-      --primary-dark: #0c192e;
-      --accent: #c59b27;
-      --accent-soft: #fdf8e7;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #dbe2ec;
+      --bg-app: #f1f4f9; --bg-card: #ffffff; --bg-subtle: #f8fafc;
+      --primary: #162a4a; --primary-dark: #0c192e; --accent: #c59b27;
+      --accent-soft: #fdf8e7; --text-main: #0f172a; --text-muted: #64748b; --border: #dbe2ec;
     }
     body[data-theme="dark-gold"] {
-      --bg-app: #0f1115;
-      --bg-card: #181b22;
-      --bg-subtle: #20242e;
-      --primary: #14171f;
-      --primary-dark: #090b0f;
-      --accent: #eab308;
-      --accent-soft: #292310;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #2d3343;
+      --bg-app: #0f1115; --bg-card: #181b22; --bg-subtle: #20242e;
+      --primary: #14171f; --primary-dark: #090b0f; --accent: #eab308;
+      --accent-soft: #292310; --text-main: #f8fafc; --text-muted: #94a3b8; --border: #2d3343;
     }
     body[data-theme="wa-modern"] {
-      --bg-app: #f4efe6;
-      --bg-card: #fffdf9;
-      --bg-subtle: #f9f5ee;
-      --primary: #2b2623;
-      --primary-dark: #181513;
-      --accent: #a67c52;
-      --accent-soft: #f6efe4;
-      --text-main: #292524;
-      --text-muted: #78716c;
-      --border: #e5ddd0;
+      --bg-app: #f4efe6; --bg-card: #fffdf9; --bg-subtle: #f9f5ee;
+      --primary: #2b2623; --primary-dark: #181513; --accent: #a67c52;
+      --accent-soft: #f6efe4; --text-main: #292524; --text-muted: #78716c; --border: #e5ddd0;
     }
     body[data-theme="high-contrast"] {
-      --bg-app: #18181b;
-      --bg-card: #27272a;
-      --bg-subtle: #323238;
-      --primary: #18181b;
-      --primary-dark: #09090b;
-      --accent: #f97316;
-      --accent-soft: #3b2312;
-      --text-main: #ffffff;
-      --text-muted: #d4d4d8;
-      --border: #52525b;
+      --bg-app: #18181b; --bg-card: #27272a; --bg-subtle: #323238;
+      --primary: #18181b; --primary-dark: #09090b; --accent: #f97316;
+      --accent-soft: #3b2312; --text-main: #ffffff; --text-muted: #d4d4d8; --border: #52525b;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -153,6 +125,31 @@
     .kpi-box { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 11px 12px; }
     .kpi-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
     .kpi-value { font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--text-main); word-break: break-all; }
+
+    /* カレンダーUI */
+    .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .cal-month-title { font-size: 15px; font-weight: 800; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 0; }
+    .cal-dow.sun { color: #dc2626; }
+    .cal-dow.sat { color: #2563eb; }
+    .cal-day {
+      border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 8px;
+      min-height: 54px; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700;
+      color: var(--text-main);
+    }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.sun .cal-num { color: #dc2626; }
+    .cal-day.sat .cal-num { color: #2563eb; }
+    .cal-day.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .cal-day.has-rec { box-shadow: inset 0 -3px 0 var(--primary); }
+    .cal-badge {
+      font-size: 10px; font-weight: 800; background: var(--primary); color: #ffffff;
+      border-radius: 999px; padding: 1px 5px; line-height: 1.3; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
     table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 580px; }
     table.data-table th, table.data-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
@@ -226,13 +223,13 @@
         <option value="wa-modern">🪵 職人・和モダン</option>
         <option value="high-contrast">🦺 現場ハイコントラスト</option>
       </select>
-      <button type="button" class="header-btn accent" onclick="openSettingsModal()">⚙ 自社・インボイス設定</button>
+      <button type="button" class="header-btn accent" onclick="openSettingsModal()">⚙ 取引先・口座・自社設定</button>
       <button type="button" class="header-btn" onclick="exportBackupJson()">💾 バックアップ</button>
     </div>
   </header>
 
   <nav class="nav-tabs" role="tablist">
-    <button type="button" class="nav-tab active" data-tab="daily" onclick="switchTab('daily')">📝 日報・経費入力</button>
+    <button type="button" class="nav-tab active" data-tab="daily" onclick="switchTab('daily')">📝 日報・カレンダー</button>
     <button type="button" class="nav-tab" data-tab="invoice" onclick="switchTab('invoice')">🧾 請求書・A4プレビュー</button>
     <button type="button" class="nav-tab" data-tab="dashboard" onclick="switchTab('dashboard')">📊 月別集計</button>
   </nav>
@@ -246,12 +243,46 @@
     </div>
 
     <section id="tab-daily" class="tab-panel">
+      <!-- カレンダーから日付を押して日報入力 -->
       <div class="card">
-        <h2 class="card-title">📝 日報・人工・現場経費の登録</h2>
+        <h2 class="card-title">
+          <span>📅 カレンダーから日付を選んで日報入力</span>
+          <span style="font-size:12px; color:var(--text-muted);" id="selectedDateBadge">選択中：-</span>
+        </h2>
+        <div class="cal-header">
+          <button type="button" class="btn" onclick="shiftCalendarMonth(-1)">◀ 前月</button>
+          <div class="cal-month-title" id="calMonthTitle">2026年12月</div>
+          <button type="button" class="btn" onclick="shiftCalendarMonth(1)">翌月 ▶</button>
+        </div>
+        <div class="cal-grid" id="calDowRow">
+          <div class="cal-dow sun">日</div>
+          <div class="cal-dow">月</div>
+          <div class="cal-dow">火</div>
+          <div class="cal-dow">水</div>
+          <div class="cal-dow">木</div>
+          <div class="cal-dow">金</div>
+          <div class="cal-dow sat">土</div>
+        </div>
+        <div class="cal-grid" id="calendarGrid" style="margin-top:4px;"></div>
+      </div>
+
+      <!-- 日報・経費入力フォーム -->
+      <div class="card">
+        <h2 class="card-title">
+          <span>📝 日報・人工・現場経費の登録</span>
+          <button type="button" class="btn btn-accent" style="min-height:32px; padding:5px 10px; font-size:12px;" onclick="openSettingsModal('client')">＋ 取引先を事前登録</button>
+        </h2>
         <form id="dailyForm" onsubmit="addDailyRecord(event)">
           <div class="form-grid cols-4">
-            <div class="field"><label for="dDate">日付</label><input type="date" id="dDate" required /></div>
-            <div class="field"><label for="dClient">取引先名（請求先）</label><input type="text" id="dClient" list="clientSuggestions" placeholder="例：〇〇建設" required /><datalist id="clientSuggestions"></datalist></div>
+            <div class="field"><label for="dDate">日付（カレンダー押下で自動反映）</label><input type="date" id="dDate" required onchange="onDailyDateInputChanged()" /></div>
+            <div class="field">
+              <label for="dClient">取引先名（登録済みから選択または手入力）</label>
+              <select id="dClientSelect" onchange="onDailyClientSelectChanged()" style="margin-bottom:4px;">
+                <option value="">-- 事前登録した取引先から選ぶ --</option>
+              </select>
+              <input type="text" id="dClient" list="clientSuggestions" placeholder="例：〇〇建設" required />
+              <datalist id="clientSuggestions"></datalist>
+            </div>
             <div class="field"><label for="dSite">現場名（同じ現場は自動合算）</label><input type="text" id="dSite" list="siteSuggestions" placeholder="例：堺市A邸新築工事" required /><datalist id="siteSuggestions"></datalist></div>
             <div class="field"><label for="dWorkType">作業内容・役職</label><input type="text" id="dWorkType" placeholder="例：木工事・造作" value="工事作業" /></div>
           </div>
@@ -369,10 +400,29 @@
     </section>
   </main>
 
+  <!-- 設定・取引先事前登録・銀行口座モーダル -->
   <div class="modal-backdrop" id="settingsModal" onclick="closeSettingsOnBackdrop(event)">
     <div class="modal-panel">
-      <h2 class="card-title"><span>⚙ 自社・インボイス・振込口座設定</span><button type="button" class="btn btn-danger" onclick="closeSettingsModal()">✕ 閉じる</button></h2>
-      <div class="sub-section-box" style="margin-top:0;">
+      <h2 class="card-title"><span>⚙ 取引先登録・振込口座・自社設定</span><button type="button" class="btn btn-danger" onclick="closeSettingsModal()">✕ 閉じる</button></h2>
+
+      <!-- 取引先の事前登録（取引先マスタ） -->
+      <div class="sub-section-box" id="clientMasterSection" style="margin-top:0;">
+        <h3 class="sub-section-title">🏢 取引先（請求先）の事前登録</h3>
+        <div class="form-grid cols-3">
+          <div class="field"><label for="cmName">会社名・取引先名（必須）</label><input type="text" id="cmName" placeholder="例：〇〇建設株式会社" /></div>
+          <div class="field"><label for="cmDefaultSite">よく行く現場名（任意）</label><input type="text" id="cmDefaultSite" placeholder="例：堺市A邸新築工事" /></div>
+          <div class="field"><label for="cmUnitPrice">既定の人工単価（円）</label><input type="number" step="1" min="0" id="cmUnitPrice" value="22000" /></div>
+        </div>
+        <div class="form-grid cols-2" style="margin-top:8px;">
+          <div class="field"><label for="cmBankSelect">この取引先に使う振込先口座</label><select id="cmBankSelect"></select></div>
+          <div class="field"><label for="cmNote">この取引先の請求書備考（任意）</label><input type="text" id="cmNote" placeholder="例：毎月末締・翌月25日払" /></div>
+        </div>
+        <div class="btn-row"><button type="button" class="btn btn-accent" onclick="addOrUpdateClientMaster()">＋ 取引先を登録・更新</button></div>
+        <div class="bank-list" id="clientMasterList"></div>
+      </div>
+
+      <!-- 自社基本情報 -->
+      <div class="sub-section-box">
         <h3 class="sub-section-title">🏠 自社・インボイス基本情報</h3>
         <div class="form-grid cols-2">
           <div class="field"><label for="setCompany">屋号・会社名</label><input type="text" id="setCompany" placeholder="例：壱翔工務店" /></div>
@@ -384,6 +434,7 @@
         </div>
       </div>
 
+      <!-- 複数銀行口座 -->
       <div class="sub-section-box">
         <h3 class="sub-section-title">🏦 振込先銀行口座の登録（複数登録可）</h3>
         <div class="form-grid cols-3">
@@ -398,17 +449,7 @@
         <div class="bank-list" id="bankListContainer"></div>
       </div>
 
-      <div class="sub-section-box">
-        <h3 class="sub-section-title">🏢 会社（取引先）ごとの振込先口座設定</h3>
-        <div class="form-grid cols-2">
-          <div class="field"><label for="clientAssignSelect">対象会社（取引先）</label><select id="clientAssignSelect" onchange="loadClientAssignForm()"></select></div>
-          <div class="field"><label for="clientAssignBankSelect">この会社に使う振込先口座</label><select id="clientAssignBankSelect"></select></div>
-        </div>
-        <div class="field" style="margin-top:8px;"><label for="clientAssignNote">この会社専用の請求書備考・振込案内（任意）</label><input type="text" id="clientAssignNote" placeholder="例：毎月25日締・翌月末払／振込手数料は貴社ご負担にてお願い申し上げます。" /></div>
-        <div class="btn-row"><button type="button" class="btn" onclick="saveClientAssign()">✓ この会社の振込先設定を保存</button></div>
-      </div>
-
-      <div class="btn-row" style="margin-top:14px;"><button type="button" class="btn btn-primary" onclick="saveSettings()">💾 全体設定を保存</button></div>
+      <div class="btn-row" style="margin-top:14px;"><button type="button" class="btn btn-primary" onclick="saveSettings()">💾 設定を保存して閉じる</button></div>
     </div>
   </div>
 
@@ -418,6 +459,10 @@
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
 
     let records = [];
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth(); // 0-11
+    let selectedDateStr = new Date().toISOString().slice(0, 10);
+
     let settings = {
       company: "壱翔工務店",
       owner: "",
@@ -427,6 +472,7 @@
       regNo: "",
       defaultBankId: "",
       bankAccounts: [],
+      clientMaster: [], // [{ name, defaultSite, unitPrice, bankId, note }]
       clientBankMap: {}
     };
 
@@ -452,6 +498,26 @@
       return (head + [line1, line2, line3].filter(Boolean).join(" / ")).trim();
     }
 
+    function syncClientMasterAndMap() {
+      if (!Array.isArray(settings.clientMaster)) settings.clientMaster = [];
+      if (!settings.clientBankMap || typeof settings.clientBankMap !== "object") settings.clientBankMap = {};
+      Object.keys(settings.clientBankMap).forEach((name) => {
+        if (!settings.clientMaster.some((c) => c.name === name)) {
+          const cfg = settings.clientBankMap[name] || {};
+          settings.clientMaster.push({
+            name,
+            defaultSite: "",
+            unitPrice: 22000,
+            bankId: cfg.bankId || "",
+            note: cfg.note || ""
+          });
+        }
+      });
+      settings.clientMaster.forEach((c) => {
+        settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" };
+      });
+    }
+
     function loadState() {
       try {
         const rawRec = localStorage.getItem(STORAGE_KEY_RECORDS);
@@ -465,20 +531,30 @@
             ...settings,
             ...parsed,
             bankAccounts: Array.isArray(parsed.bankAccounts) ? parsed.bankAccounts : [],
+            clientMaster: Array.isArray(parsed.clientMaster) ? parsed.clientMaster : [],
             clientBankMap: parsed.clientBankMap && typeof parsed.clientBankMap === "object" ? parsed.clientBankMap : {}
           };
         }
       } catch (e) {}
+      syncClientMasterAndMap();
+
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || "navy-pro";
       applyTheme(savedTheme, false);
+
       const today = new Date().toISOString().slice(0, 10);
+      selectedDateStr = today;
+      calViewYear = Number(today.slice(0, 4));
+      calViewMonth = Number(today.slice(5, 7)) - 1;
       document.getElementById("dDate").value = today;
       document.getElementById("invStartDate").value = today.slice(0, 7) + "-01";
       document.getElementById("invEndDate").value = today;
     }
 
     function saveRecords() { localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records)); }
-    function persistSettingsOnly() { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings)); }
+    function persistSettingsOnly() {
+      syncClientMasterAndMap();
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+    }
 
     function applyTheme(theme, persist = true) {
       document.body.setAttribute("data-theme", theme);
@@ -504,14 +580,125 @@
         fitA4PreviewScale();
       } else if (tabName === "dashboard") {
         renderDashboard();
+      } else if (tabName === "daily") {
+        renderCalendar();
+      }
+    }
+
+    function shiftCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear -= 1;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear += 1;
+      }
+      renderCalendar();
+    }
+
+    function selectCalendarDay(ymd) {
+      selectedDateStr = ymd;
+      document.getElementById("dDate").value = ymd;
+      renderCalendar();
+      const formEl = document.getElementById("dailyForm");
+      if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function onDailyDateInputChanged() {
+      const val = document.getElementById("dDate").value;
+      if (val) {
+        selectedDateStr = val;
+        calViewYear = Number(val.slice(0, 4));
+        calViewMonth = Number(val.slice(5, 7)) - 1;
+        renderCalendar();
+      }
+    }
+
+    function renderCalendar() {
+      const titleEl = document.getElementById("calMonthTitle");
+      const gridEl = document.getElementById("calendarGrid");
+      const badgeEl = document.getElementById("selectedDateBadge");
+      if (!titleEl || !gridEl) return;
+
+      titleEl.textContent = calViewYear + "年" + (calViewMonth + 1) + "月";
+      if (badgeEl) badgeEl.textContent = "選択中：" + (selectedDateStr || "-");
+
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+      const dayManMap = new Map();
+      records.forEach((r) => {
+        if (!r.date) return;
+        const prev = dayManMap.get(r.date) || 0;
+        dayManMap.set(r.date, Number((prev + (Number(r.manDays) || 0)).toFixed(1)));
+      });
+
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) {
+        cells.push('<div class="cal-day empty"></div>');
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(calViewMonth + 1).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        const ymd = calViewYear + "-" + mm + "-" + dd;
+        const dow = (firstDay + d - 1) % 7;
+        const dowCls = dow === 0 ? "sun" : (dow === 6 ? "sat" : "");
+        const selCls = ymd === selectedDateStr ? " selected" : "";
+        const manSum = dayManMap.get(ymd) || 0;
+        const hasRecCls = manSum > 0 ? " has-rec" : "";
+        const badgeHtml = manSum > 0 ? '<span class="cal-badge">' + manSum + '人</span>' : '<span style="font-size:10px; color:var(--text-muted);">-</span>';
+
+        cells.push(
+          '<button type="button" class="cal-day ' + dowCls + selCls + hasRecCls + '" onclick="selectCalendarDay(\'' + ymd + '\')">' +
+            '<span class="cal-num">' + d + '</span>' +
+            badgeHtml +
+          '</button>'
+        );
+      }
+      gridEl.innerHTML = cells.join("");
+    }
+
+    function refreshDailyClientSelect() {
+      const sel = document.getElementById("dClientSelect");
+      if (!sel) return;
+      const currentClient = document.getElementById("dClient").value.trim();
+      const opts = ['<option value="">-- 事前登録した取引先から選ぶ --</option>'].concat(
+        settings.clientMaster.map((c) => {
+          const priceTxt = c.unitPrice ? "（単価 " + Number(c.unitPrice).toLocaleString("ja-JP") + "円）" : "";
+          return '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(c.name + priceTxt) + '</option>';
+        })
+      );
+      sel.innerHTML = opts.join("");
+      if (currentClient && settings.clientMaster.some((c) => c.name === currentClient)) {
+        sel.value = currentClient;
+      } else {
+        sel.value = "";
+      }
+    }
+
+    function onDailyClientSelectChanged() {
+      const sel = document.getElementById("dClientSelect");
+      const chosenName = sel.value;
+      if (!chosenName) return;
+      document.getElementById("dClient").value = chosenName;
+      const master = settings.clientMaster.find((c) => c.name === chosenName);
+      if (master) {
+        if (master.defaultSite && !document.getElementById("dSite").value.trim()) {
+          document.getElementById("dSite").value = master.defaultSite;
+        }
+        if (Number(master.unitPrice) > 0) {
+          document.getElementById("dUnitPrice").value = Number(master.unitPrice);
+        }
       }
     }
 
     function addDailyRecord(e) {
       e.preventDefault();
+      const dateVal = document.getElementById("dDate").value;
       const rec = {
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date: document.getElementById("dDate").value,
+        date: dateVal,
         client: document.getElementById("dClient").value.trim(),
         site: document.getElementById("dSite").value.trim(),
         workType: document.getElementById("dWorkType").value.trim() || "工事作業",
@@ -523,6 +710,7 @@
         misc: parseFloat(document.getElementById("dMisc").value) || 0,
         memo: document.getElementById("dMemo").value.trim()
       };
+      selectedDateStr = dateVal;
       records.unshift(rec);
       saveRecords();
       renderAll();
@@ -563,10 +751,8 @@
       let workDays = 0, labor = 0, travel = 0, materialMisc = 0;
       records.forEach((r) => {
         if ((r.date || "").startsWith(currentMonth)) {
-          const md = Number(r.manDays) || 0;
-          const up = Number(r.unitPrice) || 0;
-          workDays += md;
-          labor += md * up;
+          const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
+          workDays += md; labor += md * up;
           travel += (Number(r.parking) || 0) + (Number(r.highway) || 0);
           materialMisc += (Number(r.material) || 0) + (Number(r.misc) || 0);
         }
@@ -578,8 +764,8 @@
     }
 
     function renderSuggestions() {
-      const clients = [...new Set(records.map((r) => r.client).filter(Boolean))];
-      const sites = [...new Set(records.map((r) => r.site).filter(Boolean))];
+      const clients = [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client)].filter(Boolean))];
+      const sites = [...new Set([...settings.clientMaster.map((c) => c.defaultSite), ...records.map((r) => r.site)].filter(Boolean))];
       document.getElementById("clientSuggestions").innerHTML = clients.map((c) => '<option value="' + escapeHtml(c) + '"></option>').join("");
       document.getElementById("siteSuggestions").innerHTML = sites.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join("");
     }
@@ -588,7 +774,7 @@
       const tbody = document.getElementById("dailyTableBody");
       document.getElementById("recordCountLabel").textContent = records.length + "件";
       if (records.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:18px;">日報データがありません。上のフォームから入力してください。</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:18px;">日報データがありません。カレンダーの日付や上のフォームから入力してください。</td></tr>';
         return;
       }
       tbody.innerHTML = records.map((r) => {
@@ -600,9 +786,10 @@
     }
 
     function getAllClients() {
+      const fromMaster = settings.clientMaster.map((c) => c.name).filter(Boolean);
       const fromRec = records.map((r) => r.client).filter(Boolean);
       const fromMap = Object.keys(settings.clientBankMap || {}).filter(Boolean);
-      return [...new Set([...fromRec, ...fromMap])];
+      return [...new Set([...fromMaster, ...fromRec, ...fromMap])];
     }
 
     function refreshClientDropdown() {
@@ -619,33 +806,32 @@
 
     function refreshBankDropdowns() {
       const invBankSel = document.getElementById("invBankSelect");
-      const assignBankSel = document.getElementById("clientAssignBankSelect");
-      const optionsHtml = ['<option value="">（口座を指定しない・手入力備考のみ）</option>', ...settings.bankAccounts.map((b) => {
-        const title = b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber;
-        return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(title) + '</option>';
-      })].join("");
-      if (invBankSel) {
-        const prev = invBankSel.value;
-        invBankSel.innerHTML = optionsHtml;
-        if (prev && settings.bankAccounts.some((b) => b.id === prev)) invBankSel.value = prev;
-      }
-      if (assignBankSel) {
-        const prevAssign = assignBankSel.value;
-        assignBankSel.innerHTML = optionsHtml;
-        if (prevAssign && settings.bankAccounts.some((b) => b.id === prevAssign)) assignBankSel.value = prevAssign;
-      }
+      const cmBankSel = document.getElementById("cmBankSelect");
+      const optionsHtml = ['<option value="">（口座を指定しない・手入力備考のみ）</option>'].concat(
+        settings.bankAccounts.map((b) => {
+          const title = b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber;
+          return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(title) + '</option>';
+        })
+      ).join("");
+      [invBankSel, cmBankSel].forEach((el) => {
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = optionsHtml;
+        if (prev && settings.bankAccounts.some((b) => b.id === prev)) el.value = prev;
+      });
     }
 
     function applyClientDefaultBankToInvoice() {
       const client = document.getElementById("invClientSelect").value;
       const invBankSel = document.getElementById("invBankSelect");
       const remarksEl = document.getElementById("invRemarks");
-      const clientCfg = client ? settings.clientBankMap[client] : null;
-      const targetBankId = (clientCfg && clientCfg.bankId) || settings.defaultBankId || "";
+      const masterObj = client ? settings.clientMaster.find((c) => c.name === client) : null;
+      const mapCfg = client ? settings.clientBankMap[client] : null;
+      const targetBankId = (masterObj && masterObj.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || "";
       if (invBankSel) invBankSel.value = targetBankId;
       const bankObj = settings.bankAccounts.find((b) => b.id === targetBankId);
       const bankStr = formatBankText(bankObj);
-      const customNote = (clientCfg && clientCfg.note) || "お振込手数料は貴社ご負担にてお願い申し上げます。";
+      const customNote = (masterObj && masterObj.note) || (mapCfg && mapCfg.note) || "お振込手数料は貴社ご負担にてお願い申し上げます。";
       remarksEl.value = [bankStr ? "【お振込先】\n" + bankStr : "", customNote].filter(Boolean).join("\n\n");
     }
 
@@ -656,7 +842,8 @@
       const bankObj = settings.bankAccounts.find((b) => b.id === bankId);
       const bankStr = formatBankText(bankObj);
       const client = document.getElementById("invClientSelect").value;
-      const customNote = (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || "お振込手数料は貴社ご負担にてお願い申し上げます。";
+      const masterObj = client ? settings.clientMaster.find((c) => c.name === client) : null;
+      const customNote = (masterObj && masterObj.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || "お振込手数料は貴社ご負担にてお願い申し上げます。";
       document.getElementById("invRemarks").value = [bankStr ? "【お振込先】\n" + bankStr : "", customNote].filter(Boolean).join("\n\n");
       renderInvoice();
     }
@@ -780,6 +967,54 @@
       }).join("");
     }
 
+    function renderClientMasterList() {
+      const el = document.getElementById("clientMasterList");
+      if (!el) return;
+      if (!settings.clientMaster.length) {
+        el.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">事前登録された取引先はまだありません。上のフォームから追加できます。</div>';
+        return;
+      }
+      el.innerHTML = settings.clientMaster.map((c) => {
+        const bankObj = settings.bankAccounts.find((b) => b.id === c.bankId);
+        const bankLabel = bankObj ? (bankObj.label || (bankObj.bankName + " " + bankObj.bankBranch)) : "未指定";
+        return '<div class="bank-card"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(c.name) + '</span><span class="bank-badge">単価 ' + formatYen(c.unitPrice || 22000) + '</span></div><div style="color:var(--text-muted); margin-top:2px;">現場：' + escapeHtml(c.defaultSite || "未指定") + ' / 口座：' + escapeHtml(bankLabel) + '</div>' + (c.note ? '<div style="color:var(--text-muted);">備考：' + escapeHtml(c.note) + '</div>' : '') + '</div><div class="btn-row" style="margin-top:0;"><button type="button" class="btn-danger" onclick="deleteClientMaster(\'' + escapeHtml(c.name).replace(/'/g, "\\'") + '\')">削除</button></div></div>';
+      }).join("");
+    }
+
+    function addOrUpdateClientMaster() {
+      const name = document.getElementById("cmName").value.trim();
+      if (!name) { alert("会社名・取引先名を入力してください。"); return; }
+      const defaultSite = document.getElementById("cmDefaultSite").value.trim();
+      const unitPrice = parseFloat(document.getElementById("cmUnitPrice").value) || 22000;
+      const bankId = document.getElementById("cmBankSelect").value;
+      const note = document.getElementById("cmNote").value.trim();
+
+      const idx = settings.clientMaster.findIndex((c) => c.name === name);
+      const entry = { name, defaultSite, unitPrice, bankId, note };
+      if (idx >= 0) settings.clientMaster[idx] = entry;
+      else settings.clientMaster.push(entry);
+
+      persistSettingsOnly();
+      renderClientMasterList();
+      refreshDailyClientSelect();
+      refreshClientDropdown();
+      renderSuggestions();
+
+      document.getElementById("cmName").value = "";
+      document.getElementById("cmDefaultSite").value = "";
+      document.getElementById("cmNote").value = "";
+    }
+
+    function deleteClientMaster(name) {
+      settings.clientMaster = settings.clientMaster.filter((c) => c.name !== name);
+      if (settings.clientBankMap && settings.clientBankMap[name]) delete settings.clientBankMap[name];
+      persistSettingsOnly();
+      renderClientMasterList();
+      refreshDailyClientSelect();
+      refreshClientDropdown();
+      renderSuggestions();
+    }
+
     function renderBankList() {
       const container = document.getElementById("bankListContainer");
       if (!container) return;
@@ -819,60 +1054,34 @@
     function deleteBankAccount(id) {
       settings.bankAccounts = settings.bankAccounts.filter((b) => b.id !== id);
       if (settings.defaultBankId === id) settings.defaultBankId = settings.bankAccounts[0] ? settings.bankAccounts[0].id : "";
+      settings.clientMaster.forEach((c) => { if (c.bankId === id) c.bankId = ""; });
       Object.keys(settings.clientBankMap || {}).forEach((clientName) => {
         if (settings.clientBankMap[clientName].bankId === id) settings.clientBankMap[clientName].bankId = "";
       });
       persistSettingsOnly();
       renderBankList();
+      renderClientMasterList();
       refreshBankDropdowns();
     }
 
-    function refreshClientAssignDropdown() {
-      const sel = document.getElementById("clientAssignSelect");
-      if (!sel) return;
-      const clients = getAllClients();
-      if (clients.length === 0) { sel.innerHTML = '<option value="">（先に日報等で取引先を登録してください）</option>'; return; }
-      const prev = sel.value;
-      sel.innerHTML = clients.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
-      if (prev && clients.includes(prev)) sel.value = prev;
-      loadClientAssignForm();
-    }
-
-    function loadClientAssignForm() {
-      const client = document.getElementById("clientAssignSelect").value;
-      const bankSel = document.getElementById("clientAssignBankSelect");
-      const noteEl = document.getElementById("clientAssignNote");
-      if (!client) { if (bankSel) bankSel.value = ""; if (noteEl) noteEl.value = ""; return; }
-      const cfg = settings.clientBankMap[client] || { bankId: "", note: "" };
-      if (bankSel) bankSel.value = cfg.bankId || "";
-      if (noteEl) noteEl.value = cfg.note || "";
-    }
-
-    function saveClientAssign() {
-      const client = document.getElementById("clientAssignSelect").value;
-      if (!client) { alert("対象の会社（取引先）を選択してください。"); return; }
-      const bankId = document.getElementById("clientAssignBankSelect").value;
-      const note = document.getElementById("clientAssignNote").value.trim();
-      settings.clientBankMap[client] = { bankId, note };
-      persistSettingsOnly();
-      if (document.getElementById("invClientSelect").value === client) {
-        applyClientDefaultBankToInvoice();
-        renderInvoice();
-      }
-      alert(client + " の振込先設定を保存しました。");
-    }
-
-    function openSettingsModal() {
+    function openSettingsModal(focusSection) {
       document.getElementById("setCompany").value = settings.company || "";
       document.getElementById("setOwner").value = settings.owner || "";
       document.getElementById("setZip").value = settings.zip || "";
       document.getElementById("setAddress").value = settings.address || "";
       document.getElementById("setTel").value = settings.tel || "";
       document.getElementById("setRegNo").value = settings.regNo || "";
-      renderBankList();
       refreshBankDropdowns();
-      refreshClientAssignDropdown();
+      renderClientMasterList();
+      renderBankList();
       document.getElementById("settingsModal").classList.add("open");
+      if (focusSection === "client") {
+        setTimeout(() => {
+          const sec = document.getElementById("clientMasterSection");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("cmName").focus();
+        }, 60);
+      }
     }
 
     function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
@@ -886,6 +1095,8 @@
       settings.tel = document.getElementById("setTel").value.trim();
       settings.regNo = document.getElementById("setRegNo").value.trim();
       persistSettingsOnly();
+      refreshDailyClientSelect();
+      refreshClientDropdown();
       refreshBankDropdowns();
       applyClientDefaultBankToInvoice();
       closeSettingsModal();
@@ -905,7 +1116,9 @@
 
     function renderAll() {
       renderKPIs();
+      renderCalendar();
       renderSuggestions();
+      refreshDailyClientSelect();
       renderDailyTable();
       refreshClientDropdown();
       refreshBankDropdowns();
