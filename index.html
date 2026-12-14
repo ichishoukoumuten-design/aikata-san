@@ -94,6 +94,7 @@
       border-bottom: 2px solid var(--accent-soft); display: flex; align-items: center;
       justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
+    .title-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
     @media (min-width: 680px) {
       .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
@@ -116,6 +117,10 @@
     }
     .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .btn-accent { background: var(--accent); color: #111827; border-color: var(--accent); }
+    .btn-quick {
+      background: var(--accent-soft); color: var(--primary); border: 1px solid var(--accent);
+      padding: 5px 10px; min-height: 32px; font-size: 12px; font-weight: 800;
+    }
     .btn-danger {
       background: transparent; color: var(--danger); border-color: rgba(185,28,28,0.35);
       padding: 5px 9px; min-height: 30px; font-size: 12px;
@@ -270,7 +275,10 @@
       <div class="card">
         <h2 class="card-title">
           <span>📝 日報・人工・現場経費の登録</span>
-          <button type="button" class="btn btn-accent" style="min-height:32px; padding:5px 10px; font-size:12px;" onclick="openSettingsModal('client')">＋ 取引先を事前登録</button>
+          <div class="title-actions">
+            <button type="button" class="btn btn-quick" onclick="applyPreviousDayRecord()">⚡ 前日と同じ</button>
+            <button type="button" class="btn btn-accent" style="min-height:32px; padding:5px 10px; font-size:12px;" onclick="openSettingsModal('client')">＋ 取引先を事前登録</button>
+          </div>
         </h2>
         <form id="dailyForm" onsubmit="addDailyRecord(event)">
           <div class="form-grid cols-4">
@@ -299,6 +307,7 @@
           </div>
           <div class="btn-row">
             <button type="submit" class="btn btn-primary">＋ 日報を追加保存</button>
+            <button type="button" class="btn btn-quick" onclick="applyPreviousDayRecord()">⚡ 前日と同じ</button>
             <button type="button" class="btn" onclick="loadSampleData()">🧪 サンプルデータを入れる</button>
             <button type="button" class="btn btn-danger" onclick="clearAllRecords()">全データ削除</button>
           </div>
@@ -400,12 +409,10 @@
     </section>
   </main>
 
-  <!-- 設定・取引先事前登録・銀行口座モーダル -->
   <div class="modal-backdrop" id="settingsModal" onclick="closeSettingsOnBackdrop(event)">
     <div class="modal-panel">
       <h2 class="card-title"><span>⚙ 取引先登録・振込口座・自社設定</span><button type="button" class="btn btn-danger" onclick="closeSettingsModal()">✕ 閉じる</button></h2>
 
-      <!-- 取引先の事前登録（取引先マスタ） -->
       <div class="sub-section-box" id="clientMasterSection" style="margin-top:0;">
         <h3 class="sub-section-title">🏢 取引先（請求先）の事前登録</h3>
         <div class="form-grid cols-3">
@@ -421,7 +428,6 @@
         <div class="bank-list" id="clientMasterList"></div>
       </div>
 
-      <!-- 自社基本情報 -->
       <div class="sub-section-box">
         <h3 class="sub-section-title">🏠 自社・インボイス基本情報</h3>
         <div class="form-grid cols-2">
@@ -434,7 +440,6 @@
         </div>
       </div>
 
-      <!-- 複数銀行口座 -->
       <div class="sub-section-box">
         <h3 class="sub-section-title">🏦 振込先銀行口座の登録（複数登録可）</h3>
         <div class="form-grid cols-3">
@@ -460,7 +465,7 @@
 
     let records = [];
     let calViewYear = new Date().getFullYear();
-    let calViewMonth = new Date().getMonth(); // 0-11
+    let calViewMonth = new Date().getMonth();
     let selectedDateStr = new Date().toISOString().slice(0, 10);
 
     let settings = {
@@ -472,7 +477,7 @@
       regNo: "",
       defaultBankId: "",
       bankAccounts: [],
-      clientMaster: [], // [{ name, defaultSite, unitPrice, bankId, note }]
+      clientMaster: [],
       clientBankMap: {}
     };
 
@@ -657,6 +662,36 @@
         );
       }
       gridEl.innerHTML = cells.join("");
+    }
+
+    function applyPreviousDayRecord() {
+      if (!records.length) {
+        alert("コピー元となる過去の日報データがありません。");
+        return;
+      }
+      const targetDate = document.getElementById("dDate").value || selectedDateStr || "";
+      const sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const prevRec = targetDate
+        ? (sorted.find((r) => (r.date || "") < targetDate) || sorted[0])
+        : sorted[0];
+
+      if (!prevRec) {
+        alert("コピー元となる過去の日報データがありません。");
+        return;
+      }
+
+      document.getElementById("dClient").value = prevRec.client || "";
+      document.getElementById("dSite").value = prevRec.site || "";
+      document.getElementById("dWorkType").value = prevRec.workType || "工事作業";
+      document.getElementById("dManDays").value = Number(prevRec.manDays) || 1.0;
+      document.getElementById("dUnitPrice").value = Number(prevRec.unitPrice) || 22000;
+      document.getElementById("dParking").value = "0";
+      document.getElementById("dHighway").value = "0";
+      document.getElementById("dMaterial").value = "0";
+      document.getElementById("dMisc").value = "0";
+      document.getElementById("dMemo").value = "";
+
+      refreshDailyClientSelect();
     }
 
     function refreshDailyClientSelect() {
