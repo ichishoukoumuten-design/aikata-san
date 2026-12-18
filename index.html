@@ -84,7 +84,7 @@
     .cal-day.has-rec { box-shadow: inset 0 -3px 0 var(--primary); }
     .cal-badge { font-size: 10px; font-weight: 800; background: var(--primary); color: #ffffff; border-radius: 999px; padding: 1px 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 580px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
     table.data-table th, table.data-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     table.data-table th { background: var(--bg-subtle); font-weight: 700; color: var(--text-muted); font-size: 12px; }
     .num { text-align: right !important; font-variant-numeric: tabular-nums; }
@@ -110,6 +110,7 @@
     .doc-company-name { font-size: 12pt; font-weight: 800; color: #162a4a; }
     .doc-total-box { background: #f8fafc; border: 1.5px solid #162a4a; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
     .doc-total-amount { font-size: 16pt; font-weight: 800; color: #162a4a; }
+    .sheet-site-banner { background: #f1f5f9; border-left: 4px solid #162a4a; padding: 6px 10px; font-weight: 800; font-size: 10.5pt; margin-bottom: 10px; display: flex; justify-content: space-between; }
     table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt; }
     table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 5px 7px; }
     table.doc-table th { background: #162a4a; color: #ffffff; font-weight: 700; text-align: center; }
@@ -279,29 +280,28 @@
         </div>
         <label class="check-row">
           <input type="checkbox" id="invAttachMaterials" checked onchange="renderInvoice()" />
-          <span>材料立替明細（別紙・2枚目）を添付し、請求書に「材料費（立替・別紙明細参照）」として合算する</span>
+          <span>材料立替明細（別紙）を添付し、請求書に「材料費（立替・別紙明細参照）」として合算する</span>
         </label>
         <div class="field" style="margin-bottom:10px;"><label for="invRemarks">備考・振込先案内</label><textarea id="invRemarks" oninput="renderInvoice()"></textarea></div>
         <div class="btn-row"><button type="button" class="btn btn-accent" onclick="printInvoiceSheet()">🖨 A4縦で印刷 / PDF保存（請求書＋別紙）</button></div>
       </div>
 
-      <!-- 材料立替明細（別紙）の入力・一覧 -->
+      <!-- 材料立替明細（別紙）の入力・一覧（購入日なし） -->
       <div class="card no-print">
         <h2 class="card-title">
-          <span>📦 材料立替明細（別紙・品名ごとの登録）</span>
+          <span>📦 材料立替明細（別紙・現場ごとに自動並び替え＆ページ分割）</span>
           <span style="font-size:12px; color:var(--text-muted);" id="matCountLabel">0件</span>
         </h2>
         <form id="materialForm" onsubmit="addMaterialItem(event)">
-          <div class="form-grid cols-4">
+          <div class="form-grid cols-3">
             <div class="field"><label for="mName">品名・型番</label><input type="text" id="mName" placeholder="例：バイオラン養生テープ 緑" required /></div>
-            <div class="field"><label for="mSite">現場名（任意）</label><input type="text" id="mSite" list="siteSuggestions" placeholder="例：〇〇邸" /></div>
-            <div class="field"><label for="mUnitPrice">単価（税抜・円）</label><input type="number" step="1" min="0" id="mUnitPrice" value="0" required /></div>
-            <div class="field"><label for="mQty">数量</label><input type="number" step="0.1" min="0" id="mQty" value="1" required /></div>
+            <div class="field"><label for="mSite">現場名（出力時に現場順で自動整理）</label><input type="text" id="mSite" list="siteSuggestions" placeholder="例：プラネスーペリアグラン大津瀬田" /></div>
+            <div class="field"><label for="mNote">備考（任意）</label><input type="text" id="mNote" placeholder="例：ホームセンター立替" /></div>
           </div>
           <div class="form-grid cols-3" style="margin-top:8px;">
+            <div class="field"><label for="mUnitPrice">単価（税抜・円）</label><input type="number" step="1" min="0" id="mUnitPrice" value="0" required /></div>
+            <div class="field"><label for="mQty">数量</label><input type="number" step="0.1" min="0" id="mQty" value="1" required /></div>
             <div class="field"><label for="mUnit">単位</label><input type="text" id="mUnit" value="個" /></div>
-            <div class="field"><label for="mDate">購入日</label><input type="date" id="mDate" /></div>
-            <div class="field"><label for="mNote">備考</label><input type="text" id="mNote" placeholder="例：ホームセンター立替" /></div>
           </div>
           <div class="btn-row">
             <button type="submit" class="btn btn-primary">＋ 立替材料を追加</button>
@@ -310,15 +310,15 @@
         </form>
         <div class="table-wrap" style="margin-top:10px;">
           <table class="data-table">
-            <thead><tr><th>日付</th><th>品名</th><th>現場</th><th class="num">単価</th><th class="num">数量</th><th>単位</th><th class="num">金額</th><th>操作</th></tr></thead>
+            <thead><tr><th>現場名</th><th>品名・型番</th><th class="num">単価</th><th class="num">数量</th><th>単位</th><th class="num">金額</th><th>操作</th></tr></thead>
             <tbody id="materialTableBody"></tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <h2 class="card-title no-print"><span>📄 A4縦 請求書＋別紙プレビュー</span><span style="font-size:12px; color:var(--text-muted);">印刷時は1枚目：請求書 / 2枚目：材料立替明細書</span></h2>
-        <div class="preview-stack">
+        <h2 class="card-title no-print"><span>📄 A4縦 請求書＋別紙プレビュー</span><span style="font-size:12px; color:var(--text-muted);" id="sheetPagesHint">1枚目：請求書</span></h2>
+        <div class="preview-stack" id="previewStack">
           <div class="preview-outer">
             <div class="preview-scaler" id="previewScaler">
               <div class="a4-sheet frame-double" id="a4Sheet">
@@ -348,30 +348,7 @@
               </div>
             </div>
           </div>
-
-          <div class="preview-outer page-break" id="materialSheetWrap">
-            <div class="preview-scaler" id="matPreviewScaler">
-              <div class="a4-sheet frame-simple" id="matSheet">
-                <div class="doc-header">
-                  <div>
-                    <h2 class="doc-title" style="font-size:17pt;">材料立替明細書（別紙）</h2>
-                    <div class="doc-client" id="matDocClientName">御請求先 様</div>
-                    <div style="font-size:9pt; color:#475569; margin-top:6px;" id="matDocPeriodText">対象期間：全期間</div>
-                  </div>
-                  <div class="doc-company" id="matDocCompanyBlock"></div>
-                </div>
-                <table class="doc-table">
-                  <thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">現場名</th><th style="width:13%;">単価</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額</th></tr></thead>
-                  <tbody id="matDocLineItems"></tbody>
-                </table>
-                <table class="doc-summary">
-                  <tr><th>材料小計（税抜）</th><td class="num" id="matDocSubtotal">¥0</td></tr>
-                  <tr><th>消費税（10%）</th><td class="num" id="matDocTax">¥0</td></tr>
-                  <tr><th style="background:#162a4a; color:#fff;">材料立替合計（税込）</th><td class="num" style="font-weight:800;" id="matDocTotal">¥0</td></tr>
-                </table>
-              </div>
-            </div>
-          </div>
+          <div id="materialPagesContainer" class="preview-stack"></div>
         </div>
       </div>
     </section>
@@ -445,6 +422,7 @@
     const STORAGE_KEY_MATERIALS = "aikata_san_materials_v1";
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
+    const ROWS_PER_MATERIAL_PAGE = 16;
 
     let records = [], materialItems = [], editingClientOriginalName = "";
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), selectedDateStr = new Date().toISOString().slice(0, 10);
@@ -496,7 +474,7 @@
       applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "navy-pro", false);
       const today = new Date().toISOString().slice(0, 10);
       selectedDateStr = today; calViewYear = Number(today.slice(0, 4)); calViewMonth = Number(today.slice(5, 7)) - 1;
-      document.getElementById("dDate").value = today; document.getElementById("mDate").value = today;
+      document.getElementById("dDate").value = today;
       document.getElementById("invRefMonth").value = today.slice(0, 7);
       document.getElementById("invStartDate").value = today.slice(0, 7) + "-01"; document.getElementById("invEndDate").value = today;
     }
@@ -585,9 +563,8 @@
       materialItems.unshift({
         id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
         client,
-        date: document.getElementById("mDate").value || new Date().toISOString().slice(0, 10),
         name: document.getElementById("mName").value.trim(),
-        site: document.getElementById("mSite").value.trim(),
+        site: (document.getElementById("mSite").value || "").trim() || "現場未指定",
         unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0,
         qty: parseFloat(document.getElementById("mQty").value) || 0,
         unit: document.getElementById("mUnit").value.trim() || "個",
@@ -601,29 +578,39 @@
     function deleteMaterialItem(id) { materialItems = materialItems.filter((m) => m.id !== id); saveMaterials(); renderMaterialTable(); renderInvoice(); }
 
     function loadSampleMaterials() {
-      const client = document.getElementById("invClientSelect").value || "株式会社hp-style ホームパートナー";
-      const d = document.getElementById("invEndDate").value || new Date().toISOString().slice(0, 10);
+      const client = document.getElementById("invClientSelect").value || "";
       materialItems = [
-        { id: "m1", client, date: d, name: "バイオラン 養生テープ 緑", site: "", unitPrice: 350, qty: 12, unit: "個", note: "" },
-        { id: "m2", client, date: d, name: "ガラ袋 #70", site: "", unitPrice: 60, qty: 75, unit: "枚", note: "" },
-        { id: "m3", client, date: d, name: "石膏ボード 9.5mm", site: "", unitPrice: 591, qty: 3, unit: "枚", note: "" },
-        { id: "m4", client, date: d, name: "ロール連結ビス 28mm", site: "", unitPrice: 3230, qty: 1, unit: "箱", note: "" },
+        { id: "m1", client, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" },
+        { id: "m2", client, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" },
+        { id: "m3", client, site: "甲子園第3コーポラス204", name: "石膏ボード 9.5mm", unitPrice: 591, qty: 3, unit: "枚", note: "" },
+        { id: "m4", client, site: "甲子園第3コーポラス204", name: "ロール連結ビス 28mm", unitPrice: 3230, qty: 1, unit: "箱", note: "" },
         ...materialItems
       ];
       saveMaterials(); renderMaterialTable(); renderInvoice();
     }
 
     function getFilteredMaterialsForInvoice() {
-      const client = document.getElementById("invClientSelect").value, start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
-      return materialItems.filter((m) => (!client || !m.client || m.client === client) && (!start || m.date >= start) && (!end || m.date <= end));
+      const client = document.getElementById("invClientSelect").value;
+      return materialItems.filter((m) => !client || !m.client || m.client === client);
+    }
+
+    function groupMaterialsBySiteSorted(list) {
+      const map = new Map();
+      list.forEach((m) => {
+        const site = (m.site || "現場未指定").trim() || "現場未指定";
+        if (!map.has(site)) map.set(site, []);
+        map.get(site).push(m);
+      });
+      return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja"));
     }
 
     function renderMaterialTable() {
       const tbody = document.getElementById("materialTableBody"); if (!tbody) return;
       const list = getFilteredMaterialsForInvoice();
       document.getElementById("matCountLabel").textContent = list.length + "件";
-      if (!list.length) { tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:14px;">この期間の材料立替明細はありません。</td></tr>'; return; }
-      tbody.innerHTML = list.map((m) => '<tr><td>' + escapeHtml(m.date) + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td>' + escapeHtml(m.site || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></td></tr>').join("");
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">立替材料の登録はありません。</td></tr>'; return; }
+      const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja"));
+      tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></td></tr>').join("");
     }
 
     function loadSampleData() {
@@ -646,7 +633,7 @@
 
     function renderSuggestions() {
       const clients = [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client)].filter(Boolean))];
-      const sites = [...new Set([...settings.clientMaster.map((c) => c.defaultSite), ...records.map((r) => r.site)].filter(Boolean))];
+      const sites = [...new Set([...settings.clientMaster.map((c) => c.defaultSite), ...records.map((r) => r.site), ...materialItems.map((m) => m.site)].filter(Boolean))];
       document.getElementById("clientSuggestions").innerHTML = clients.map((c) => '<option value="' + escapeHtml(c) + '"></option>').join("");
       document.getElementById("siteSuggestions").innerHTML = sites.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join("");
     }
@@ -714,7 +701,7 @@
       if (detailMode === "summary") return { subtotal, rows: [{ type: "site", name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: subtotal, amount: subtotal, note: "" }] };
 
       const rows = [];
-      const sites = [...siteMap.values()];
+      const sites = [...siteMap.values()].sort((a, b) => a.name.localeCompare(b.name, "ja"));
       if (detailMode === "grouped") {
         sites.forEach((s) => { if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" }); });
         if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" });
@@ -730,12 +717,41 @@
           if (idx < sites.length - 1) rows.push({ type: "spacer" });
         });
       }
-      if (attachMaterials && matSubtotal > 0) {
-        rows.push({ type: "sub", name: "材料費（立替・別紙明細参照）", qty: 1, unit: "式", unitPrice: matSubtotal, amount: matSubtotal, note: "別紙参照" });
-      } else if (!attachMaterials && mSum > 0 && detailMode === "grouped") {
-        rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
-      }
+      if (attachMaterials && matSubtotal > 0) rows.push({ type: "sub", name: "材料費（立替・別紙明細参照）", qty: 1, unit: "式", unitPrice: matSubtotal, amount: matSubtotal, note: "別紙参照" });
+      else if (!attachMaterials && mSum > 0 && detailMode === "grouped") rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
       return { subtotal, rows };
+    }
+
+    function buildMaterialPages(groupedSites, client, periodText, companyHtml) {
+      const pages = [];
+      groupedSites.forEach(([siteName, items]) => {
+        const siteSubtotal = items.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
+        const siteTax = Math.floor(siteSubtotal * 0.1);
+        const siteTotal = siteSubtotal + siteTax;
+        const chunks = [];
+        for (let i = 0; i < items.length; i += ROWS_PER_MATERIAL_PAGE) chunks.push(items.slice(i, i + ROWS_PER_MATERIAL_PAGE));
+        chunks.forEach((chunk, cIdx) => {
+          const pageLabel = chunks.length > 1 ? "（" + (cIdx + 1) + "/" + chunks.length + "）" : "";
+          const rowsHtml = chunk.map((m) => '<tr><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.note || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>').join("");
+          const isLastChunk = cIdx === chunks.length - 1;
+          const summaryHtml = isLastChunk
+            ? '<table class="doc-summary"><tr><th>現場小計（税抜）</th><td class="num">' + formatYen(siteSubtotal) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(siteTax) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">現場合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(siteTotal) + '</td></tr></table>'
+            : '<div style="text-align:right; font-size:9pt; color:#64748b;">次ページへ続きます…</div>';
+          pages.push(
+            '<div class="preview-outer page-break">' +
+              '<div class="preview-scaler mat-scaler">' +
+                '<div class="a4-sheet frame-simple mat-sheet">' +
+                  '<div class="doc-header"><div><h2 class="doc-title" style="font-size:17pt;">材料立替明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:9pt; color:#475569; margin-top:6px;">' + escapeHtml(periodText) + '</div></div><div class="doc-company">' + companyHtml + '</div></div>' +
+                  '<div class="sheet-site-banner"><span>現場：' + escapeHtml(siteName) + '</span><span>' + escapeHtml(pageLabel) + '</span></div>' +
+                  '<table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+                  summaryHtml +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        });
+      });
+      return pages;
     }
 
     function renderInvoice() {
@@ -743,14 +759,14 @@
       const detailMode = document.getElementById("invDetailMode").value, frameStyle = document.getElementById("invFrameStyle").value;
       const subject = document.getElementById("invSubject").value.trim() || "工事請負代金", remarks = document.getElementById("invRemarks").value;
       const attachMaterials = document.getElementById("invAttachMaterials").checked;
+      const periodText = "対象期間：" + (start || "指定なし") + " 〜 " + (end || "指定なし");
 
       const matList = getFilteredMaterialsForInvoice();
       const matSubtotal = matList.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
-      const matTax = Math.floor(matSubtotal * 0.1), matGrandTotal = matSubtotal + matTax;
 
       document.getElementById("a4Sheet").className = "a4-sheet " + frameStyle;
       document.getElementById("docClientName").textContent = client + " 御中";
-      document.getElementById("docPeriodText").textContent = "対象期間：" + (start || "指定なし") + " 〜 " + (end || "指定なし");
+      document.getElementById("docPeriodText").textContent = periodText;
       document.getElementById("docSubjectText").textContent = "件名：" + subject;
       const companyHtml = [
         settings.company ? '<div class="doc-company-name">' + escapeHtml(settings.company) + '</div>' : "", settings.owner ? '<div>代表：' + escapeHtml(settings.owner) + '</div>' : "",
@@ -771,21 +787,26 @@
       document.getElementById("docSummaryTotal").textContent = formatYen(grandTotal); document.getElementById("docGrandTotal").textContent = formatYen(grandTotal);
       document.getElementById("docRemarksBox").textContent = remarks || "";
 
-      const matWrap = document.getElementById("materialSheetWrap");
-      matWrap.style.display = attachMaterials ? "flex" : "none";
-      if (attachMaterials) {
-        document.getElementById("matDocClientName").textContent = client + " 御中";
-        document.getElementById("matDocPeriodText").textContent = "対象期間：" + (start || "指定なし") + " 〜 " + (end || "指定なし");
-        document.getElementById("matDocCompanyBlock").innerHTML = companyHtml;
-        document.getElementById("matDocLineItems").innerHTML = matList.length ? matList.map((m) => '<tr><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.site || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>').join("") : '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">立替材料の登録がありません。</td></tr>';
-        document.getElementById("matDocSubtotal").textContent = formatYen(matSubtotal); document.getElementById("matDocTax").textContent = formatYen(matTax); document.getElementById("matDocTotal").textContent = formatYen(matGrandTotal);
+      const matPagesContainer = document.getElementById("materialPagesContainer");
+      if (attachMaterials && matList.length) {
+        const groupedSites = groupMaterialsBySiteSorted(matList);
+        const pages = buildMaterialPages(groupedSites, client, periodText, companyHtml);
+        matPagesContainer.innerHTML = pages.join("");
+        document.getElementById("sheetPagesHint").textContent = "全" + (1 + pages.length) + "枚（請求書＋別紙" + pages.length + "枚）";
+      } else {
+        matPagesContainer.innerHTML = "";
+        document.getElementById("sheetPagesHint").textContent = "1枚目：請求書";
       }
       fitA4PreviewScale();
     }
 
     function fitA4PreviewScale() {
-      [["previewScaler", "a4Sheet"], ["matPreviewScaler", "matSheet"]].forEach(([sId, shId]) => {
-        const scaler = document.getElementById(sId), sheet = document.getElementById(shId); if (!scaler || !sheet) return;
+      const pairs = [[document.getElementById("previewScaler"), document.getElementById("a4Sheet")]];
+      document.querySelectorAll("#materialPagesContainer .preview-outer").forEach((outer) => {
+        pairs.push([outer.querySelector(".mat-scaler"), outer.querySelector(".mat-sheet")]);
+      });
+      pairs.forEach(([scaler, sheet]) => {
+        if (!scaler || !sheet) return;
         const avail = scaler.clientWidth || window.innerWidth - 48, sheetPx = 794;
         if (avail < sheetPx) { const scale = Math.max(0.35, avail / sheetPx); sheet.style.transform = "scale(" + scale + ")"; sheet.style.marginBottom = "-" + ((1 - scale) * sheet.scrollHeight) + "px"; }
         else { sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; }
@@ -793,7 +814,7 @@
     }
 
     function printInvoiceSheet() {
-      const sheets = ["a4Sheet", "matSheet"].map((id) => ({ el: document.getElementById(id), t: document.getElementById(id).style.transform, m: document.getElementById(id).style.marginBottom }));
+      const sheets = [...document.querySelectorAll(".a4-sheet")].map((el) => ({ el, t: el.style.transform, m: el.style.marginBottom }));
       sheets.forEach((s) => { s.el.style.transform = "none"; s.el.style.marginBottom = "0px"; });
       window.print();
       setTimeout(() => sheets.forEach((s) => { s.el.style.transform = s.t; s.el.style.marginBottom = s.m; }), 400);
