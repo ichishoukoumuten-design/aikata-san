@@ -109,8 +109,11 @@
     .doc-total-box { background: #f8fafc; border: 1.5px solid #162a4a; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
     .doc-total-amount { font-size: 16pt; font-weight: 800; color: #162a4a; }
     table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt; }
-    table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+    table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 5px 7px; }
     table.doc-table th { background: #162a4a; color: #ffffff; font-weight: 700; text-align: center; }
+    table.doc-table tr.spacer-row td { height: 14px; background: #f8fafc; }
+    table.doc-table tr.site-row td { font-weight: 700; background: #ffffff; }
+    table.doc-table tr.sub-row td { color: #334155; }
     .doc-summary { width: 260px; margin-left: auto; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 12px; }
     .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 5px 8px; }
     .doc-summary th { background: #f1f5f9; text-align: left; width: 55%; }
@@ -252,7 +255,8 @@
           <div class="field">
             <label for="invDetailMode">明細表示モード</label>
             <select id="invDetailMode" onchange="renderInvoice()">
-              <option value="grouped">📋 明細あり（現場ごと合算＋駐車場・高速・材料・諸経費）</option>
+              <option value="site-breakdown">🏗 現場別（各現場ごとに経費・交通費を内訳表示）</option>
+              <option value="grouped">📋 現場ごと合算＋末尾に経費まとめ</option>
               <option value="summary">📦 明細なし（期間工事一式まとめ表示）</option>
             </select>
           </div>
@@ -292,7 +296,7 @@
                 <div class="doc-total-amount" id="docGrandTotal">¥0</div>
               </div>
               <table class="doc-table">
-                <thead><tr><th style="width:38%;">品名・現場名・経費項目</th><th style="width:13%;">数量</th><th style="width:12%;">単位</th><th style="width:17%;">単価</th><th style="width:20%;">金額</th></tr></thead>
+                <thead><tr><th style="width:36%;">品名・現場名・経費項目</th><th style="width:11%;">数量</th><th style="width:10%;">単位</th><th style="width:15%;">単価</th><th style="width:16%;">金額</th><th style="width:12%;">備考</th></tr></thead>
                 <tbody id="docLineItems"></tbody>
               </table>
               <table class="doc-summary">
@@ -632,25 +636,76 @@
       return records.filter((r) => (!client || r.client === client) && (!start || r.date >= start) && (!end || r.date <= end));
     }
 
-    function buildInvoiceLineItems(filtered, detailMode, subjectText) {
-      if (!filtered.length) return [];
-      let pSum = 0, hSum = 0, mSum = 0, miscSum = 0, lSum = 0; const siteMap = new Map();
+    function buildInvoiceRows(filtered, detailMode, subjectText) {
+      if (!filtered.length) return { rows: [], subtotal: 0 };
+      let pSum = 0, hSum = 0, mSum = 0, miscSum = 0, lSum = 0;
+      const siteMap = new Map();
+
       filtered.forEach((r) => {
+        const siteName = (r.site || "現場名未入力").trim();
         const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
-        pSum += Number(r.parking) || 0; hSum += Number(r.highway) || 0; mSum += Number(r.material) || 0; miscSum += Number(r.misc) || 0; lSum += md * up;
-        if (md > 0 || up > 0) {
-          const siteName = (r.site || "現場名未入力").trim(), key = siteName + "__" + up;
-          if (!siteMap.has(key)) siteMap.set(key, { name: siteName, qty: 0, unit: "人工", unitPrice: up, amount: 0 });
-          const entry = siteMap.get(key); entry.qty = Number((entry.qty + md).toFixed(2)); entry.amount += md * up;
+        const p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
+        pSum += p; hSum += h; mSum += m; miscSum += misc; lSum += md * up;
+
+        if (!siteMap.has(siteName)) {
+          siteMap.set(siteName, { name: siteName, manDays: 0, laborAmount: 0, unitPrice: up, parking: 0, highway: 0, material: 0, misc: 0 });
+        }
+        const entry = siteMap.get(siteName);
+        entry.manDays = Number((entry.manDays + md).toFixed(2));
+        entry.laborAmount += md * up;
+        if (up > 0) entry.unitPrice = up;
+        entry.parking += p;
+        entry.highway += h;
+        entry.material += m;
+        entry.misc += misc;
+      });
+
+      const subtotal = lSum + pSum + hSum + mSum + miscSum;
+
+      if (detailMode === "summary") {
+        return {
+          subtotal,
+          rows: [{ type: "site", name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: subtotal, amount: subtotal, note: "" }]
+        };
+      }
+
+      if (detailMode === "grouped") {
+        const rows = [];
+        siteMap.forEach((s) => {
+          if (s.laborAmount > 0 || s.manDays > 0) {
+            rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" });
+          }
+        });
+        if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" });
+        if (hSum > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: hSum, amount: hSum, note: "" });
+        if (mSum > 0) rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
+        if (miscSum > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: miscSum, amount: miscSum, note: "" });
+        return { subtotal, rows };
+      }
+
+      // site-breakdown: 各現場ごとに労務・経費・交通費を並べる（IMG_2311.png 風）
+      const rows = [];
+      const sites = [...siteMap.values()];
+      sites.forEach((s, idx) => {
+        if (s.laborAmount > 0 || s.manDays > 0) {
+          rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" });
+        }
+        const travel = s.parking + s.highway;
+        if (s.misc > 0) {
+          rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: s.misc, amount: s.misc, note: "" });
+        }
+        if (s.material > 0) {
+          rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: s.material, amount: s.material, note: "" });
+        }
+        if (travel > 0) {
+          const tNote = [s.parking > 0 ? "駐車場" : "", s.highway > 0 ? "高速" : ""].filter(Boolean).join("+");
+          rows.push({ type: "sub", name: "交通費", qty: 1, unit: "式", unitPrice: travel, amount: travel, note: tNote });
+        }
+        if (idx < sites.length - 1) {
+          rows.push({ type: "spacer" });
         }
       });
-      if (detailMode === "summary") { const totalAll = lSum + pSum + hSum + mSum + miscSum; return [{ name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: totalAll, amount: totalAll }]; }
-      const items = [...siteMap.values()];
-      if (pSum > 0) items.push({ name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum });
-      if (hSum > 0) items.push({ name: "高速代", qty: 1, unit: "式", unitPrice: hSum, amount: hSum });
-      if (mSum > 0) items.push({ name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum });
-      if (miscSum > 0) items.push({ name: "諸経費", qty: 1, unit: "式", unitPrice: miscSum, amount: miscSum });
-      return items;
+      return { subtotal, rows };
     }
 
     function renderInvoice() {
@@ -666,9 +721,20 @@
         (settings.zip || settings.address) ? '<div>' + escapeHtml(settings.zip) + ' ' + escapeHtml(settings.address) + '</div>' : "",
         settings.tel ? '<div>TEL：' + escapeHtml(settings.tel) + '</div>' : "", settings.regNo ? '<div>登録番号：' + escapeHtml(settings.regNo) + '</div>' : ""
       ].join("");
-      const lineItems = buildInvoiceLineItems(getFilteredRecordsForInvoice(), detailMode, subject);
-      document.getElementById("docLineItems").innerHTML = lineItems.length ? lineItems.map((item) => '<tr><td>' + escapeHtml(item.name) + '</td><td class="num">' + item.qty + '</td><td style="text-align:center;">' + escapeHtml(item.unit) + '</td><td class="num">' + formatYen(item.unitPrice) + '</td><td class="num">' + formatYen(item.amount) + '</td></tr>').join("") : '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:16px;">指定条件に該当する日報データがありません。</td></tr>';
-      const subtotal = lineItems.reduce((acc, it) => acc + (Number(it.amount) || 0), 0), tax = Math.floor(subtotal * 0.1), grandTotal = subtotal + tax;
+
+      const built = buildInvoiceRows(getFilteredRecordsForInvoice(), detailMode, subject);
+      const tbody = document.getElementById("docLineItems");
+      if (!built.rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">指定条件に該当する日報データがありません。</td></tr>';
+      } else {
+        tbody.innerHTML = built.rows.map((r) => {
+          if (r.type === "spacer") return '<tr class="spacer-row"><td colspan="6"></td></tr>';
+          const cls = r.type === "site" ? "site-row" : "sub-row";
+          return '<tr class="' + cls + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8.5pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>';
+        }).join("");
+      }
+
+      const subtotal = built.subtotal, tax = Math.floor(subtotal * 0.1), grandTotal = subtotal + tax;
       document.getElementById("docSubtotal").textContent = formatYen(subtotal); document.getElementById("docTax").textContent = formatYen(tax);
       document.getElementById("docSummaryTotal").textContent = formatYen(grandTotal); document.getElementById("docGrandTotal").textContent = formatYen(grandTotal);
       document.getElementById("docRemarksBox").textContent = remarks || ""; fitA4PreviewScale();
@@ -703,39 +769,28 @@
       const banner = document.getElementById("clientEditBanner"), submitBtn = document.getElementById("cmSubmitBtn"), cancelBtn = document.getElementById("cmCancelBtn");
       if (editingClientOriginalName) {
         banner.style.display = "block";
-        banner.textContent = "編集中：" + editingClientOriginalName + "（変更して「＋ 取引先を登録・更新」を押すと保存されます）";
-        submitBtn.textContent = "✓ 編集内容を保存";
-        cancelBtn.style.display = "inline-flex";
+        banner.textContent = "編集中：" + editingClientOriginalName + "（変更して「✓ 編集内容を保存」を押すと保存されます）";
+        submitBtn.textContent = "✓ 編集内容を保存"; cancelBtn.style.display = "inline-flex";
       } else {
-        banner.style.display = "none";
-        submitBtn.textContent = "＋ 取引先を登録・更新";
-        cancelBtn.style.display = "none";
+        banner.style.display = "none"; submitBtn.textContent = "＋ 取引先を登録・更新"; cancelBtn.style.display = "none";
       }
     }
 
     function editClientMaster(name) {
       const c = settings.clientMaster.find((item) => item.name === name); if (!c) return;
       editingClientOriginalName = c.name;
-      document.getElementById("cmName").value = c.name || "";
-      document.getElementById("cmDefaultSite").value = c.defaultSite || "";
-      document.getElementById("cmUnitPrice").value = Number(c.unitPrice) || 22000;
-      document.getElementById("cmClosingDay").value = String(c.closingDay || 31);
-      document.getElementById("cmPaymentTerms").value = c.paymentTerms || "翌月末払い";
-      document.getElementById("cmBankSelect").value = c.bankId || "";
-      document.getElementById("cmNote").value = c.note || "";
-      updateClientEditUi();
-      document.getElementById("clientMasterSection").scrollIntoView({ behavior: "smooth", block: "start" });
-      document.getElementById("cmName").focus();
+      document.getElementById("cmName").value = c.name || ""; document.getElementById("cmDefaultSite").value = c.defaultSite || "";
+      document.getElementById("cmUnitPrice").value = Number(c.unitPrice) || 22000; document.getElementById("cmClosingDay").value = String(c.closingDay || 31);
+      document.getElementById("cmPaymentTerms").value = c.paymentTerms || "翌月末払い"; document.getElementById("cmBankSelect").value = c.bankId || "";
+      document.getElementById("cmNote").value = c.note || ""; updateClientEditUi();
+      document.getElementById("clientMasterSection").scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("cmName").focus();
     }
 
     function cancelClientEdit() {
       editingClientOriginalName = "";
       ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = "");
-      document.getElementById("cmUnitPrice").value = "25000";
-      document.getElementById("cmClosingDay").value = "20";
-      document.getElementById("cmPaymentTerms").value = "翌月末払い";
-      document.getElementById("cmBankSelect").value = "";
-      updateClientEditUi();
+      document.getElementById("cmUnitPrice").value = "25000"; document.getElementById("cmClosingDay").value = "20";
+      document.getElementById("cmPaymentTerms").value = "翌月末払い"; document.getElementById("cmBankSelect").value = ""; updateClientEditUi();
     }
 
     function renderClientMasterList() {
