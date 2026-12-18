@@ -57,6 +57,7 @@
     .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
     .field input, .field select, .field textarea { width: 100%; max-width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-subtle); color: var(--text-main); font-size: 14px; font-family: inherit; }
     .field textarea { min-height: 68px; resize: vertical; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 8px 10px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 10px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
     .btn { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-main); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; }
     .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
@@ -95,6 +96,7 @@
     .bank-card-title { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .bank-badge { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--primary); border: 1px solid var(--accent); font-weight: 700; }
     .edit-banner { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; display: none; }
+    .preview-stack { display: flex; flex-direction: column; gap: 18px; align-items: center; width: 100%; }
     .preview-outer { width: 100%; background: #475569; border-radius: 12px; padding: 12px; overflow: hidden; display: flex; justify-content: center; }
     .preview-scaler { width: 100%; max-width: 794px; overflow-x: auto; }
     .a4-sheet { width: 210mm; min-height: 297mm; background: #ffffff; color: #111827; padding: 14mm 15mm; margin: 0 auto; box-shadow: 0 8px 28px rgba(0,0,0,0.35); font-size: 10.5pt; line-height: 1.45; transform-origin: top left; }
@@ -131,9 +133,11 @@
       #tab-invoice { display: block !important; visibility: visible !important; }
       .main-container { padding: 0 !important; max-width: none !important; margin: 0 !important; }
       .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+      .preview-stack { display: block !important; gap: 0 !important; }
       .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; }
       .preview-scaler { overflow: visible !important; max-width: none !important; width: 100% !important; }
       .a4-sheet { width: 100% !important; min-height: auto !important; box-shadow: none !important; transform: none !important; margin-bottom: 0 !important; padding: 4mm !important; visibility: visible !important; }
+      .page-break { page-break-before: always; break-before: page; }
     }
   </style>
 </head>
@@ -273,38 +277,99 @@
         <div class="invoice-toolbar">
           <div class="field"><label for="invSubject">工事名・件名</label><input type="text" id="invSubject" value="工事請負代金（現場別集計）" oninput="renderInvoice()" /></div>
         </div>
+        <label class="check-row">
+          <input type="checkbox" id="invAttachMaterials" checked onchange="renderInvoice()" />
+          <span>材料立替明細（別紙・2枚目）を添付し、請求書に「材料費（立替・別紙明細参照）」として合算する</span>
+        </label>
         <div class="field" style="margin-bottom:10px;"><label for="invRemarks">備考・振込先案内</label><textarea id="invRemarks" oninput="renderInvoice()"></textarea></div>
-        <div class="btn-row"><button type="button" class="btn btn-accent" onclick="printInvoiceSheet()">🖨 A4縦で印刷 / PDF保存</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-accent" onclick="printInvoiceSheet()">🖨 A4縦で印刷 / PDF保存（請求書＋別紙）</button></div>
+      </div>
+
+      <!-- 材料立替明細（別紙）の入力・一覧 -->
+      <div class="card no-print">
+        <h2 class="card-title">
+          <span>📦 材料立替明細（別紙・品名ごとの登録）</span>
+          <span style="font-size:12px; color:var(--text-muted);" id="matCountLabel">0件</span>
+        </h2>
+        <form id="materialForm" onsubmit="addMaterialItem(event)">
+          <div class="form-grid cols-4">
+            <div class="field"><label for="mName">品名・型番</label><input type="text" id="mName" placeholder="例：バイオラン養生テープ 緑" required /></div>
+            <div class="field"><label for="mSite">現場名（任意）</label><input type="text" id="mSite" list="siteSuggestions" placeholder="例：〇〇邸" /></div>
+            <div class="field"><label for="mUnitPrice">単価（税抜・円）</label><input type="number" step="1" min="0" id="mUnitPrice" value="0" required /></div>
+            <div class="field"><label for="mQty">数量</label><input type="number" step="0.1" min="0" id="mQty" value="1" required /></div>
+          </div>
+          <div class="form-grid cols-3" style="margin-top:8px;">
+            <div class="field"><label for="mUnit">単位</label><input type="text" id="mUnit" value="個" /></div>
+            <div class="field"><label for="mDate">購入日</label><input type="date" id="mDate" /></div>
+            <div class="field"><label for="mNote">備考</label><input type="text" id="mNote" placeholder="例：ホームセンター立替" /></div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">＋ 立替材料を追加</button>
+            <button type="button" class="btn" onclick="loadSampleMaterials()">🧪 サンプル材料を入れる</button>
+          </div>
+        </form>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table">
+            <thead><tr><th>日付</th><th>品名</th><th>現場</th><th class="num">単価</th><th class="num">数量</th><th>単位</th><th class="num">金額</th><th>操作</th></tr></thead>
+            <tbody id="materialTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
-        <h2 class="card-title no-print"><span>📄 A4縦 請求書プレビュー</span><span style="font-size:12px; color:var(--text-muted);">スマホは画面幅に自動縮小表示（印刷時はA4縦）</span></h2>
-        <div class="preview-outer">
-          <div class="preview-scaler" id="previewScaler">
-            <div class="a4-sheet frame-double" id="a4Sheet">
-              <div class="doc-header">
-                <div>
-                  <h1 class="doc-title">御 請 求 書</h1>
-                  <div class="doc-client" id="docClientName">御請求先 様</div>
-                  <div style="font-size:9pt; color:#475569; margin-top:6px;" id="docPeriodText">対象期間：全期間</div>
-                  <div style="font-size:9pt; color:#334155; margin-top:2px;" id="docSubjectText">件名：工事請負代金</div>
+        <h2 class="card-title no-print"><span>📄 A4縦 請求書＋別紙プレビュー</span><span style="font-size:12px; color:var(--text-muted);">印刷時は1枚目：請求書 / 2枚目：材料立替明細書</span></h2>
+        <div class="preview-stack">
+          <div class="preview-outer">
+            <div class="preview-scaler" id="previewScaler">
+              <div class="a4-sheet frame-double" id="a4Sheet">
+                <div class="doc-header">
+                  <div>
+                    <h1 class="doc-title">御 請 求 書</h1>
+                    <div class="doc-client" id="docClientName">御請求先 様</div>
+                    <div style="font-size:9pt; color:#475569; margin-top:6px;" id="docPeriodText">対象期間：全期間</div>
+                    <div style="font-size:9pt; color:#334155; margin-top:2px;" id="docSubjectText">件名：工事請負代金</div>
+                  </div>
+                  <div class="doc-company" id="docCompanyBlock"></div>
                 </div>
-                <div class="doc-company" id="docCompanyBlock"></div>
+                <div class="doc-total-box">
+                  <div><div style="font-size:9.5pt; font-weight:700; color:#334155;">ご請求金額（税込）</div><div style="font-size:8.5pt; color:#64748b;" id="docTaxNote">消費税10%込</div></div>
+                  <div class="doc-total-amount" id="docGrandTotal">¥0</div>
+                </div>
+                <table class="doc-table">
+                  <thead><tr><th style="width:36%;">品名・現場名・経費項目</th><th style="width:11%;">数量</th><th style="width:10%;">単位</th><th style="width:15%;">単価</th><th style="width:16%;">金額</th><th style="width:12%;">備考</th></tr></thead>
+                  <tbody id="docLineItems"></tbody>
+                </table>
+                <table class="doc-summary">
+                  <tr><th>小計（税抜）</th><td class="num" id="docSubtotal">¥0</td></tr>
+                  <tr><th>消費税（10%）</th><td class="num" id="docTax">¥0</td></tr>
+                  <tr><th style="background:#162a4a; color:#fff;">合計金額（税込）</th><td class="num" style="font-weight:800;" id="docSummaryTotal">¥0</td></tr>
+                </table>
+                <div class="doc-remarks" id="docRemarksBox"></div>
               </div>
-              <div class="doc-total-box">
-                <div><div style="font-size:9.5pt; font-weight:700; color:#334155;">ご請求金額（税込）</div><div style="font-size:8.5pt; color:#64748b;" id="docTaxNote">消費税10%込</div></div>
-                <div class="doc-total-amount" id="docGrandTotal">¥0</div>
+            </div>
+          </div>
+
+          <div class="preview-outer page-break" id="materialSheetWrap">
+            <div class="preview-scaler" id="matPreviewScaler">
+              <div class="a4-sheet frame-simple" id="matSheet">
+                <div class="doc-header">
+                  <div>
+                    <h2 class="doc-title" style="font-size:17pt;">材料立替明細書（別紙）</h2>
+                    <div class="doc-client" id="matDocClientName">御請求先 様</div>
+                    <div style="font-size:9pt; color:#475569; margin-top:6px;" id="matDocPeriodText">対象期間：全期間</div>
+                  </div>
+                  <div class="doc-company" id="matDocCompanyBlock"></div>
+                </div>
+                <table class="doc-table">
+                  <thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">現場名</th><th style="width:13%;">単価</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額</th></tr></thead>
+                  <tbody id="matDocLineItems"></tbody>
+                </table>
+                <table class="doc-summary">
+                  <tr><th>材料小計（税抜）</th><td class="num" id="matDocSubtotal">¥0</td></tr>
+                  <tr><th>消費税（10%）</th><td class="num" id="matDocTax">¥0</td></tr>
+                  <tr><th style="background:#162a4a; color:#fff;">材料立替合計（税込）</th><td class="num" style="font-weight:800;" id="matDocTotal">¥0</td></tr>
+                </table>
               </div>
-              <table class="doc-table">
-                <thead><tr><th style="width:36%;">品名・現場名・経費項目</th><th style="width:11%;">数量</th><th style="width:10%;">単位</th><th style="width:15%;">単価</th><th style="width:16%;">金額</th><th style="width:12%;">備考</th></tr></thead>
-                <tbody id="docLineItems"></tbody>
-              </table>
-              <table class="doc-summary">
-                <tr><th>小計（税抜）</th><td class="num" id="docSubtotal">¥0</td></tr>
-                <tr><th>消費税（10%）</th><td class="num" id="docTax">¥0</td></tr>
-                <tr><th style="background:#162a4a; color:#fff;">合計金額（税込）</th><td class="num" style="font-weight:800;" id="docSummaryTotal">¥0</td></tr>
-              </table>
-              <div class="doc-remarks" id="docRemarksBox"></div>
             </div>
           </div>
         </div>
@@ -327,37 +392,19 @@
   <div class="modal-backdrop" id="settingsModal" onclick="closeSettingsOnBackdrop(event)">
     <div class="modal-panel">
       <h2 class="card-title"><span>⚙ 取引先登録・振込口座・自社設定</span><button type="button" class="btn-danger" onclick="closeSettingsModal()">✕ 閉じる</button></h2>
-
       <div class="sub-section-box" id="clientMasterSection" style="margin-top:0;">
         <h3 class="sub-section-title">🏢 取引先（請求先）の事前登録・編集</h3>
         <div class="edit-banner" id="clientEditBanner"></div>
         <div class="form-grid cols-4">
-          <div class="field"><label for="cmName">会社名・取引先名（必須）</label><input type="text" id="cmName" placeholder="例：株式会社エスウェルエナジー" /></div>
-          <div class="field"><label for="cmDefaultSite">よく行く現場名（任意）</label><input type="text" id="cmDefaultSite" placeholder="例：堺市A邸新築工事" /></div>
+          <div class="field"><label for="cmName">会社名・取引先名（必須）</label><input type="text" id="cmName" /></div>
+          <div class="field"><label for="cmDefaultSite">よく行く現場名（任意）</label><input type="text" id="cmDefaultSite" /></div>
           <div class="field"><label for="cmUnitPrice">既定の人工単価（円）</label><input type="number" step="1" min="0" id="cmUnitPrice" value="25000" /></div>
-          <div class="field">
-            <label for="cmClosingDay">締め日</label>
-            <select id="cmClosingDay">
-              <option value="20">20日締め</option>
-              <option value="15">15日締め</option>
-              <option value="25">25日締め</option>
-              <option value="31">末日締め</option>
-            </select>
-          </div>
+          <div class="field"><label for="cmClosingDay">締め日</label><select id="cmClosingDay"><option value="20">20日締め</option><option value="15">15日締め</option><option value="25">25日締め</option><option value="31">末日締め</option></select></div>
         </div>
         <div class="form-grid cols-3" style="margin-top:8px;">
-          <div class="field">
-            <label for="cmPaymentTerms">支払いサイト</label>
-            <select id="cmPaymentTerms">
-              <option value="翌月末払い">翌月末払い</option>
-              <option value="当月末払い">当月末払い</option>
-              <option value="翌月20日払い">翌月20日払い</option>
-              <option value="翌月25日払い">翌月25日払い</option>
-              <option value="翌々月末払い">翌々月末払い</option>
-            </select>
-          </div>
+          <div class="field"><label for="cmPaymentTerms">支払いサイト</label><select id="cmPaymentTerms"><option value="翌月末払い">翌月末払い</option><option value="当月末払い">当月末払い</option><option value="翌月20日払い">翌月20日払い</option><option value="翌月25日払い">翌月25日払い</option><option value="翌々月末払い">翌々月末払い</option></select></div>
           <div class="field"><label for="cmBankSelect">この取引先に使う振込先口座</label><select id="cmBankSelect"></select></div>
-          <div class="field"><label for="cmNote">追加の請求書備考（任意）</label><input type="text" id="cmNote" placeholder="例：振込手数料は貴社ご負担" /></div>
+          <div class="field"><label for="cmNote">追加の請求書備考（任意）</label><input type="text" id="cmNote" /></div>
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-accent" id="cmSubmitBtn" onclick="addOrUpdateClientMaster()">＋ 取引先を登録・更新</button>
@@ -365,7 +412,6 @@
         </div>
         <div class="bank-list" id="clientMasterList"></div>
       </div>
-
       <div class="sub-section-box">
         <h3 class="sub-section-title">🏠 自社・インボイス基本情報</h3>
         <div class="form-grid cols-2">
@@ -377,7 +423,6 @@
           <div class="field"><label for="setRegNo">適格請求書発行事業者番号（任意）</label><input type="text" id="setRegNo" /></div>
         </div>
       </div>
-
       <div class="sub-section-box">
         <h3 class="sub-section-title">🏦 振込先銀行口座の登録（複数登録可）</h3>
         <div class="form-grid cols-3">
@@ -391,34 +436,24 @@
         <div class="btn-row"><button type="button" class="btn btn-accent" onclick="addBankAccount()">＋ 銀行口座を追加</button></div>
         <div class="bank-list" id="bankListContainer"></div>
       </div>
-
       <div class="btn-row" style="margin-top:14px;"><button type="button" class="btn btn-primary" onclick="saveSettings()">💾 設定を保存して閉じる</button></div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY_RECORDS = "aikata_san_records_v1";
+    const STORAGE_KEY_MATERIALS = "aikata_san_materials_v1";
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
 
-    let records = [];
-    let editingClientOriginalName = "";
-    let calViewYear = new Date().getFullYear();
-    let calViewMonth = new Date().getMonth();
-    let selectedDateStr = new Date().toISOString().slice(0, 10);
-
-    let settings = {
-      company: "壱翔工務店", owner: "", zip: "", address: "大阪府", tel: "", regNo: "",
-      defaultBankId: "", bankAccounts: [], clientMaster: [], clientBankMap: {}
-    };
+    let records = [], materialItems = [], editingClientOriginalName = "";
+    let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), selectedDateStr = new Date().toISOString().slice(0, 10);
+    let settings = { company: "壱翔工務店", owner: "", zip: "", address: "大阪府", tel: "", regNo: "", defaultBankId: "", bankAccounts: [], clientMaster: [], clientBankMap: {} };
 
     function formatYen(num) { return "¥" + Math.round(Number(num) || 0).toLocaleString("ja-JP"); }
     function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function pad2(n) { return String(n).padStart(2, "0"); }
-    function toYmd(y, mZeroIndexed, d) {
-      const maxDay = new Date(y, mZeroIndexed + 1, 0).getDate();
-      return y + "-" + pad2(mZeroIndexed + 1) + "-" + pad2(Math.min(Math.max(1, d), maxDay));
-    }
+    function toYmd(y, mZeroIndexed, d) { const maxDay = new Date(y, mZeroIndexed + 1, 0).getDate(); return y + "-" + pad2(mZeroIndexed + 1) + "-" + pad2(Math.min(Math.max(1, d), maxDay)); }
 
     function computeClosingPeriod(closingDay, refMonthStr) {
       const cd = Number(closingDay) || 31;
@@ -426,19 +461,15 @@
       if (refMonthStr && /^\d{4}-\d{2}$/.test(refMonthStr)) { y = Number(refMonthStr.slice(0, 4)); m = Number(refMonthStr.slice(5, 7)) - 1; }
       else { const now = new Date(); y = now.getFullYear(); m = now.getMonth(); }
       if (cd >= 28) return { start: toYmd(y, m, 1), end: toYmd(y, m, 31) };
-      const prevDate = new Date(y, m - 1, 1);
-      const prevEnd = toYmd(prevDate.getFullYear(), prevDate.getMonth(), cd);
-      const [py, pm, pd] = prevEnd.split("-").map(Number);
-      const startObj = new Date(py, pm - 1, pd + 1);
+      const prevDate = new Date(y, m - 1, 1), prevEnd = toYmd(prevDate.getFullYear(), prevDate.getMonth(), cd);
+      const [py, pm, pd] = prevEnd.split("-").map(Number), startObj = new Date(py, pm - 1, pd + 1);
       return { start: startObj.getFullYear() + "-" + pad2(startObj.getMonth() + 1) + "-" + pad2(startObj.getDate()), end: toYmd(y, m, cd) };
     }
 
     function formatBankText(bank) {
       if (!bank) return "";
       const head = bank.label ? "【" + bank.label + "】\n" : "";
-      const line1 = [bank.bankName, bank.bankBranch].filter(Boolean).join(" ");
-      const line2 = [bank.accountType, bank.accountNumber].filter(Boolean).join(" ");
-      const line3 = bank.accountHolder ? "口座名義：" + bank.accountHolder : "";
+      const line1 = [bank.bankName, bank.bankBranch].filter(Boolean).join(" "), line2 = [bank.accountType, bank.accountNumber].filter(Boolean).join(" "), line3 = bank.accountHolder ? "口座名義：" + bank.accountHolder : "";
       return (head + [line1, line2, line3].filter(Boolean).join(" / ")).trim();
     }
 
@@ -451,31 +482,27 @@
           settings.clientMaster.push({ name, defaultSite: "", unitPrice: 22000, closingDay: 31, paymentTerms: "翌月末払い", bankId: cfg.bankId || "", note: cfg.note || "" });
         }
       });
-      settings.clientMaster.forEach((c) => {
-        if (!c.closingDay) c.closingDay = 31;
-        if (!c.paymentTerms) c.paymentTerms = "翌月末払い";
-        settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" };
-      });
+      settings.clientMaster.forEach((c) => { if (!c.closingDay) c.closingDay = 31; if (!c.paymentTerms) c.paymentTerms = "翌月末払い"; settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" }; });
     }
 
     function loadState() {
       try { const r = localStorage.getItem(STORAGE_KEY_RECORDS); if (r) records = JSON.parse(r); } catch (e) { records = []; }
+      try { const m = localStorage.getItem(STORAGE_KEY_MATERIALS); if (m) materialItems = JSON.parse(m); } catch (e) { materialItems = []; }
       try {
         const s = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        if (s) {
-          const p = JSON.parse(s);
-          settings = { ...settings, ...p, bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [], clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [], clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {} };
-        }
+        if (s) { const p = JSON.parse(s); settings = { ...settings, ...p, bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [], clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [], clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {} }; }
       } catch (e) {}
       syncClientMasterAndMap();
       applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "navy-pro", false);
       const today = new Date().toISOString().slice(0, 10);
       selectedDateStr = today; calViewYear = Number(today.slice(0, 4)); calViewMonth = Number(today.slice(5, 7)) - 1;
-      document.getElementById("dDate").value = today; document.getElementById("invRefMonth").value = today.slice(0, 7);
+      document.getElementById("dDate").value = today; document.getElementById("mDate").value = today;
+      document.getElementById("invRefMonth").value = today.slice(0, 7);
       document.getElementById("invStartDate").value = today.slice(0, 7) + "-01"; document.getElementById("invEndDate").value = today;
     }
 
     function saveRecords() { localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records)); }
+    function saveMaterials() { localStorage.setItem(STORAGE_KEY_MATERIALS, JSON.stringify(materialItems)); }
     function persistSettingsOnly() { syncClientMasterAndMap(); localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings)); }
     function applyTheme(theme, persist = true) { document.body.setAttribute("data-theme", theme); const sel = document.getElementById("themeSelect"); if (sel) sel.value = theme; if (persist) localStorage.setItem(STORAGE_KEY_THEME, theme); }
     function changeTheme(theme) { applyTheme(theme, true); }
@@ -483,7 +510,7 @@
     function switchTab(tabName) {
       document.querySelectorAll(".nav-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
       document.querySelectorAll(".tab-panel").forEach((panel) => panel.style.display = panel.id === "tab-" + tabName ? "block" : "none");
-      if (tabName === "invoice") { refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); renderInvoice(); fitA4PreviewScale(); }
+      if (tabName === "invoice") { refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); fitA4PreviewScale(); }
       else if (tabName === "dashboard") { renderDashboard(); }
       else if (tabName === "daily") { renderCalendar(); }
     }
@@ -503,8 +530,7 @@
       const cells = [];
       for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-day empty"></div>');
       for (let d = 1; d <= daysInMonth; d++) {
-        const ymd = toYmd(calViewYear, calViewMonth, d), dow = (firstDay + d - 1) % 7;
-        const dowCls = dow === 0 ? "sun" : (dow === 6 ? "sat" : ""), manSum = dayManMap.get(ymd) || 0;
+        const ymd = toYmd(calViewYear, calViewMonth, d), dow = (firstDay + d - 1) % 7, dowCls = dow === 0 ? "sun" : (dow === 6 ? "sat" : ""), manSum = dayManMap.get(ymd) || 0;
         cells.push('<button type="button" class="cal-day ' + dowCls + (ymd === selectedDateStr ? " selected" : "") + (manSum > 0 ? " has-rec" : "") + '" onclick="selectCalendarDay(\'' + ymd + '\')"><span class="cal-num">' + d + '</span>' + (manSum > 0 ? '<span class="cal-badge">' + manSum + '人</span>' : '<span style="font-size:10px; color:var(--text-muted);">-</span>') + '</button>');
       }
       gridEl.innerHTML = cells.join("");
@@ -512,15 +538,13 @@
 
     function applyPreviousDayRecord() {
       if (!records.length) { alert("コピー元となる過去の日報データがありません。"); return; }
-      const targetDate = document.getElementById("dDate").value || selectedDateStr || "";
-      const sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const targetDate = document.getElementById("dDate").value || selectedDateStr || "", sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       const prevRec = targetDate ? (sorted.find((r) => (r.date || "") < targetDate) || sorted[0]) : sorted[0];
       if (!prevRec) return;
       document.getElementById("dClient").value = prevRec.client || ""; document.getElementById("dSite").value = prevRec.site || "";
       document.getElementById("dWorkType").value = prevRec.workType || "工事作業"; document.getElementById("dManDays").value = Number(prevRec.manDays) || 1.0;
       document.getElementById("dUnitPrice").value = Number(prevRec.unitPrice) || 22000;
-      ["dParking", "dHighway", "dMaterial", "dMisc"].forEach((id) => document.getElementById(id).value = "0");
-      document.getElementById("dMemo").value = ""; refreshDailyClientSelect();
+      ["dParking", "dHighway", "dMaterial", "dMisc"].forEach((id) => document.getElementById(id).value = "0"); document.getElementById("dMemo").value = ""; refreshDailyClientSelect();
     }
 
     function refreshDailyClientSelect() {
@@ -534,10 +558,7 @@
       const chosenName = document.getElementById("dClientSelect").value; if (!chosenName) return;
       document.getElementById("dClient").value = chosenName;
       const master = settings.clientMaster.find((c) => c.name === chosenName);
-      if (master) {
-        if (master.defaultSite && !document.getElementById("dSite").value.trim()) document.getElementById("dSite").value = master.defaultSite;
-        if (Number(master.unitPrice) > 0) document.getElementById("dUnitPrice").value = Number(master.unitPrice);
-      }
+      if (master) { if (master.defaultSite && !document.getElementById("dSite").value.trim()) document.getElementById("dSite").value = master.defaultSite; if (Number(master.unitPrice) > 0) document.getElementById("dUnitPrice").value = Number(master.unitPrice); }
     }
 
     function addDailyRecord(e) {
@@ -558,11 +579,58 @@
     function deleteRecord(id) { records = records.filter((r) => r.id !== id); saveRecords(); renderAll(); }
     function clearAllRecords() { if (!confirm("登録済みの日報データをすべて削除しますか？")) return; records = []; saveRecords(); renderAll(); }
 
+    function addMaterialItem(e) {
+      e.preventDefault();
+      const client = document.getElementById("invClientSelect").value || "";
+      materialItems.unshift({
+        id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        client,
+        date: document.getElementById("mDate").value || new Date().toISOString().slice(0, 10),
+        name: document.getElementById("mName").value.trim(),
+        site: document.getElementById("mSite").value.trim(),
+        unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0,
+        qty: parseFloat(document.getElementById("mQty").value) || 0,
+        unit: document.getElementById("mUnit").value.trim() || "個",
+        note: document.getElementById("mNote").value.trim()
+      });
+      saveMaterials();
+      document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = "";
+      renderMaterialTable(); renderInvoice();
+    }
+
+    function deleteMaterialItem(id) { materialItems = materialItems.filter((m) => m.id !== id); saveMaterials(); renderMaterialTable(); renderInvoice(); }
+
+    function loadSampleMaterials() {
+      const client = document.getElementById("invClientSelect").value || "株式会社hp-style ホームパートナー";
+      const d = document.getElementById("invEndDate").value || new Date().toISOString().slice(0, 10);
+      materialItems = [
+        { id: "m1", client, date: d, name: "バイオラン 養生テープ 緑", site: "", unitPrice: 350, qty: 12, unit: "個", note: "" },
+        { id: "m2", client, date: d, name: "ガラ袋 #70", site: "", unitPrice: 60, qty: 75, unit: "枚", note: "" },
+        { id: "m3", client, date: d, name: "石膏ボード 9.5mm", site: "", unitPrice: 591, qty: 3, unit: "枚", note: "" },
+        { id: "m4", client, date: d, name: "ロール連結ビス 28mm", site: "", unitPrice: 3230, qty: 1, unit: "箱", note: "" },
+        ...materialItems
+      ];
+      saveMaterials(); renderMaterialTable(); renderInvoice();
+    }
+
+    function getFilteredMaterialsForInvoice() {
+      const client = document.getElementById("invClientSelect").value, start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
+      return materialItems.filter((m) => (!client || !m.client || m.client === client) && (!start || m.date >= start) && (!end || m.date <= end));
+    }
+
+    function renderMaterialTable() {
+      const tbody = document.getElementById("materialTableBody"); if (!tbody) return;
+      const list = getFilteredMaterialsForInvoice();
+      document.getElementById("matCountLabel").textContent = list.length + "件";
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:14px;">この期間の材料立替明細はありません。</td></tr>'; return; }
+      tbody.innerHTML = list.map((m) => '<tr><td>' + escapeHtml(m.date) + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td>' + escapeHtml(m.site || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></td></tr>').join("");
+    }
+
     function loadSampleData() {
       const ymd = new Date().toISOString().slice(0, 7);
       records = [
-        { id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 4500, misc: 800, memo: "" },
-        { id: "s2", date: ymd + "-03", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.5, unitPrice: 22000, parking: 1000, highway: 1480, material: 2300, misc: 0, memo: "" },
+        { id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 0, misc: 800, memo: "" },
+        { id: "s2", date: ymd + "-03", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.5, unitPrice: 22000, parking: 1000, highway: 1480, material: 0, misc: 0, memo: "" },
         ...records
       ];
       saveRecords(); renderAll();
@@ -593,24 +661,20 @@
     }
 
     function getAllClients() { return [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client), ...Object.keys(settings.clientBankMap || {})].filter(Boolean))]; }
-
     function refreshClientDropdown() {
       const sel = document.getElementById("invClientSelect"), prev = sel.value, clients = getAllClients();
       sel.innerHTML = clients.length ? clients.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("") : '<option value="">（取引先データなし）</option>';
       if (prev && clients.includes(prev)) sel.value = prev;
     }
-
     function refreshBankDropdowns() {
       const opts = ['<option value="">（口座を指定しない・手入力備考のみ）</option>'].concat(settings.bankAccounts.map((b) => '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber) + '</option>')).join("");
       ["invBankSelect", "cmBankSelect"].forEach((id) => { const el = document.getElementById(id); if (!el) return; const prev = el.value; el.innerHTML = opts; if (prev && settings.bankAccounts.some((b) => b.id === prev)) el.value = prev; });
     }
-
     function applyClosingPeriodForSelectedClient() {
       const client = document.getElementById("invClientSelect").value, refMonth = document.getElementById("invRefMonth").value || new Date().toISOString().slice(0, 7);
       const master = settings.clientMaster.find((c) => c.name === client), period = computeClosingPeriod(master ? master.closingDay : 31, refMonth);
-      document.getElementById("invStartDate").value = period.start; document.getElementById("invEndDate").value = period.end; renderInvoice();
+      document.getElementById("invStartDate").value = period.start; document.getElementById("invEndDate").value = period.end; renderMaterialTable(); renderInvoice();
     }
-
     function applyClientDefaultBankToInvoice() {
       const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null;
       const mapCfg = client ? settings.clientBankMap[client] : null, targetBankId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || "";
@@ -620,91 +684,57 @@
       const noteLine = (master && master.note) || (mapCfg && mapCfg.note) || "";
       document.getElementById("invRemarks").value = [termsLine, bankStr ? "【お振込先】\n" + bankStr : "", noteLine].filter(Boolean).join("\n\n");
     }
-
     function onInvoiceClientChanged() { applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); renderInvoice(); }
     function onInvoiceBankChanged() {
       const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null;
       const bankStr = formatBankText(settings.bankAccounts.find((b) => b.id === document.getElementById("invBankSelect").value));
       const termsLine = master ? (master.closingDay || 31) + "日締め・" + (master.paymentTerms || "翌月末払い") : "";
       const noteLine = (master && master.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || "";
-      document.getElementById("invRemarks").value = [termsLine, bankStr ? "【お振込先】\n" + bankStr : "", noteLine].filter(Boolean).join("\n\n");
-      renderInvoice();
+      document.getElementById("invRemarks").value = [termsLine, bankStr ? "【お振込先】\n" + bankStr : "", noteLine].filter(Boolean).join("\n\n"); renderInvoice();
     }
-
     function getFilteredRecordsForInvoice() {
       const client = document.getElementById("invClientSelect").value, start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
       return records.filter((r) => (!client || r.client === client) && (!start || r.date >= start) && (!end || r.date <= end));
     }
 
-    function buildInvoiceRows(filtered, detailMode, subjectText) {
-      if (!filtered.length) return { rows: [], subtotal: 0 };
-      let pSum = 0, hSum = 0, mSum = 0, miscSum = 0, lSum = 0;
-      const siteMap = new Map();
-
+    function buildInvoiceRows(filtered, detailMode, subjectText, attachMaterials, matSubtotal) {
+      let pSum = 0, hSum = 0, mSum = 0, miscSum = 0, lSum = 0; const siteMap = new Map();
       filtered.forEach((r) => {
-        const siteName = (r.site || "現場名未入力").trim();
-        const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
+        const siteName = (r.site || "現場名未入力").trim(), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
         const p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
         pSum += p; hSum += h; mSum += m; miscSum += misc; lSum += md * up;
-
-        if (!siteMap.has(siteName)) {
-          siteMap.set(siteName, { name: siteName, manDays: 0, laborAmount: 0, unitPrice: up, parking: 0, highway: 0, material: 0, misc: 0 });
-        }
+        if (!siteMap.has(siteName)) siteMap.set(siteName, { name: siteName, manDays: 0, laborAmount: 0, unitPrice: up, parking: 0, highway: 0, material: 0, misc: 0 });
         const entry = siteMap.get(siteName);
-        entry.manDays = Number((entry.manDays + md).toFixed(2));
-        entry.laborAmount += md * up;
-        if (up > 0) entry.unitPrice = up;
-        entry.parking += p;
-        entry.highway += h;
-        entry.material += m;
-        entry.misc += misc;
+        entry.manDays = Number((entry.manDays + md).toFixed(2)); entry.laborAmount += md * up; if (up > 0) entry.unitPrice = up;
+        entry.parking += p; entry.highway += h; entry.material += m; entry.misc += misc;
       });
+      const matTotalForInvoice = attachMaterials ? matSubtotal : mSum;
+      const subtotal = lSum + pSum + hSum + miscSum + matTotalForInvoice;
+      if (!filtered.length && (!attachMaterials || matSubtotal <= 0)) return { rows: [], subtotal: 0 };
+      if (detailMode === "summary") return { subtotal, rows: [{ type: "site", name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: subtotal, amount: subtotal, note: "" }] };
 
-      const subtotal = lSum + pSum + hSum + mSum + miscSum;
-
-      if (detailMode === "summary") {
-        return {
-          subtotal,
-          rows: [{ type: "site", name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: subtotal, amount: subtotal, note: "" }]
-        };
-      }
-
-      if (detailMode === "grouped") {
-        const rows = [];
-        siteMap.forEach((s) => {
-          if (s.laborAmount > 0 || s.manDays > 0) {
-            rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" });
-          }
-        });
-        if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" });
-        if (hSum > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: hSum, amount: hSum, note: "" });
-        if (mSum > 0) rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
-        if (miscSum > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: miscSum, amount: miscSum, note: "" });
-        return { subtotal, rows };
-      }
-
-      // site-breakdown: 各現場ごとに労務・経費・交通費を並べる（IMG_2311.png 風）
       const rows = [];
       const sites = [...siteMap.values()];
-      sites.forEach((s, idx) => {
-        if (s.laborAmount > 0 || s.manDays > 0) {
-          rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" });
-        }
-        const travel = s.parking + s.highway;
-        if (s.misc > 0) {
-          rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: s.misc, amount: s.misc, note: "" });
-        }
-        if (s.material > 0) {
-          rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: s.material, amount: s.material, note: "" });
-        }
-        if (travel > 0) {
-          const tNote = [s.parking > 0 ? "駐車場" : "", s.highway > 0 ? "高速" : ""].filter(Boolean).join("+");
-          rows.push({ type: "sub", name: "交通費", qty: 1, unit: "式", unitPrice: travel, amount: travel, note: tNote });
-        }
-        if (idx < sites.length - 1) {
-          rows.push({ type: "spacer" });
-        }
-      });
+      if (detailMode === "grouped") {
+        sites.forEach((s) => { if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" }); });
+        if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" });
+        if (hSum > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: hSum, amount: hSum, note: "" });
+        if (miscSum > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: miscSum, amount: miscSum, note: "" });
+      } else {
+        sites.forEach((s, idx) => {
+          if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" });
+          const travel = s.parking + s.highway;
+          if (s.misc > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: s.misc, amount: s.misc, note: "" });
+          if (!attachMaterials && s.material > 0) rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: s.material, amount: s.material, note: "" });
+          if (travel > 0) rows.push({ type: "sub", name: "交通費", qty: 1, unit: "式", unitPrice: travel, amount: travel, note: [s.parking > 0 ? "駐車場" : "", s.highway > 0 ? "高速" : ""].filter(Boolean).join("+") });
+          if (idx < sites.length - 1) rows.push({ type: "spacer" });
+        });
+      }
+      if (attachMaterials && matSubtotal > 0) {
+        rows.push({ type: "sub", name: "材料費（立替・別紙明細参照）", qty: 1, unit: "式", unitPrice: matSubtotal, amount: matSubtotal, note: "別紙参照" });
+      } else if (!attachMaterials && mSum > 0 && detailMode === "grouped") {
+        rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
+      }
       return { subtotal, rows };
     }
 
@@ -712,45 +742,61 @@
       const client = document.getElementById("invClientSelect").value || "御請求先", start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
       const detailMode = document.getElementById("invDetailMode").value, frameStyle = document.getElementById("invFrameStyle").value;
       const subject = document.getElementById("invSubject").value.trim() || "工事請負代金", remarks = document.getElementById("invRemarks").value;
+      const attachMaterials = document.getElementById("invAttachMaterials").checked;
+
+      const matList = getFilteredMaterialsForInvoice();
+      const matSubtotal = matList.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
+      const matTax = Math.floor(matSubtotal * 0.1), matGrandTotal = matSubtotal + matTax;
+
       document.getElementById("a4Sheet").className = "a4-sheet " + frameStyle;
       document.getElementById("docClientName").textContent = client + " 御中";
       document.getElementById("docPeriodText").textContent = "対象期間：" + (start || "指定なし") + " 〜 " + (end || "指定なし");
       document.getElementById("docSubjectText").textContent = "件名：" + subject;
-      document.getElementById("docCompanyBlock").innerHTML = [
+      const companyHtml = [
         settings.company ? '<div class="doc-company-name">' + escapeHtml(settings.company) + '</div>' : "", settings.owner ? '<div>代表：' + escapeHtml(settings.owner) + '</div>' : "",
         (settings.zip || settings.address) ? '<div>' + escapeHtml(settings.zip) + ' ' + escapeHtml(settings.address) + '</div>' : "",
         settings.tel ? '<div>TEL：' + escapeHtml(settings.tel) + '</div>' : "", settings.regNo ? '<div>登録番号：' + escapeHtml(settings.regNo) + '</div>' : ""
       ].join("");
+      document.getElementById("docCompanyBlock").innerHTML = companyHtml;
 
-      const built = buildInvoiceRows(getFilteredRecordsForInvoice(), detailMode, subject);
+      const built = buildInvoiceRows(getFilteredRecordsForInvoice(), detailMode, subject, attachMaterials, matSubtotal);
       const tbody = document.getElementById("docLineItems");
       if (!built.rows.length) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">指定条件に該当する日報データがありません。</td></tr>';
       } else {
-        tbody.innerHTML = built.rows.map((r) => {
-          if (r.type === "spacer") return '<tr class="spacer-row"><td colspan="6"></td></tr>';
-          const cls = r.type === "site" ? "site-row" : "sub-row";
-          return '<tr class="' + cls + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8.5pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>';
-        }).join("");
+        tbody.innerHTML = built.rows.map((r) => r.type === "spacer" ? '<tr class="spacer-row"><td colspan="6"></td></tr>' : '<tr class="' + (r.type === "site" ? "site-row" : "sub-row") + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8.5pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>').join("");
       }
-
       const subtotal = built.subtotal, tax = Math.floor(subtotal * 0.1), grandTotal = subtotal + tax;
       document.getElementById("docSubtotal").textContent = formatYen(subtotal); document.getElementById("docTax").textContent = formatYen(tax);
       document.getElementById("docSummaryTotal").textContent = formatYen(grandTotal); document.getElementById("docGrandTotal").textContent = formatYen(grandTotal);
-      document.getElementById("docRemarksBox").textContent = remarks || ""; fitA4PreviewScale();
+      document.getElementById("docRemarksBox").textContent = remarks || "";
+
+      const matWrap = document.getElementById("materialSheetWrap");
+      matWrap.style.display = attachMaterials ? "flex" : "none";
+      if (attachMaterials) {
+        document.getElementById("matDocClientName").textContent = client + " 御中";
+        document.getElementById("matDocPeriodText").textContent = "対象期間：" + (start || "指定なし") + " 〜 " + (end || "指定なし");
+        document.getElementById("matDocCompanyBlock").innerHTML = companyHtml;
+        document.getElementById("matDocLineItems").innerHTML = matList.length ? matList.map((m) => '<tr><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.site || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>').join("") : '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">立替材料の登録がありません。</td></tr>';
+        document.getElementById("matDocSubtotal").textContent = formatYen(matSubtotal); document.getElementById("matDocTax").textContent = formatYen(matTax); document.getElementById("matDocTotal").textContent = formatYen(matGrandTotal);
+      }
+      fitA4PreviewScale();
     }
 
     function fitA4PreviewScale() {
-      const scaler = document.getElementById("previewScaler"), sheet = document.getElementById("a4Sheet"); if (!scaler || !sheet) return;
-      const avail = scaler.clientWidth || window.innerWidth - 48, sheetPx = 794;
-      if (avail < sheetPx) { const scale = Math.max(0.35, avail / sheetPx); sheet.style.transform = "scale(" + scale + ")"; sheet.style.marginBottom = "-" + ((1 - scale) * sheet.scrollHeight) + "px"; }
-      else { sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; }
+      [["previewScaler", "a4Sheet"], ["matPreviewScaler", "matSheet"]].forEach(([sId, shId]) => {
+        const scaler = document.getElementById(sId), sheet = document.getElementById(shId); if (!scaler || !sheet) return;
+        const avail = scaler.clientWidth || window.innerWidth - 48, sheetPx = 794;
+        if (avail < sheetPx) { const scale = Math.max(0.35, avail / sheetPx); sheet.style.transform = "scale(" + scale + ")"; sheet.style.marginBottom = "-" + ((1 - scale) * sheet.scrollHeight) + "px"; }
+        else { sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; }
+      });
     }
 
     function printInvoiceSheet() {
-      const sheet = document.getElementById("a4Sheet"), prevT = sheet.style.transform, prevM = sheet.style.marginBottom;
-      sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; window.print();
-      setTimeout(() => { sheet.style.transform = prevT; sheet.style.marginBottom = prevM; }, 400);
+      const sheets = ["a4Sheet", "matSheet"].map((id) => ({ el: document.getElementById(id), t: document.getElementById(id).style.transform, m: document.getElementById(id).style.marginBottom }));
+      sheets.forEach((s) => { s.el.style.transform = "none"; s.el.style.marginBottom = "0px"; });
+      window.print();
+      setTimeout(() => sheets.forEach((s) => { s.el.style.transform = s.t; s.el.style.marginBottom = s.m; }), 400);
     }
 
     function renderDashboard() {
@@ -767,119 +813,52 @@
 
     function updateClientEditUi() {
       const banner = document.getElementById("clientEditBanner"), submitBtn = document.getElementById("cmSubmitBtn"), cancelBtn = document.getElementById("cmCancelBtn");
-      if (editingClientOriginalName) {
-        banner.style.display = "block";
-        banner.textContent = "編集中：" + editingClientOriginalName + "（変更して「✓ 編集内容を保存」を押すと保存されます）";
-        submitBtn.textContent = "✓ 編集内容を保存"; cancelBtn.style.display = "inline-flex";
-      } else {
-        banner.style.display = "none"; submitBtn.textContent = "＋ 取引先を登録・更新"; cancelBtn.style.display = "none";
-      }
+      if (editingClientOriginalName) { banner.style.display = "block"; banner.textContent = "編集中：" + editingClientOriginalName; submitBtn.textContent = "✓ 編集内容を保存"; cancelBtn.style.display = "inline-flex"; }
+      else { banner.style.display = "none"; submitBtn.textContent = "＋ 取引先を登録・更新"; cancelBtn.style.display = "none"; }
     }
-
     function editClientMaster(name) {
       const c = settings.clientMaster.find((item) => item.name === name); if (!c) return;
       editingClientOriginalName = c.name;
-      document.getElementById("cmName").value = c.name || ""; document.getElementById("cmDefaultSite").value = c.defaultSite || "";
-      document.getElementById("cmUnitPrice").value = Number(c.unitPrice) || 22000; document.getElementById("cmClosingDay").value = String(c.closingDay || 31);
-      document.getElementById("cmPaymentTerms").value = c.paymentTerms || "翌月末払い"; document.getElementById("cmBankSelect").value = c.bankId || "";
-      document.getElementById("cmNote").value = c.note || ""; updateClientEditUi();
-      document.getElementById("clientMasterSection").scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("cmName").focus();
+      document.getElementById("cmName").value = c.name || ""; document.getElementById("cmDefaultSite").value = c.defaultSite || ""; document.getElementById("cmUnitPrice").value = Number(c.unitPrice) || 22000;
+      document.getElementById("cmClosingDay").value = String(c.closingDay || 31); document.getElementById("cmPaymentTerms").value = c.paymentTerms || "翌月末払い";
+      document.getElementById("cmBankSelect").value = c.bankId || ""; document.getElementById("cmNote").value = c.note || ""; updateClientEditUi();
     }
-
-    function cancelClientEdit() {
-      editingClientOriginalName = "";
-      ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = "");
-      document.getElementById("cmUnitPrice").value = "25000"; document.getElementById("cmClosingDay").value = "20";
-      document.getElementById("cmPaymentTerms").value = "翌月末払い"; document.getElementById("cmBankSelect").value = ""; updateClientEditUi();
-    }
-
+    function cancelClientEdit() { editingClientOriginalName = ""; ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = ""); updateClientEditUi(); }
     function renderClientMasterList() {
       const el = document.getElementById("clientMasterList"); if (!el) return;
       if (!settings.clientMaster.length) { el.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">事前登録された取引先はまだありません。</div>'; return; }
       el.innerHTML = settings.clientMaster.map((c) => {
-        const bankObj = settings.bankAccounts.find((b) => b.id === c.bankId);
-        const safeName = escapeHtml(c.name).replace(/'/g, "\\'");
+        const bankObj = settings.bankAccounts.find((b) => b.id === c.bankId), safeName = escapeHtml(c.name).replace(/'/g, "\\'");
         return '<div class="bank-card"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(c.name) + '</span><span class="bank-badge">' + (c.closingDay || 31) + '日締・' + escapeHtml(c.paymentTerms || "翌月末払い") + '</span><span class="bank-badge">単価 ' + formatYen(c.unitPrice || 22000) + '</span></div><div style="color:var(--text-muted); margin-top:2px;">現場：' + escapeHtml(c.defaultSite || "未指定") + ' / 口座：' + escapeHtml(bankObj ? (bankObj.label || (bankObj.bankName + " " + bankObj.bankBranch)) : "未指定") + '</div></div><div class="btn-row" style="margin-top:0;"><button type="button" class="btn-edit" onclick="editClientMaster(\'' + safeName + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteClientMaster(\'' + safeName + '\')">削除</button></div></div>';
       }).join("");
     }
-
     function addOrUpdateClientMaster() {
       const name = document.getElementById("cmName").value.trim(); if (!name) { alert("会社名・取引先名を入力してください。"); return; }
-      const entry = {
-        name, defaultSite: document.getElementById("cmDefaultSite").value.trim(),
-        unitPrice: parseFloat(document.getElementById("cmUnitPrice").value) || 22000,
-        closingDay: Number(document.getElementById("cmClosingDay").value) || 31,
-        paymentTerms: document.getElementById("cmPaymentTerms").value || "翌月末払い",
-        bankId: document.getElementById("cmBankSelect").value, note: document.getElementById("cmNote").value.trim()
-      };
-      if (editingClientOriginalName) {
-        const oldIdx = settings.clientMaster.findIndex((c) => c.name === editingClientOriginalName);
-        if (oldIdx >= 0) settings.clientMaster[oldIdx] = entry; else settings.clientMaster.push(entry);
-        if (editingClientOriginalName !== name && settings.clientBankMap) delete settings.clientBankMap[editingClientOriginalName];
-        editingClientOriginalName = "";
-      } else {
-        const idx = settings.clientMaster.findIndex((c) => c.name === name);
-        if (idx >= 0) settings.clientMaster[idx] = entry; else settings.clientMaster.push(entry);
-      }
-      persistSettingsOnly(); updateClientEditUi(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions();
-      ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = "");
+      const entry = { name, defaultSite: document.getElementById("cmDefaultSite").value.trim(), unitPrice: parseFloat(document.getElementById("cmUnitPrice").value) || 22000, closingDay: Number(document.getElementById("cmClosingDay").value) || 31, paymentTerms: document.getElementById("cmPaymentTerms").value || "翌月末払い", bankId: document.getElementById("cmBankSelect").value, note: document.getElementById("cmNote").value.trim() };
+      if (editingClientOriginalName) { const oldIdx = settings.clientMaster.findIndex((c) => c.name === editingClientOriginalName); if (oldIdx >= 0) settings.clientMaster[oldIdx] = entry; else settings.clientMaster.push(entry); editingClientOriginalName = ""; }
+      else { const idx = settings.clientMaster.findIndex((c) => c.name === name); if (idx >= 0) settings.clientMaster[idx] = entry; else settings.clientMaster.push(entry); }
+      persistSettingsOnly(); updateClientEditUi(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions(); ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = "");
     }
-
-    function deleteClientMaster(name) {
-      settings.clientMaster = settings.clientMaster.filter((c) => c.name !== name);
-      if (settings.clientBankMap) delete settings.clientBankMap[name];
-      if (editingClientOriginalName === name) cancelClientEdit();
-      persistSettingsOnly(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions();
-    }
-
+    function deleteClientMaster(name) { settings.clientMaster = settings.clientMaster.filter((c) => c.name !== name); if (editingClientOriginalName === name) cancelClientEdit(); persistSettingsOnly(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions(); }
     function renderBankList() {
       const container = document.getElementById("bankListContainer"); if (!container) return;
       if (!settings.bankAccounts.length) { container.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">登録済みの銀行口座はありません。</div>'; return; }
       container.innerHTML = settings.bankAccounts.map((b) => '<div class="bank-card"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(b.label || (b.bankName + " " + b.bankBranch)) + '</span>' + (settings.defaultBankId === b.id ? '<span class="bank-badge">既定口座</span>' : '') + '</div><div style="color:var(--text-muted); margin-top:2px;">' + escapeHtml(b.bankName) + ' ' + escapeHtml(b.bankBranch) + ' / ' + escapeHtml(b.accountType) + ' ' + escapeHtml(b.accountNumber) + '</div></div><div class="btn-row" style="margin-top:0;">' + (settings.defaultBankId !== b.id ? '<button type="button" class="btn" style="padding:4px 8px; min-height:28px; font-size:12px;" onclick="setDefaultBank(\'' + b.id + '\')">既定にする</button>' : '') + '<button type="button" class="btn-danger" onclick="deleteBankAccount(\'' + b.id + '\')">削除</button></div></div>').join("");
     }
-
     function addBankAccount() {
-      const bankName = document.getElementById("bankName").value.trim(), accountNumber = document.getElementById("bankAccountNumber").value.trim();
-      if (!bankName && !accountNumber) { alert("銀行名または口座番号を入力してください。"); return; }
+      const bankName = document.getElementById("bankName").value.trim(), accountNumber = document.getElementById("bankAccountNumber").value.trim(); if (!bankName && !accountNumber) { alert("銀行名または口座番号を入力してください。"); return; }
       const id = "bank_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       settings.bankAccounts.push({ id, label: document.getElementById("bankLabel").value.trim(), bankName, bankBranch: document.getElementById("bankBranch").value.trim(), accountType: document.getElementById("bankAccountType").value, accountNumber, accountHolder: document.getElementById("bankHolder").value.trim() });
-      if (!settings.defaultBankId) settings.defaultBankId = id;
-      persistSettingsOnly(); renderBankList(); refreshBankDropdowns();
-      ["bankLabel", "bankName", "bankBranch", "bankAccountNumber", "bankHolder"].forEach((id) => document.getElementById(id).value = "");
+      if (!settings.defaultBankId) settings.defaultBankId = id; persistSettingsOnly(); renderBankList(); refreshBankDropdowns(); ["bankLabel", "bankName", "bankBranch", "bankAccountNumber", "bankHolder"].forEach((id) => document.getElementById(id).value = "");
     }
-
     function setDefaultBank(id) { settings.defaultBankId = id; persistSettingsOnly(); renderBankList(); refreshBankDropdowns(); }
-    function deleteBankAccount(id) {
-      settings.bankAccounts = settings.bankAccounts.filter((b) => b.id !== id);
-      if (settings.defaultBankId === id) settings.defaultBankId = settings.bankAccounts[0] ? settings.bankAccounts[0].id : "";
-      settings.clientMaster.forEach((c) => { if (c.bankId === id) c.bankId = ""; });
-      Object.keys(settings.clientBankMap || {}).forEach((k) => { if (settings.clientBankMap[k].bankId === id) settings.clientBankMap[k].bankId = ""; });
-      persistSettingsOnly(); renderBankList(); renderClientMasterList(); refreshBankDropdowns();
-    }
-
-    function openSettingsModal(focusSection) {
-      ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || "");
-      updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList();
-      document.getElementById("settingsModal").classList.add("open");
-      if (focusSection === "client") setTimeout(() => { document.getElementById("clientMasterSection").scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("cmName").focus(); }, 60);
-    }
-
+    function deleteBankAccount(id) { settings.bankAccounts = settings.bankAccounts.filter((b) => b.id !== id); if (settings.defaultBankId === id) settings.defaultBankId = settings.bankAccounts[0] ? settings.bankAccounts[0].id : ""; persistSettingsOnly(); renderBankList(); renderClientMasterList(); refreshBankDropdowns(); }
+    function openSettingsModal(focusSection) { ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || ""); updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList(); document.getElementById("settingsModal").classList.add("open"); }
     function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
     function closeSettingsOnBackdrop(e) { if (e.target.id === "settingsModal") closeSettingsModal(); }
-
-    function saveSettings() {
-      ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim());
-      persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns();
-      applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice();
-    }
-
-    function exportBackupJson() {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, records }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = "aikata-san-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url);
-    }
-
-    function renderAll() { renderKPIs(); renderCalendar(); renderSuggestions(); refreshDailyClientSelect(); renderDailyTable(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); renderInvoice(); renderDashboard(); }
+    function saveSettings() { ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim()); persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice(); }
+    function exportBackupJson() { const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, records, materialItems }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "aikata-san-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url); }
+    function renderAll() { renderKPIs(); renderCalendar(); renderSuggestions(); refreshDailyClientSelect(); renderDailyTable(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); renderDashboard(); }
     window.addEventListener("resize", fitA4PreviewScale);
     loadState(); renderAll();
   </script>
