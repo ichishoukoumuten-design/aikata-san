@@ -100,7 +100,7 @@
     .preview-outer { width: 100%; background: #475569; border-radius: 12px; padding: 12px; overflow: hidden; display: flex; justify-content: center; }
     .preview-scaler { width: 100%; max-width: 794px; overflow-x: auto; }
     .a4-sheet { width: 210mm; min-height: 280mm; background: #ffffff; color: #111827; padding: 9mm 11mm; margin: 0 auto; box-shadow: 0 8px 28px rgba(0,0,0,0.35); font-size: 9.6pt; line-height: 1.35; transform-origin: top left; display: flex; flex-direction: column; justify-content: space-between; }
-    .a4-sheet.mat-sheet { height: auto; min-height: auto; justify-content: flex-start; }
+    .a4-sheet.mat-sheet { height: 280mm; min-height: 280mm; justify-content: flex-start; }
     .a4-sheet.frame-simple { border: 1.5px solid #1e293b; }
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
@@ -151,9 +151,9 @@
       .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; overflow: visible !important; border-radius: 0 !important; }
       .preview-scaler { overflow: visible !important; max-width: none !important; width: 100% !important; }
       .a4-sheet { width: 100% !important; height: auto !important; max-height: 282mm !important; min-height: 274mm !important; box-shadow: none !important; transform: none !important; margin-bottom: 0 !important; padding: 3mm 4mm !important; visibility: visible !important; font-size: 8.5pt !important; line-height: 1.32 !important; overflow: hidden !important; }
-      .a4-sheet.mat-sheet { height: auto !important; min-height: auto !important; max-height: none !important; overflow: visible !important; }
+      .a4-sheet.mat-sheet { height: 278mm !important; min-height: 278mm !important; max-height: 282mm !important; overflow: hidden !important; }
       .a4-sheet table.doc-table th, .a4-sheet table.doc-table td { padding: 2px 5px !important; height: auto !important; }
-      .a4-sheet table.doc-table tr.blank-row td { height: 20px !important; padding: 1px 5px !important; }
+      .a4-sheet table.doc-table tr.blank-row td { height: 19px !important; padding: 1px 5px !important; }
       .page-break { page-break-before: always; break-before: page; }
     }
   </style>
@@ -298,7 +298,7 @@
         </div>
         <label class="check-row">
           <input type="checkbox" id="invAttachMaterials" checked onchange="renderInvoice()" />
-          <span>材料立替明細（別紙）を添付し、請求書に「材料費（立替・別紙明細参照）」として合算する</span>
+          <span>材料明細書（別紙）を添付し、請求書に「材料費（材料明細書参照）」として合算する</span>
         </label>
         <div class="field" style="margin-bottom:10px;"><label for="invRemarks">備考・振込先案内（テンプレート編集可）</label><textarea id="invRemarks" oninput="renderInvoice()"></textarea></div>
         <div class="btn-row"><button type="button" class="btn btn-accent" onclick="printInvoiceSheet()">🖨 A4縦で印刷 / PDF保存（請求書＋別紙）</button></div>
@@ -306,14 +306,14 @@
 
       <div class="card no-print">
         <h2 class="card-title">
-          <span>📦 材料立替明細（別紙・税別入力／1枚に入るだけ現場をまとめて表示）</span>
+          <span>📦 材料明細書（別紙・税別入力／1枚に入るだけ現場をまとめて表示）</span>
           <span style="font-size:12px; color:var(--text-muted);" id="matCountLabel">0件</span>
         </h2>
         <form id="materialForm" onsubmit="addMaterialItem(event)">
           <div class="form-grid cols-3">
             <div class="field"><label for="mName">品名・型番</label><input type="text" id="mName" placeholder="例：バイオラン養生テープ 緑" required /></div>
             <div class="field"><label for="mSite">現場名（出力時に現場順で自動整理）</label><input type="text" id="mSite" list="siteSuggestions" placeholder="例：プラネスーペリアグラン大津瀬田" /></div>
-            <div class="field"><label for="mNote">備考（任意）</label><input type="text" id="mNote" placeholder="例：ホームセンター立替" /></div>
+            <div class="field"><label for="mNote">備考（任意）</label><input type="text" id="mNote" placeholder="例：ホームセンター購入" /></div>
           </div>
           <div class="form-grid cols-3" style="margin-top:8px;">
             <div class="field"><label for="mUnitPrice">単価（税抜・円）</label><input type="number" step="1" min="0" id="mUnitPrice" value="0" required /></div>
@@ -321,7 +321,7 @@
             <div class="field"><label for="mUnit">単位</label><input type="text" id="mUnit" value="個" /></div>
           </div>
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary">＋ 立替材料を追加</button>
+            <button type="submit" class="btn btn-primary">＋ 材料を追加</button>
             <button type="button" class="btn" onclick="loadSampleMaterials()">🧪 サンプル材料を入れる</button>
           </div>
         </form>
@@ -464,6 +464,7 @@
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
     const MIN_INVOICE_ROWS = 18;
+    const MIN_MAT_ROWS_PER_PAGE = 22;
     const MAX_MAT_ROWS_PER_PAGE = 22;
 
     let records = [], materialItems = [], editingClientOriginalName = "", subjectManuallyEdited = false;
@@ -503,7 +504,7 @@
     function buildRemarksTemplate(master, bank, noteLine) {
       const parts = [];
       const bankStr = formatBankText(bank);
-      if (bankStr) parts.push("【お振込先】\n" + bankStr);
+      if (bankStr) parts.push(bankStr);
       const termsText = master ? ("入金日につきましては、" + (master.paymentTerms || "取り決め") + "通りお願い致します。") : "入金日につきましては、取り決め通りお願い致します。";
       parts.push(termsText);
       parts.push("振込手数料は貴社にてお願い致します。");
@@ -717,7 +718,7 @@
       const tbody = document.getElementById("materialTableBody"); if (!tbody) return;
       const list = getFilteredMaterialsForInvoice();
       document.getElementById("matCountLabel").textContent = list.length + "件";
-      if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">立替材料の登録はありません。</td></tr>'; return; }
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; }
       const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja"));
       tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></td></tr>').join("");
     }
@@ -837,7 +838,7 @@
           if (idx < sites.length - 1) rows.push({ type: "spacer" });
         });
       }
-      if (attachMaterials && matSubtotal > 0) rows.push({ type: "sub", name: "材料費（立替・別紙明細参照）", qty: 1, unit: "式", unitPrice: matSubtotal, amount: matSubtotal, note: "別紙参照" });
+      if (attachMaterials && matSubtotal > 0) rows.push({ type: "sub", name: "材料費（材料明細書参照）", qty: 1, unit: "式", unitPrice: matSubtotal, amount: matSubtotal, note: "別紙参照" });
       else if (!attachMaterials && mSum > 0 && detailMode === "grouped") rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
       return { subtotal, rows };
     }
@@ -860,7 +861,7 @@
         const slice = flatBlocks.slice(cursor, cursor + MAX_MAT_ROWS_PER_PAGE);
         cursor += slice.length;
         const isLastPage = cursor >= flatBlocks.length;
-        const bodyHtml = slice.map((blk) => {
+        const rowHtmls = slice.map((blk) => {
           if (blk.type === "banner") {
             return '<tr class="site-row"><td colspan="6" style="background:#f1f5f9; color:#162a4a;">現場：' + escapeHtml(blk.siteName) + '</td></tr>';
           }
@@ -869,21 +870,26 @@
           }
           const m = blk.item;
           return '<tr class="data-row"><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.note || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>';
-        }).join("");
+        });
+        const neededMatBlank = Math.max(0, MIN_MAT_ROWS_PER_PAGE - slice.length);
+        for (let i = 0; i < neededMatBlank; i++) {
+          rowHtmls.push('<tr class="blank-row"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
+        }
+        const bodyHtml = rowHtmls.join("");
 
         const totalTax = Math.floor(totalSubtotal * 0.1);
         const totalGrand = totalSubtotal + totalTax;
         const summaryHtml = isLastPage
-          ? '<table class="doc-summary"><tr><th>別紙合計（税抜）</th><td class="num">' + formatYen(totalSubtotal) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(totalTax) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">別紙合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalGrand) + '</td></tr></table>'
+          ? '<table class="doc-summary"><tr><th>材料合計（税抜）</th><td class="num">' + formatYen(totalSubtotal) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(totalTax) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">材料合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalGrand) + '</td></tr></table>'
           : '<div style="text-align:right; font-size:8.5pt; color:#64748b;">次ページへ続きます…</div>';
 
         pages.push(
           '<div class="preview-outer page-break">' +
             '<div class="preview-scaler mat-scaler">' +
               '<div class="a4-sheet frame-simple mat-sheet">' +
-                '<div class="doc-header"><div><h2 class="doc-title" style="font-size:16.5pt;">材料立替明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:5px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div>' + stampHtml + '</div></div>' +
-                '<table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税抜）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税抜）</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' +
-                summaryHtml +
+                '<div class="doc-header"><div><h2 class="doc-title" style="font-size:16.5pt;">材料明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:5px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div>' + stampHtml + '</div></div>' +
+                '<table class="doc-table fill-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税抜）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税抜）</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' +
+                '<div class="doc-footer-group">' + summaryHtml + '</div>' +
               '</div>' +
             '</div>' +
           '</div>'
