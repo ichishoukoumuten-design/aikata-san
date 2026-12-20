@@ -103,22 +103,26 @@
     .a4-sheet.frame-simple { border: 1.5px solid #1e293b; }
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
-    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #162a4a; padding-bottom: 10px; margin-bottom: 14px; gap: 12px; }
+    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #162a4a; padding-bottom: 10px; margin-bottom: 12px; gap: 12px; }
     .doc-title { font-size: 20pt; font-weight: 800; letter-spacing: 0.14em; color: #162a4a; margin: 0 0 6px 0; }
     .doc-client { font-size: 13pt; font-weight: 800; border-bottom: 1.5px solid #1e293b; padding-bottom: 3px; display: inline-block; min-width: 220px; }
+    .doc-company-wrap { display: flex; align-items: flex-start; justify-content: flex-end; gap: 10px; }
     .doc-company { text-align: right; font-size: 9pt; line-height: 1.45; }
     .doc-company-name { font-size: 12pt; font-weight: 800; color: #162a4a; }
-    .doc-total-box { background: #f8fafc; border: 1.5px solid #162a4a; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .doc-stamp-img { object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
+    .stamp-preview-box { width: 92px; height: 92px; border: 1px dashed var(--border); border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .doc-total-box { background: #f8fafc; border: 1.5px solid #162a4a; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .doc-total-amount { font-size: 16pt; font-weight: 800; color: #162a4a; }
-    .sheet-site-banner { background: #f1f5f9; border-left: 4px solid #162a4a; padding: 6px 10px; font-weight: 800; font-size: 10.5pt; margin-bottom: 10px; display: flex; justify-content: space-between; }
-    table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt; }
-    table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 5px 7px; }
+    .sheet-site-banner { background: #f1f5f9; border-left: 4px solid #162a4a; padding: 5px 10px; font-weight: 800; font-size: 10pt; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 9.2pt; }
+    table.doc-table tr { break-inside: avoid; page-break-inside: avoid; }
+    table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; }
     table.doc-table th { background: #162a4a; color: #ffffff; font-weight: 700; text-align: center; }
-    table.doc-table tr.spacer-row td { height: 14px; background: #f8fafc; }
+    table.doc-table tr.spacer-row td { height: 12px; background: #f8fafc; }
     table.doc-table tr.site-row td { font-weight: 700; background: #ffffff; }
     table.doc-table tr.sub-row td { color: #334155; }
-    .doc-summary { width: 280px; margin-left: auto; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 12px; }
-    .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 5px 8px; }
+    .doc-summary { width: 280px; margin-left: auto; border-collapse: collapse; font-size: 9.2pt; margin-bottom: 10px; break-inside: avoid; page-break-inside: avoid; }
+    .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 4px 8px; }
     .doc-summary th { background: #f1f5f9; text-align: left; width: 58%; }
     .doc-remarks { border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 10px; font-size: 9pt; background: #fafafa; white-space: pre-wrap; }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 60; padding: 12px; overflow-y: auto; }
@@ -126,18 +130,23 @@
     .modal-panel { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 720px; padding: 16px; margin-top: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
     .sub-section-box { border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 10px; padding: 12px; margin-top: 12px; }
     .sub-section-title { font-size: 13px; font-weight: 800; margin: 0 0 8px 0; color: var(--text-main); }
-    @page { size: A4 portrait; margin: 8mm; }
+    @page { size: A4 portrait; margin: 6mm; }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      html, body { background: #ffffff !important; color: #000000 !important; overflow: visible !important; position: static !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; overflow: visible !important; position: static !important; width: auto !important; max-width: none !important; }
       .app-header, .nav-tabs, .kpi-grid, .tab-panel:not(#tab-invoice), .no-print, .modal-backdrop { display: none !important; visibility: hidden !important; height: 0 !important; overflow: hidden !important; }
       #tab-invoice { display: block !important; visibility: visible !important; }
-      .main-container { padding: 0 !important; max-width: none !important; margin: 0 !important; }
-      .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+      .main-container { padding: 0 !important; max-width: none !important; margin: 0 !important; overflow: visible !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; overflow: visible !important; }
       .preview-stack { display: block !important; gap: 0 !important; }
-      .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; }
+      .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; overflow: visible !important; border-radius: 0 !important; }
       .preview-scaler { overflow: visible !important; max-width: none !important; width: 100% !important; }
-      .a4-sheet { width: 100% !important; min-height: auto !important; box-shadow: none !important; transform: none !important; margin-bottom: 0 !important; padding: 4mm !important; visibility: visible !important; }
+      .a4-sheet { width: 100% !important; min-height: auto !important; box-shadow: none !important; transform: none !important; margin-bottom: 0 !important; padding: 3mm 4mm !important; visibility: visible !important; font-size: 8.8pt !important; line-height: 1.35 !important; }
+      .a4-sheet .doc-header { margin-bottom: 8px !important; padding-bottom: 6px !important; }
+      .a4-sheet .doc-total-box { margin-bottom: 8px !important; padding: 7px 12px !important; }
+      .a4-sheet table.doc-table { font-size: 8.3pt !important; margin-bottom: 7px !important; }
+      .a4-sheet table.doc-table th, .a4-sheet table.doc-table td { padding: 3px 5px !important; }
+      .a4-sheet .doc-summary { font-size: 8.5pt !important; margin-bottom: 6px !important; }
       .page-break { page-break-before: always; break-before: page; }
     }
   </style>
@@ -328,7 +337,10 @@
                     <div style="font-size:9pt; color:#475569; margin-top:6px;" id="docPeriodText">対象期間：全期間</div>
                     <div style="font-size:9pt; color:#334155; margin-top:2px;" id="docSubjectText">件名：工事請負代金</div>
                   </div>
-                  <div class="doc-company" id="docCompanyBlock"></div>
+                  <div class="doc-company-wrap">
+                    <div class="doc-company" id="docCompanyBlock"></div>
+                    <div id="docStampSlot"></div>
+                  </div>
                 </div>
                 <div class="doc-total-box">
                   <div><div style="font-size:9.5pt; font-weight:700; color:#334155;">ご請求金額（税込合計）</div><div style="font-size:8.5pt; color:#64748b;">小計（税抜）＋ 消費税（10%）反映</div></div>
@@ -400,6 +412,21 @@
         </div>
       </div>
       <div class="sub-section-box">
+        <h3 class="sub-section-title">🧧 印鑑（角印PNG読み込み・調整）</h3>
+        <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;">
+          <div class="stamp-preview-box" id="stampPreviewBox"><span style="font-size:11px; color:var(--text-muted);">未登録</span></div>
+          <div style="flex:1 1 220px;">
+            <div class="field"><label for="stampFileInput">角印画像（背景透過PNG推奨）</label><input type="file" id="stampFileInput" accept="image/png,image/jpeg,image/webp" onchange="onStampFileSelected(event)" /></div>
+            <label class="check-row" style="margin-top:8px;"><input type="checkbox" id="stampEnabled" checked onchange="updateStampPreview()" /><span>請求書・別紙に角印を表示する</span></label>
+            <div class="form-grid cols-2">
+              <div class="field"><label for="stampSize">サイズ（px：<span id="stampSizeVal">64</span>）</label><input type="range" id="stampSize" min="40" max="110" step="2" value="64" oninput="updateStampPreview()" /></div>
+              <div class="field"><label for="stampOpacity">濃さ（%：<span id="stampOpacityVal">82</span>）</label><input type="range" id="stampOpacity" min="30" max="100" step="2" value="82" oninput="updateStampPreview()" /></div>
+            </div>
+            <div class="btn-row" style="margin-top:8px;"><button type="button" class="btn-danger" onclick="clearStampImage()">角印を削除</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-section-box">
         <h3 class="sub-section-title">🏦 振込先銀行口座の登録（複数登録可）</h3>
         <div class="form-grid cols-3">
           <div class="field"><label for="bankLabel">管理名・ラベル（任意）</label><input type="text" id="bankLabel" /></div>
@@ -421,11 +448,15 @@
     const STORAGE_KEY_MATERIALS = "aikata_san_materials_v1";
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
-    const ROWS_PER_MATERIAL_PAGE = 16;
+    const ROWS_PER_MATERIAL_PAGE = 12;
 
     let records = [], materialItems = [], editingClientOriginalName = "";
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), selectedDateStr = new Date().toISOString().slice(0, 10);
-    let settings = { company: "壱翔工務店", owner: "", zip: "", address: "大阪府", tel: "", regNo: "", defaultBankId: "", bankAccounts: [], clientMaster: [], clientBankMap: {} };
+    let settings = {
+      company: "壱翔工務店", owner: "", zip: "", address: "大阪府", tel: "", regNo: "",
+      stampDataUrl: "", stampEnabled: true, stampSize: 64, stampOpacity: 82,
+      defaultBankId: "", bankAccounts: [], clientMaster: [], clientBankMap: {}
+    };
 
     function formatYen(num) { return "¥" + Math.round(Number(num) || 0).toLocaleString("ja-JP"); }
     function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -467,7 +498,18 @@
       try { const m = localStorage.getItem(STORAGE_KEY_MATERIALS); if (m) materialItems = JSON.parse(m); } catch (e) { materialItems = []; }
       try {
         const s = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        if (s) { const p = JSON.parse(s); settings = { ...settings, ...p, bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [], clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [], clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {} }; }
+        if (s) {
+          const p = JSON.parse(s);
+          settings = {
+            ...settings, ...p,
+            stampEnabled: p.stampEnabled !== false,
+            stampSize: Number(p.stampSize) || 64,
+            stampOpacity: Number(p.stampOpacity) || 82,
+            bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [],
+            clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [],
+            clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {}
+          };
+        }
       } catch (e) {}
       syncClientMasterAndMap();
       applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "navy-pro", false);
@@ -483,6 +525,60 @@
     function persistSettingsOnly() { syncClientMasterAndMap(); localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings)); }
     function applyTheme(theme, persist = true) { document.body.setAttribute("data-theme", theme); const sel = document.getElementById("themeSelect"); if (sel) sel.value = theme; if (persist) localStorage.setItem(STORAGE_KEY_THEME, theme); }
     function changeTheme(theme) { applyTheme(theme, true); }
+
+    function buildCompanyHtml() {
+      const zipRaw = String(settings.zip || "").trim();
+      const zipText = zipRaw ? (zipRaw.startsWith("〒") ? zipRaw : "〒" + zipRaw) : "";
+      return [
+        zipText ? '<div>' + escapeHtml(zipText) + '</div>' : "",
+        settings.address ? '<div>' + escapeHtml(settings.address) + '</div>' : "",
+        settings.company ? '<div class="doc-company-name">' + escapeHtml(settings.company) + '</div>' : "",
+        settings.owner ? '<div>' + escapeHtml(settings.owner) + '</div>' : "",
+        settings.tel ? '<div>TEL：' + escapeHtml(settings.tel) + '</div>' : "",
+        settings.regNo ? '<div>' + escapeHtml(settings.regNo) + '</div>' : ""
+      ].join("");
+    }
+
+    function buildStampHtml() {
+      if (!settings.stampEnabled || !settings.stampDataUrl) return "";
+      const sz = Math.max(36, Math.min(130, Number(settings.stampSize) || 64));
+      const op = Math.max(0.2, Math.min(1, (Number(settings.stampOpacity) || 82) / 100));
+      return '<img class="doc-stamp-img" src="' + settings.stampDataUrl + '" alt="角印" style="width:' + sz + 'px; height:' + sz + 'px; opacity:' + op + ';" />';
+    }
+
+    function onStampFileSelected(e) {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        settings.stampDataUrl = String(ev.target.result || "");
+        persistSettingsOnly();
+        updateStampPreview();
+        renderInvoice();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearStampImage() {
+      settings.stampDataUrl = "";
+      const fi = document.getElementById("stampFileInput"); if (fi) fi.value = "";
+      persistSettingsOnly();
+      updateStampPreview();
+      renderInvoice();
+    }
+
+    function updateStampPreview() {
+      const enabledEl = document.getElementById("stampEnabled");
+      const sizeEl = document.getElementById("stampSize");
+      const opEl = document.getElementById("stampOpacity");
+      if (enabledEl) settings.stampEnabled = enabledEl.checked;
+      if (sizeEl) { settings.stampSize = Number(sizeEl.value) || 64; document.getElementById("stampSizeVal").textContent = String(settings.stampSize); }
+      if (opEl) { settings.stampOpacity = Number(opEl.value) || 82; document.getElementById("stampOpacityVal").textContent = String(settings.stampOpacity); }
+      const box = document.getElementById("stampPreviewBox"); if (!box) return;
+      if (!settings.stampDataUrl) { box.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">未登録</span>'; return; }
+      const sz = Math.min(84, Math.max(36, settings.stampSize));
+      const op = settings.stampEnabled ? (settings.stampOpacity / 100) : 0.25;
+      box.innerHTML = '<img src="' + settings.stampDataUrl + '" alt="角印プレビュー" style="width:' + sz + 'px; height:' + sz + 'px; object-fit:contain; opacity:' + op + '; mix-blend-mode:multiply;" />';
+    }
 
     function switchTab(tabName) {
       document.querySelectorAll(".nav-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
@@ -721,7 +817,7 @@
       return { subtotal, rows };
     }
 
-    function buildMaterialPages(groupedSites, client, periodText, companyHtml) {
+    function buildMaterialPages(groupedSites, client, periodText, companyHtml, stampHtml) {
       const pages = [];
       groupedSites.forEach(([siteName, items]) => {
         const siteSubtotal = items.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
@@ -740,7 +836,7 @@
             '<div class="preview-outer page-break">' +
               '<div class="preview-scaler mat-scaler">' +
                 '<div class="a4-sheet frame-simple mat-sheet">' +
-                  '<div class="doc-header"><div><h2 class="doc-title" style="font-size:17pt;">材料立替明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:9pt; color:#475569; margin-top:6px;">' + escapeHtml(periodText) + '</div></div><div class="doc-company">' + companyHtml + '</div></div>' +
+                  '<div class="doc-header"><div><h2 class="doc-title" style="font-size:17pt;">材料立替明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:9pt; color:#475569; margin-top:6px;">' + escapeHtml(periodText) + '</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div>' + stampHtml + '</div></div>' +
                   '<div class="sheet-site-banner"><span>現場：' + escapeHtml(siteName) + '</span><span>' + escapeHtml(pageLabel) + '</span></div>' +
                   '<table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税抜）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税抜）</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
                   summaryHtml +
@@ -767,12 +863,10 @@
       document.getElementById("docClientName").textContent = client + " 御中";
       document.getElementById("docPeriodText").textContent = periodText;
       document.getElementById("docSubjectText").textContent = "件名：" + subject;
-      const companyHtml = [
-        settings.company ? '<div class="doc-company-name">' + escapeHtml(settings.company) + '</div>' : "", settings.owner ? '<div>代表：' + escapeHtml(settings.owner) + '</div>' : "",
-        (settings.zip || settings.address) ? '<div>' + escapeHtml(settings.zip) + ' ' + escapeHtml(settings.address) + '</div>' : "",
-        settings.tel ? '<div>TEL：' + escapeHtml(settings.tel) + '</div>' : "", settings.regNo ? '<div>' + escapeHtml(settings.regNo) + '</div>' : ""
-      ].join("");
+      const companyHtml = buildCompanyHtml();
       document.getElementById("docCompanyBlock").innerHTML = companyHtml;
+      const stampHtml = buildStampHtml();
+      document.getElementById("docStampSlot").innerHTML = stampHtml;
 
       const built = buildInvoiceRows(getFilteredRecordsForInvoice(), detailMode, subject, attachMaterials, matSubtotal);
       const tbody = document.getElementById("docLineItems");
@@ -791,7 +885,7 @@
       const matPagesContainer = document.getElementById("materialPagesContainer");
       if (attachMaterials && matList.length) {
         const groupedSites = groupMaterialsBySiteSorted(matList);
-        const pages = buildMaterialPages(groupedSites, client, periodText, companyHtml);
+        const pages = buildMaterialPages(groupedSites, client, periodText, companyHtml, stampHtml);
         matPagesContainer.innerHTML = pages.join("");
         document.getElementById("sheetPagesHint").textContent = "全" + (1 + pages.length) + "枚（請求書＋別紙" + pages.length + "枚）";
       } else {
@@ -875,10 +969,23 @@
     }
     function setDefaultBank(id) { settings.defaultBankId = id; persistSettingsOnly(); renderBankList(); refreshBankDropdowns(); }
     function deleteBankAccount(id) { settings.bankAccounts = settings.bankAccounts.filter((b) => b.id !== id); if (settings.defaultBankId === id) settings.defaultBankId = settings.bankAccounts[0] ? settings.bankAccounts[0].id : ""; persistSettingsOnly(); renderBankList(); renderClientMasterList(); refreshBankDropdowns(); }
-    function openSettingsModal(focusSection) { ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || ""); updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList(); document.getElementById("settingsModal").classList.add("open"); }
+    function openSettingsModal(focusSection) {
+      ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || "");
+      document.getElementById("stampEnabled").checked = settings.stampEnabled !== false;
+      document.getElementById("stampSize").value = String(settings.stampSize || 64);
+      document.getElementById("stampOpacity").value = String(settings.stampOpacity || 82);
+      updateStampPreview();
+      updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList(); document.getElementById("settingsModal").classList.add("open");
+    }
     function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
     function closeSettingsOnBackdrop(e) { if (e.target.id === "settingsModal") closeSettingsModal(); }
-    function saveSettings() { ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim()); persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice(); }
+    function saveSettings() {
+      ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim());
+      settings.stampEnabled = document.getElementById("stampEnabled").checked;
+      settings.stampSize = Number(document.getElementById("stampSize").value) || 64;
+      settings.stampOpacity = Number(document.getElementById("stampOpacity").value) || 82;
+      persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice();
+    }
     function exportBackupJson() { const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, records, materialItems }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "aikata-san-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url); }
     function renderAll() { renderKPIs(); renderCalendar(); renderSuggestions(); refreshDailyClientSelect(); renderDailyTable(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); renderDashboard(); }
     window.addEventListener("resize", fitA4PreviewScale);
