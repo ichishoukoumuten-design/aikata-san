@@ -99,43 +99,41 @@
     .preview-stack { display: flex; flex-direction: column; gap: 18px; align-items: center; width: 100%; }
     .preview-outer { width: 100%; background: #475569; border-radius: 12px; padding: 12px; overflow: hidden; display: flex; justify-content: center; }
     .preview-scaler { width: 100%; max-width: 794px; overflow-x: auto; }
-    .a4-sheet { width: 210mm; min-height: 297mm; height: 297mm; background: #ffffff; color: #111827; padding: 11mm 13mm; margin: 0 auto; box-shadow: 0 8px 28px rgba(0,0,0,0.35); font-size: 10pt; line-height: 1.4; transform-origin: top left; display: flex; flex-direction: column; justify-content: space-between; }
-    .a4-sheet.mat-sheet { height: auto; min-height: 297mm; justify-content: flex-start; }
+    .a4-sheet { width: 210mm; min-height: 280mm; background: #ffffff; color: #111827; padding: 10mm 12mm; margin: 0 auto; box-shadow: 0 8px 28px rgba(0,0,0,0.35); font-size: 9.6pt; line-height: 1.35; transform-origin: top left; display: flex; flex-direction: column; justify-content: space-between; }
+    .a4-sheet.mat-sheet { height: auto; min-height: auto; justify-content: flex-start; }
     .a4-sheet.frame-simple { border: 1.5px solid #1e293b; }
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
-    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #162a4a; padding-bottom: 8px; margin-bottom: 10px; gap: 10px; }
-    .doc-title { font-size: 19pt; font-weight: 800; letter-spacing: 0.14em; color: #162a4a; margin: 0 0 5px 0; }
-    .doc-client { font-size: 12.5pt; font-weight: 800; border-bottom: 1.5px solid #1e293b; padding-bottom: 2px; display: inline-block; min-width: 210px; }
+    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #162a4a; padding-bottom: 7px; margin-bottom: 8px; gap: 10px; }
+    .doc-title { font-size: 18pt; font-weight: 800; letter-spacing: 0.14em; color: #162a4a; margin: 0 0 4px 0; }
+    .doc-client { font-size: 12pt; font-weight: 800; border-bottom: 1.5px solid #1e293b; padding-bottom: 2px; display: inline-block; min-width: 210px; }
     .doc-company-wrap { display: flex; align-items: flex-start; justify-content: flex-start; gap: 8px; flex: 0 0 47%; padding-left: 8px; }
-    .doc-company { text-align: left; font-size: 8.8pt; line-height: 1.48; width: 100%; }
-    .doc-company-zip { font-size: 8.6pt; color: #334155; }
-    .doc-company-addr { font-size: 8.8pt; color: #1e293b; }
-    .doc-company-name { font-size: 11.8pt; font-weight: 800; color: #162a4a; margin-top: 2px; letter-spacing: 0.06em; }
-    .doc-company-owner { font-size: 9pt; color: #1e293b; }
-    .doc-company-tel { font-size: 8.8pt; color: #334155; }
+    .doc-company { text-align: left; font-size: 8.6pt; line-height: 1.42; width: 100%; }
+    .doc-company-zip { font-size: 8.4pt; color: #334155; }
+    .doc-company-addr { font-size: 8.6pt; color: #1e293b; }
+    .doc-company-name { font-size: 11.4pt; font-weight: 800; color: #162a4a; margin-top: 2px; letter-spacing: 0.06em; }
+    .doc-company-owner { font-size: 8.8pt; color: #1e293b; }
+    .doc-company-tel { font-size: 8.6pt; color: #334155; }
     .doc-stamp-img { object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
     .stamp-preview-box { width: 92px; height: 92px; border: 1px dashed var(--border); border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .doc-total-box { background: #f8fafc; border: 1.5px solid #162a4a; padding: 8px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .doc-total-amount { font-size: 15.5pt; font-weight: 800; color: #162a4a; }
+    .doc-total-box { background: #f8fafc; border: 1.5px solid #162a4a; padding: 7px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .doc-total-amount { font-size: 15pt; font-weight: 800; color: #162a4a; }
     .doc-body-grow { flex: 1 1 auto; display: flex; flex-direction: column; }
-    .sheet-site-banner { background: #f1f5f9; border-left: 4px solid #162a4a; padding: 5px 10px; font-weight: 800; font-size: 9.8pt; margin: 10px 0 5px 0; display: flex; justify-content: space-between; }
-    .sheet-site-banner:first-of-type { margin-top: 0; }
-    table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 8.9pt; }
-    table.doc-table.fill-table { flex: 1 1 auto; margin-bottom: 10px; }
+    table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 7px; font-size: 8.6pt; }
+    table.doc-table.fill-table { flex: 1 1 auto; margin-bottom: 8px; }
     table.doc-table tr { break-inside: avoid; page-break-inside: avoid; }
-    table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 4px 6px; word-break: break-word; }
-    table.doc-table th { background: #162a4a; color: #ffffff; font-weight: 700; text-align: center; height: 26px; }
-    table.doc-table tr.data-row td { height: 27px; }
-    table.doc-table tr.blank-row td { height: 27px; background: #ffffff; color: transparent; }
-    table.doc-table tr.spacer-row td { height: 8px; background: #f8fafc; }
+    table.doc-table th, table.doc-table td { border: 1px solid #cbd5e1; padding: 3px 6px; word-break: break-word; }
+    table.doc-table th { background: #162a4a; color: #ffffff; font-weight: 700; text-align: center; height: 23px; }
+    table.doc-table tr.data-row td { height: 22px; }
+    table.doc-table tr.blank-row td { height: 22px; background: #ffffff; color: transparent; }
+    table.doc-table tr.spacer-row td { height: 6px; background: #f8fafc; }
     table.doc-table tr.site-row td { font-weight: 700; background: #ffffff; }
     table.doc-table tr.sub-row td { color: #334155; }
-    .doc-footer-group { margin-top: auto; }
-    .doc-summary { width: 280px; margin-left: auto; border-collapse: collapse; font-size: 9pt; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
-    .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 4px 8px; }
+    .doc-footer-group { margin-top: auto; break-inside: avoid; page-break-inside: avoid; }
+    .doc-summary { width: 270px; margin-left: auto; border-collapse: collapse; font-size: 8.7pt; margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid; }
+    .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 3px 8px; }
     .doc-summary th { background: #f1f5f9; text-align: left; width: 58%; }
-    .doc-remarks { border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 10px; font-size: 8.9pt; line-height: 1.5; background: #fafafa; white-space: pre-wrap; min-height: 78px; }
+    .doc-remarks { border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px 9px; font-size: 8.5pt; line-height: 1.42; background: #fafafa; white-space: pre-wrap; min-height: 64px; }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 60; padding: 12px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
     .modal-panel { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 720px; padding: 16px; margin-top: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
@@ -152,8 +150,10 @@
       .preview-stack { display: block !important; gap: 0 !important; }
       .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; overflow: visible !important; border-radius: 0 !important; }
       .preview-scaler { overflow: visible !important; max-width: none !important; width: 100% !important; }
-      .a4-sheet { width: 100% !important; height: 284mm !important; min-height: 284mm !important; box-shadow: none !important; transform: none !important; margin-bottom: 0 !important; padding: 4mm 5mm !important; visibility: visible !important; font-size: 8.8pt !important; line-height: 1.38 !important; }
-      .a4-sheet.mat-sheet { height: auto !important; min-height: 284mm !important; }
+      .a4-sheet { width: 100% !important; height: auto !important; max-height: 277mm !important; min-height: auto !important; box-shadow: none !important; transform: none !important; margin-bottom: 0 !important; padding: 3mm 4mm !important; visibility: visible !important; font-size: 8.4pt !important; line-height: 1.32 !important; overflow: hidden !important; }
+      .a4-sheet.mat-sheet { height: auto !important; max-height: none !important; overflow: visible !important; }
+      .a4-sheet table.doc-table th, .a4-sheet table.doc-table td { padding: 2px 5px !important; height: auto !important; }
+      .a4-sheet table.doc-table tr.blank-row td { height: 17px !important; padding: 1px 5px !important; }
       .page-break { page-break-before: always; break-before: page; }
     }
   </style>
@@ -344,7 +344,7 @@
                     <div>
                       <h1 class="doc-title">御 請 求 書</h1>
                       <div class="doc-client" id="docClientName">御請求先 様</div>
-                      <div style="font-size:9.5pt; color:#1e293b; font-weight:700; margin-top:8px;" id="docSubjectText">件名：工事請負代金</div>
+                      <div style="font-size:9.5pt; color:#1e293b; font-weight:700; margin-top:6px;" id="docSubjectText">件名：工事請負代金</div>
                     </div>
                     <div class="doc-company-wrap">
                       <div class="doc-company" id="docCompanyBlock"></div>
@@ -352,7 +352,7 @@
                     </div>
                   </div>
                   <div class="doc-total-box">
-                    <div><div style="font-size:9.5pt; font-weight:700; color:#334155;">ご請求金額（税込合計）</div><div style="font-size:8.5pt; color:#64748b;">小計（税抜）＋ 消費税（10%）反映</div></div>
+                    <div><div style="font-size:9.5pt; font-weight:700; color:#334155;">ご請求金額（税込合計）</div><div style="font-size:8.2pt; color:#64748b;">小計（税抜）＋ 消費税（10%）反映</div></div>
                     <div class="doc-total-amount" id="docGrandTotal">¥0</div>
                   </div>
                 </div>
@@ -463,8 +463,8 @@
     const STORAGE_KEY_MATERIALS = "aikata_san_materials_v1";
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
-    const MIN_INVOICE_ROWS = 14;
-    const MAX_MAT_ROWS_PER_PAGE = 26;
+    const MIN_INVOICE_ROWS = 10;
+    const MAX_MAT_ROWS_PER_PAGE = 22;
 
     let records = [], materialItems = [], editingClientOriginalName = "", subjectManuallyEdited = false;
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), selectedDateStr = new Date().toISOString().slice(0, 10);
@@ -875,13 +875,13 @@
         const totalGrand = totalSubtotal + totalTax;
         const summaryHtml = isLastPage
           ? '<table class="doc-summary"><tr><th>別紙合計（税抜）</th><td class="num">' + formatYen(totalSubtotal) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(totalTax) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">別紙合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalGrand) + '</td></tr></table>'
-          : '<div style="text-align:right; font-size:9pt; color:#64748b;">次ページへ続きます…</div>';
+          : '<div style="text-align:right; font-size:8.5pt; color:#64748b;">次ページへ続きます…</div>';
 
         pages.push(
           '<div class="preview-outer page-break">' +
             '<div class="preview-scaler mat-scaler">' +
               '<div class="a4-sheet frame-simple mat-sheet">' +
-                '<div class="doc-header"><div><h2 class="doc-title" style="font-size:17pt;">材料立替明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:9pt; color:#475569; margin-top:6px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div>' + stampHtml + '</div></div>' +
+                '<div class="doc-header"><div><h2 class="doc-title" style="font-size:16.5pt;">材料立替明細書（別紙）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:5px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div>' + stampHtml + '</div></div>' +
                 '<table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税抜）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税抜）</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' +
                 summaryHtml +
               '</div>' +
@@ -913,11 +913,11 @@
       const tbody = document.getElementById("docLineItems");
       const rowHtmls = [];
       if (!built.rows.length) {
-        rowHtmls.push('<tr class="data-row"><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">指定条件に該当する日報データがありません。</td></tr>');
+        rowHtmls.push('<tr class="data-row"><td colspan="6" style="text-align:center; color:#64748b; padding:12px;">指定条件に該当する日報データがありません。</td></tr>');
       } else {
         built.rows.forEach((r) => {
           if (r.type === "spacer") rowHtmls.push('<tr class="spacer-row"><td colspan="6"></td></tr>');
-          else rowHtmls.push('<tr class="data-row ' + (r.type === "site" ? "site-row" : "sub-row") + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8.5pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>');
+          else rowHtmls.push('<tr class="data-row ' + (r.type === "site" ? "site-row" : "sub-row") + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8.2pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>');
         });
       }
       const neededBlank = Math.max(0, MIN_INVOICE_ROWS - built.rows.length);
