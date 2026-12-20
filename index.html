@@ -100,7 +100,7 @@
     .preview-outer { width: 100%; background: #475569; border-radius: 12px; padding: 12px; overflow: hidden; display: flex; justify-content: center; }
     .preview-scaler { width: 100%; max-width: 794px; overflow-x: auto; }
     .a4-sheet { width: 210mm; min-height: 274mm; background: #ffffff; color: #111827; padding: 8mm 10mm; margin: 0 auto; box-shadow: 0 8px 28px rgba(0,0,0,0.35); font-size: 9.3pt; line-height: 1.32; transform-origin: top left; display: flex; flex-direction: column; justify-content: space-between; }
-    .a4-sheet.mat-sheet { height: 274mm; min-height: 274mm; justify-content: space-between; }
+    .a4-sheet.mat-sheet { min-height: 274mm; justify-content: space-between; }
     .a4-sheet.frame-simple { border: 1.5px solid #1e293b; }
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
@@ -147,7 +147,7 @@
     .modal-panel { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 720px; padding: 16px; margin-top: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
     .sub-section-box { border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 10px; padding: 12px; margin-top: 12px; }
     .sub-section-title { font-size: 13px; font-weight: 800; margin: 0 0 8px 0; color: var(--text-main); }
-    @page { size: A4 portrait; margin: 4mm; }
+    @page { size: A4 portrait; margin: 5mm; }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { background: #ffffff !important; color: #000000 !important; overflow: visible !important; position: static !important; width: auto !important; max-width: none !important; }
@@ -159,16 +159,25 @@
       .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; overflow: visible !important; border-radius: 0 !important; }
       .preview-scaler { overflow: visible !important; max-width: none !important; width: 100% !important; }
       .a4-sheet {
-        width: 100% !important; height: 272mm !important; max-height: 272mm !important; min-height: 272mm !important;
-        box-shadow: none !important; transform: none !important; margin: 0 !important; padding: 3mm 4mm !important;
-        visibility: visible !important; font-size: 8.1pt !important; line-height: 1.25 !important;
-        overflow: hidden !important; justify-content: space-between !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        box-shadow: none !important;
+        transform: none !important;
+        zoom: 0.84;
+        margin: 0 !important;
+        padding: 3mm 4mm !important;
+        visibility: visible !important;
+        font-size: 8.2pt !important;
+        line-height: 1.24 !important;
+        overflow: visible !important;
+        display: block !important;
       }
-      .a4-sheet.mat-sheet { height: 272mm !important; min-height: 272mm !important; max-height: 272mm !important; justify-content: space-between !important; }
-      .a4-sheet table.doc-table.fill-table { flex: 0 1 auto !important; }
-      .a4-sheet table.doc-table th, .a4-sheet table.doc-table td { padding: 1.5px 4px !important; height: auto !important; }
+      .a4-sheet table.doc-table.fill-table { margin-bottom: 4px !important; }
+      .a4-sheet table.doc-table th, .a4-sheet table.doc-table td { padding: 1.2px 4px !important; height: auto !important; }
       .a4-sheet tr.blank-row { display: none !important; }
-      .doc-remarks { min-height: 40px !important; padding: 3px 6px !important; font-size: 7.8pt !important; line-height: 1.25 !important; }
+      .doc-footer-group { margin-top: 6px !important; }
+      .doc-remarks { min-height: 36px !important; padding: 3px 6px !important; font-size: 7.8pt !important; line-height: 1.24 !important; }
       .page-break { page-break-before: always; break-before: page; }
     }
   </style>
@@ -181,7 +190,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v23・税込統一</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v24・印刷2枚調整</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -533,8 +542,7 @@
       const parts = [];
       const bankStr = formatBankText(bank);
       if (bankStr) parts.push("【お振込先】\n" + bankStr);
-      const termsText = master ? ("※ご入金日につきましては、" + (master.paymentTerms || "取り決め") + "通りお願い致します。") : "※ご入金日につきましては、取り決め通りお願い致します。";
-      parts.push(termsText);
+      parts.push("※ご入金日につきましては、取り決め通りお願い致します。");
       parts.push("※振込手数料は貴社にてご負担をお願い致します。");
       if (noteLine) parts.push(noteLine);
       return parts.join("\n");
