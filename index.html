@@ -62,7 +62,7 @@
     .btn { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-main); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; }
     .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .btn-accent { background: var(--accent); color: #111827; border-color: var(--accent); }
-    .btn-quick { background: var(--accent-soft); color: var(--primary); border: 1px solid var(--accent); padding: 5px 10px; min-height: 32px; font-size: 12px; font-weight: 800; }
+    .btn-quick { background: var(--accent-soft); color: var(--primary); border: 1px solid var(--accent); padding: 5px 10px; min-height: 32px; font-size: 12px; font-weight: 800; position: relative; z-index: 2; touch-action: manipulation; }
     .btn-edit { background: var(--bg-card); color: var(--primary); border: 1px solid var(--primary); padding: 5px 9px; min-height: 30px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; }
     .btn-danger { background: transparent; color: var(--danger); border-color: rgba(185,28,28,0.35); padding: 5px 9px; min-height: 30px; font-size: 12px; border-radius: 8px; cursor: pointer; font-weight: 700; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -100,7 +100,7 @@
     .preview-outer { width: 100%; background: #475569; border-radius: 12px; padding: 12px; overflow: hidden; display: flex; justify-content: center; }
     .preview-scaler { width: 100%; max-width: 794px; overflow-x: auto; }
     .a4-sheet { width: 210mm; min-height: 274mm; background: #ffffff; color: #111827; padding: 8mm 10mm; margin: 0 auto; box-shadow: 0 8px 28px rgba(0,0,0,0.35); font-size: 9.3pt; line-height: 1.32; transform-origin: top left; display: flex; flex-direction: column; justify-content: space-between; }
-    .a4-sheet.mat-sheet { height: 274mm; min-height: 274mm; justify-content: flex-start; }
+    .a4-sheet.mat-sheet { height: 274mm; min-height: 274mm; justify-content: space-between; }
     .a4-sheet.frame-simple { border: 1.5px solid #1e293b; }
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
@@ -130,8 +130,8 @@
     table.doc-table tr.site-row td { font-weight: 700; background: #ffffff; }
     table.doc-table tr.sub-row td { color: #334155; }
     .doc-footer-group { margin-top: auto; break-inside: avoid; page-break-inside: avoid; }
-    .doc-summary { width: 265px; margin-left: auto; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }
-    .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 2.5px 8px; }
+    .doc-summary { width: 265px; margin-left: auto; border-collapse: collapse; font-size: 8.8pt; margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }
+    .doc-summary th, .doc-summary td { border: 1px solid #cbd5e1; padding: 4px 8px; }
     .doc-summary th { background: #f1f5f9; text-align: left; width: 58%; }
     .doc-remarks { border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-size: 8.3pt; line-height: 1.35; background: #fafafa; white-space: pre-wrap; min-height: 54px; }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 60; padding: 12px; overflow-y: auto; }
@@ -386,7 +386,6 @@
                 </div>
                 <div class="doc-footer-group">
                   <table class="doc-summary">
-                    <tr><th>小計（税抜）</th><td class="num" id="docSubtotal">¥0</td></tr>
                     <tr><th>消費税（10%）</th><td class="num" id="docTax">¥0</td></tr>
                     <tr><th style="background:#162a4a; color:#fff;">合計金額（税込）</th><td class="num" style="font-weight:800;" id="docSummaryTotal">¥0</td></tr>
                   </table>
@@ -538,10 +537,29 @@
       return parts.join("\n");
     }
 
+    function resolveActiveBankForClient(client) {
+      const selectedBankId = document.getElementById("invBankSelect") ? document.getElementById("invBankSelect").value : "";
+      if (selectedBankId) {
+        const hit = settings.bankAccounts.find((b) => b.id === selectedBankId);
+        if (hit) return hit;
+      }
+      const master = client ? settings.clientMaster.find((c) => c.name === client) : null;
+      const mapCfg = client ? settings.clientBankMap[client] : null;
+      const fallbackId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || "";
+      if (fallbackId) {
+        const hit = settings.bankAccounts.find((b) => b.id === fallbackId);
+        if (hit) return hit;
+      }
+      return settings.bankAccounts[0] || null;
+    }
+
     function resetRemarksFromBank() {
       const client = document.getElementById("invClientSelect").value;
       const master = client ? settings.clientMaster.find((c) => c.name === client) : null;
-      const bankObj = settings.bankAccounts.find((b) => b.id === document.getElementById("invBankSelect").value);
+      const bankObj = resolveActiveBankForClient(client);
+      if (bankObj && document.getElementById("invBankSelect")) {
+        document.getElementById("invBankSelect").value = bankObj.id;
+      }
       const noteLine = (master && master.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || "";
       document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine);
       renderInvoice();
@@ -823,7 +841,7 @@
       const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null;
       const mapCfg = client ? settings.clientBankMap[client] : null, targetBankId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || "";
       document.getElementById("invBankSelect").value = targetBankId;
-      const bankObj = settings.bankAccounts.find((b) => b.id === targetBankId);
+      const bankObj = resolveActiveBankForClient(client);
       const noteLine = (master && master.note) || (mapCfg && mapCfg.note) || "";
       document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine);
     }
@@ -895,7 +913,7 @@
             return '<tr class="site-row"><td colspan="6" style="background:#f1f5f9; color:#162a4a;">現場：' + escapeHtml(blk.siteName) + '</td></tr>';
           }
           if (blk.type === "subtotal") {
-            return '<tr class="sub-row"><td colspan="5" style="text-align:right; font-weight:700; background:#f8fafc;">現場小計（税抜）</td><td class="num" style="font-weight:800; background:#f8fafc;">' + formatYen(blk.siteSubtotal) + '</td></tr>';
+            return '<tr class="sub-row"><td colspan="5" style="text-align:right; font-weight:700; background:#f8fafc;">現場計（税抜）</td><td class="num" style="font-weight:800; background:#f8fafc;">' + formatYen(blk.siteSubtotal) + '</td></tr>';
           }
           const m = blk.item;
           return '<tr class="data-row"><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.note || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>';
@@ -909,7 +927,7 @@
         const totalTax = Math.floor(totalSubtotal * 0.1);
         const totalGrand = totalSubtotal + totalTax;
         const summaryHtml = isLastPage
-          ? '<table class="doc-summary"><tr><th>材料合計（税抜）</th><td class="num">' + formatYen(totalSubtotal) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(totalTax) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">材料合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalGrand) + '</td></tr></table>'
+          ? '<table class="doc-summary"><tr><th>消費税（10%）</th><td class="num">' + formatYen(totalTax) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">材料合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalGrand) + '</td></tr></table>'
           : '<div style="text-align:right; font-size:8.5pt; color:#64748b;">次ページへ続きます…</div>';
 
         pages.push(
@@ -964,7 +982,6 @@
       tbody.innerHTML = rowHtmls.join("");
 
       const subtotal = built.subtotal, tax = Math.floor(subtotal * 0.1), grandTotal = subtotal + tax;
-      document.getElementById("docSubtotal").textContent = formatYen(subtotal);
       document.getElementById("docTax").textContent = formatYen(tax);
       document.getElementById("docSummaryTotal").textContent = formatYen(grandTotal);
       document.getElementById("docGrandTotal").textContent = formatYen(grandTotal);
