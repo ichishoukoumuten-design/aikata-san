@@ -105,7 +105,7 @@
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
 
-    /* ===== PDF風 中央表題ヘッダー ===== */
+    /* ===== PDF風 中央表題ヘッダー＆右端寄せ自社情報 ===== */
     .doc-title-center {
       text-align: center;
       font-size: 23pt;
@@ -123,7 +123,7 @@
       margin-bottom: 8px;
       gap: 12px;
     }
-    .doc-left-pdf { flex: 1 1 54%; }
+    .doc-left-pdf { flex: 1 1 48%; }
     .doc-date-line { font-size: 9pt; color: #334155; margin-bottom: 4px; font-weight: 600; }
     .doc-client-pdf { font-size: 13.5pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 3px; display: inline-block; min-width: 240px; margin-bottom: 5px; }
     .doc-subject-pdf { font-size: 9.8pt; color: #1e293b; font-weight: 700; margin-top: 2px; }
@@ -133,10 +133,19 @@
       display: flex;
       align-items: flex-start;
       justify-content: flex-end;
-      flex: 0 0 44%;
+      flex: 0 0 49%;
+      margin-left: auto;
       padding-top: 4px;
+      padding-right: 0;
     }
-    .doc-company-pdf { text-align: left; font-size: 8.6pt; line-height: 1.45; width: 100%; padding-right: 12px; z-index: 2; }
+    .doc-company-pdf {
+      text-align: left;
+      font-size: 8.6pt;
+      line-height: 1.45;
+      width: auto;
+      padding-right: 78px;
+      z-index: 2;
+    }
     .doc-company-zip { font-size: 8.3pt; color: #334155; }
     .doc-company-addr { font-size: 8.6pt; color: #1e293b; }
     .doc-company-name { font-size: 12.2pt; font-weight: 800; color: #162a4a; margin-top: 2px; letter-spacing: 0.08em; }
@@ -144,19 +153,19 @@
     .doc-company-tel { font-size: 8.6pt; color: #334155; }
     .doc-stamp-overlay {
       position: absolute;
-      right: 4px;
+      right: 2px;
       top: 12px;
       z-index: 1;
       pointer-events: none;
     }
     .doc-stamp-img { object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
 
-    /* 旧ヘッダー（別紙用） */
+    /* 別紙ヘッダー */
     .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #162a4a; padding-bottom: 6px; margin-bottom: 7px; gap: 10px; }
     .doc-title { font-size: 17pt; font-weight: 800; letter-spacing: 0.14em; color: #162a4a; margin: 0 0 4px 0; }
     .doc-client { font-size: 12.5pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 2px; display: inline-block; min-width: 210px; }
-    .doc-company-wrap { position: relative; display: flex; align-items: flex-start; justify-content: flex-start; gap: 8px; flex: 0 0 46%; padding-left: 8px; }
-    .doc-company { text-align: left; font-size: 8.5pt; line-height: 1.4; width: 100%; z-index: 2; }
+    .doc-company-wrap { position: relative; display: flex; align-items: flex-start; justify-content: flex-end; flex: 0 0 49%; margin-left: auto; padding-right: 0; }
+    .doc-company { text-align: left; font-size: 8.5pt; line-height: 1.4; width: auto; padding-right: 78px; z-index: 2; }
 
     .stamp-preview-box { width: 92px; height: 92px; border: 1px dashed var(--border); border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .doc-total-box { background: #f8fafc; border: 2px solid #162a4a; padding: 6px 14px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
@@ -245,7 +254,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31・PDF表題様式＆角印対応</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.1・右端寄せ調整済</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
