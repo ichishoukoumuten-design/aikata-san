@@ -104,20 +104,63 @@
     .a4-sheet.frame-simple { border: 1.5px solid #1e293b; }
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
-    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #162a4a; padding-bottom: 6px; margin-bottom: 7px; gap: 10px; }
-    .doc-title { font-size: 20pt; font-weight: 800; letter-spacing: 0.16em; color: #162a4a; margin: 0 0 4px 0; }
-    .doc-client { font-size: 13pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 2px; display: inline-block; min-width: 220px; }
-    .doc-company-wrap { display: flex; align-items: flex-start; justify-content: flex-start; gap: 8px; flex: 0 0 47%; padding-left: 8px; }
-    .doc-company { text-align: left; font-size: 8.6pt; line-height: 1.4; width: 100%; }
+
+    /* ===== PDF風 中央表題ヘッダー ===== */
+    .doc-title-center {
+      text-align: center;
+      font-size: 23pt;
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      color: #162a4a;
+      margin: 0 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 2.5px solid #162a4a;
+    }
+    .doc-header-pdf {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .doc-left-pdf { flex: 1 1 54%; }
+    .doc-date-line { font-size: 9pt; color: #334155; margin-bottom: 4px; font-weight: 600; }
+    .doc-client-pdf { font-size: 13.5pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 3px; display: inline-block; min-width: 240px; margin-bottom: 5px; }
+    .doc-subject-pdf { font-size: 9.8pt; color: #1e293b; font-weight: 700; margin-top: 2px; }
+    .doc-greeting-pdf { font-size: 8.6pt; color: #334155; margin-top: 5px; line-height: 1.4; }
+    .doc-company-wrap-pdf {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      flex: 0 0 44%;
+      padding-top: 4px;
+    }
+    .doc-company-pdf { text-align: left; font-size: 8.6pt; line-height: 1.45; width: 100%; padding-right: 12px; z-index: 2; }
     .doc-company-zip { font-size: 8.3pt; color: #334155; }
     .doc-company-addr { font-size: 8.6pt; color: #1e293b; }
-    .doc-company-name { font-size: 11.8pt; font-weight: 800; color: #162a4a; margin-top: 2px; letter-spacing: 0.06em; }
+    .doc-company-name { font-size: 12.2pt; font-weight: 800; color: #162a4a; margin-top: 2px; letter-spacing: 0.08em; }
     .doc-company-owner { font-size: 8.8pt; color: #1e293b; }
     .doc-company-tel { font-size: 8.6pt; color: #334155; }
+    .doc-stamp-overlay {
+      position: absolute;
+      right: 4px;
+      top: 12px;
+      z-index: 1;
+      pointer-events: none;
+    }
     .doc-stamp-img { object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
+
+    /* 旧ヘッダー（別紙用） */
+    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #162a4a; padding-bottom: 6px; margin-bottom: 7px; gap: 10px; }
+    .doc-title { font-size: 17pt; font-weight: 800; letter-spacing: 0.14em; color: #162a4a; margin: 0 0 4px 0; }
+    .doc-client { font-size: 12.5pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 2px; display: inline-block; min-width: 210px; }
+    .doc-company-wrap { position: relative; display: flex; align-items: flex-start; justify-content: flex-start; gap: 8px; flex: 0 0 46%; padding-left: 8px; }
+    .doc-company { text-align: left; font-size: 8.5pt; line-height: 1.4; width: 100%; z-index: 2; }
+
     .stamp-preview-box { width: 92px; height: 92px; border: 1px dashed var(--border); border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .doc-total-box { background: #f8fafc; border: 2px solid #162a4a; padding: 6px 14px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
-    .doc-total-amount { font-size: 17pt; font-weight: 800; color: #162a4a; letter-spacing: 0.03em; }
+    .doc-total-amount { font-size: 17.5pt; font-weight: 800; color: #162a4a; letter-spacing: 0.04em; }
     .doc-body-grow { flex: 1 1 auto; display: flex; flex-direction: column; }
     table.doc-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; font-size: 8.6pt; }
     table.doc-table.fill-table { flex: 1 1 auto; margin-bottom: 6px; }
@@ -166,7 +209,7 @@
         transform: none !important;
         zoom: 1;
         margin: 0 !important;
-        padding: 3mm 4mm !important;
+        padding: 3.5mm 4.5mm !important;
         visibility: visible !important;
         font-size: 8.4pt !important;
         line-height: 1.18 !important;
@@ -175,10 +218,12 @@
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
+      .doc-title-center { font-size: 19pt !important; margin-bottom: 5px !important; padding-bottom: 3px !important; }
+      .doc-header-pdf { margin-bottom: 5px !important; }
+      .doc-client-pdf { font-size: 12pt !important; margin-bottom: 3px !important; }
+      .doc-company-name { font-size: 11.4pt !important; }
       .doc-header { margin-bottom: 4px !important; padding-bottom: 3px !important; }
-      .doc-title { font-size: 17pt !important; margin-bottom: 2px !important; }
-      .doc-client { font-size: 12pt !important; }
-      .doc-company-name { font-size: 11.2pt !important; }
+      .doc-title { font-size: 15.5pt !important; margin-bottom: 2px !important; }
       .doc-total-box { padding: 4px 11px !important; margin-bottom: 4px !important; }
       .doc-total-amount { font-size: 15.5pt !important; }
       .a4-sheet table.doc-table { margin-bottom: 4px !important; font-size: 7.7pt !important; }
@@ -200,7 +245,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v30・PDF風強調＆空欄増量</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31・PDF表題様式＆角印対応</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -212,7 +257,7 @@
         <option value="wa-modern">🪵 職人・和モダン</option>
         <option value="high-contrast">🦺 現場ハイコントラスト</option>
       </select>
-      <button type="button" class="header-btn accent" onclick="openSettingsModal()">⚙ 取引先・口座・自社設定</button>
+      <button type="button" class="header-btn accent" onclick="openSettingsModal()">⚙ 取引先・口座・角印設定</button>
       <button type="button" class="header-btn" onclick="exportBackupJson()">💾 バックアップ</button>
     </div>
   </header>
@@ -301,6 +346,7 @@
         <h2 class="card-title">
           <span>🧾 請求書作成（締め日〜締め日自動反映・税込表記）</span>
           <div class="title-actions">
+            <button type="button" class="btn btn-accent" style="min-height:32px; padding:5px 10px; font-size:12px;" onclick="openSettingsModal()">🧧 角印を設定</button>
             <button type="button" id="btnApplyClosing" class="btn btn-quick" onclick="applyClosingPeriodForSelectedClient(true)">↻ 締め日期間＆件名に反映</button>
             <button type="button" id="btnResetRemarks" class="btn btn-quick" onclick="resetRemarksFromBank()">↻ 振込先文言を再生成</button>
           </div>
@@ -332,6 +378,7 @@
         </div>
         <div class="invoice-toolbar">
           <div class="field"><label for="invSubject">工事名・件名（対象期間を含めて自由変更可）</label><input type="text" id="invSubject" value="工事請負代金（2026-11-21〜2026-12-20）" oninput="onSubjectManualInput()" /></div>
+          <div class="field" style="flex:0 1 190px;"><label for="invIssueDate">発行日（空欄時は終了日）</label><input type="date" id="invIssueDate" onchange="renderInvoice()" /></div>
         </div>
         <label class="check-row">
           <input type="checkbox" id="invAttachMaterials" checked onchange="renderInvoice()" />
@@ -377,19 +424,21 @@
             <div class="preview-scaler" id="previewScaler">
               <div class="a4-sheet frame-double" id="a4Sheet">
                 <div>
-                  <div class="doc-header">
-                    <div>
-                      <h1 class="doc-title">御 請 求 書</h1>
-                      <div class="doc-client" id="docClientName">御請求先 様</div>
-                      <div style="font-size:9.8pt; color:#1e293b; font-weight:700; margin-top:5px;" id="docSubjectText">件名：工事請負代金</div>
+                  <h1 class="doc-title-center">御 請 求 書</h1>
+                  <div class="doc-header-pdf">
+                    <div class="doc-left-pdf">
+                      <div class="doc-date-line" id="docIssueDateText">2026年12月20日</div>
+                      <div class="doc-client-pdf" id="docClientName">御請求先 様</div>
+                      <div class="doc-subject-pdf" id="docSubjectText">件名：工事請負代金</div>
+                      <div class="doc-greeting-pdf">毎度ありがとうございます。<br>下記の通り、ご請求申し上げます。</div>
                     </div>
-                    <div class="doc-company-wrap">
-                      <div class="doc-company" id="docCompanyBlock"></div>
-                      <div id="docStampSlot"></div>
+                    <div class="doc-company-wrap-pdf">
+                      <div class="doc-company-pdf" id="docCompanyBlock"></div>
+                      <div class="doc-stamp-overlay" id="docStampSlot"></div>
                     </div>
                   </div>
                   <div class="doc-total-box">
-                    <div><div style="font-size:9.8pt; font-weight:700; color:#334155;">ご請求金額（税込）</div><div style="font-size:8.2pt; color:#64748b;">消費税込みの合計金額</div></div>
+                    <div><div style="font-size:9.8pt; font-weight:700; color:#334155;">税込合計金額</div><div style="font-size:8.2pt; color:#64748b;">消費税込みのご請求金額</div></div>
                     <div class="doc-total-amount" id="docGrandTotal">¥0</div>
                   </div>
                 </div>
@@ -428,7 +477,7 @@
 
   <div class="modal-backdrop" id="settingsModal" onclick="closeSettingsOnBackdrop(event)">
     <div class="modal-panel">
-      <h2 class="card-title"><span>⚙ 取引先登録・振込口座・自社設定</span><button type="button" class="btn-danger" onclick="closeSettingsModal()">✕ 閉じる</button></h2>
+      <h2 class="card-title"><span>⚙ 取引先登録・振込口座・角印設定</span><button type="button" class="btn-danger" onclick="closeSettingsModal()">✕ 閉じる</button></h2>
       <div class="sub-section-box" id="clientMasterSection" style="margin-top:0;">
         <h3 class="sub-section-title">🏢 取引先（請求先）の事前登録・編集</h3>
         <div class="edit-banner" id="clientEditBanner"></div>
@@ -466,11 +515,11 @@
         <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;">
           <div class="stamp-preview-box" id="stampPreviewBox"><span style="font-size:11px; color:var(--text-muted);">未登録</span></div>
           <div style="flex:1 1 220px;">
-            <div class="field"><label for="stampFileInput">角印画像（背景透過PNG推奨）</label><input type="file" id="stampFileInput" accept="image/png,image/jpeg,image/webp" onchange="onStampFileSelected(event)" /></div>
+            <div class="field"><label for="stampFileInput">角印画像（`IMG_2392.png` など）を選択</label><input type="file" id="stampFileInput" accept="image/png,image/jpeg,image/webp" onchange="onStampFileSelected(event)" /></div>
             <label class="check-row" style="margin-top:8px;"><input type="checkbox" id="stampEnabled" checked onchange="updateStampPreview()" /><span>請求書・別紙に角印を表示する</span></label>
             <div class="form-grid cols-2">
-              <div class="field"><label for="stampSize">サイズ（px：<span id="stampSizeVal">64</span>）</label><input type="range" id="stampSize" min="40" max="110" step="2" value="64" oninput="updateStampPreview()" /></div>
-              <div class="field"><label for="stampOpacity">濃さ（%：<span id="stampOpacityVal">82</span>）</label><input type="range" id="stampOpacity" min="30" max="100" step="2" value="82" oninput="updateStampPreview()" /></div>
+              <div class="field"><label for="stampSize">サイズ（px：<span id="stampSizeVal">68</span>）</label><input type="range" id="stampSize" min="40" max="110" step="2" value="68" oninput="updateStampPreview()" /></div>
+              <div class="field"><label for="stampOpacity">濃さ（%：<span id="stampOpacityVal">85</span>）</label><input type="range" id="stampOpacity" min="30" max="100" step="2" value="85" oninput="updateStampPreview()" /></div>
             </div>
             <div class="btn-row" style="margin-top:8px;"><button type="button" class="btn-danger" onclick="clearStampImage()">角印を削除</button></div>
           </div>
@@ -498,7 +547,7 @@
     const STORAGE_KEY_MATERIALS = "aikata_san_materials_v1";
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
-    const MIN_INVOICE_ROWS = 22;
+    const MIN_INVOICE_ROWS = 21;
     const MIN_MAT_BLANK_ROWS = 30;
     const MAX_MAT_ROWS_PER_PAGE = 32;
 
@@ -506,7 +555,7 @@
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), selectedDateStr = new Date().toISOString().slice(0, 10);
     let settings = {
       company: "壱翔工務店", owner: "", showOwner: false, zip: "", address: "大阪府", tel: "", regNo: "",
-      stampDataUrl: "", stampEnabled: true, stampSize: 64, stampOpacity: 82,
+      stampDataUrl: "", stampEnabled: true, stampSize: 68, stampOpacity: 85,
       defaultBankId: "", bankAccounts: [], clientMaster: [], clientBankMap: {}
     };
 
@@ -520,6 +569,11 @@
     function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function pad2(n) { return String(n).padStart(2, "0"); }
     function toYmd(y, mZeroIndexed, d) { const maxDay = new Date(y, mZeroIndexed + 1, 0).getDate(); return y + "-" + pad2(mZeroIndexed + 1) + "-" + pad2(Math.min(Math.max(1, d), maxDay)); }
+    function formatJpDate(ymd) {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "";
+      const [y, m, d] = ymd.split("-").map(Number);
+      return y + "年" + m + "月" + d + "日";
+    }
     function calcTax10(subtotalExTax) { return Math.floor((Number(subtotalExTax) || 0) * 0.1); }
 
     function computeClosingPeriod(closingDay, refMonthStr) {
@@ -598,7 +652,7 @@
           settings = {
             ...settings, ...p,
             showOwner: Boolean(p.showOwner), stampEnabled: p.stampEnabled !== false,
-            stampSize: Number(p.stampSize) || 64, stampOpacity: Number(p.stampOpacity) || 82,
+            stampSize: Number(p.stampSize) || 68, stampOpacity: Number(p.stampOpacity) || 85,
             bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [],
             clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [],
             clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {}
@@ -635,15 +689,15 @@
 
     function buildStampHtml() {
       if (!settings.stampEnabled || !settings.stampDataUrl) return "";
-      const sz = Math.max(36, Math.min(130, Number(settings.stampSize) || 64));
-      const op = Math.max(0.2, Math.min(1, (Number(settings.stampOpacity) || 82) / 100));
+      const sz = Math.max(36, Math.min(130, Number(settings.stampSize) || 68));
+      const op = Math.max(0.2, Math.min(1, (Number(settings.stampOpacity) || 85) / 100));
       return '<img class="doc-stamp-img" src="' + settings.stampDataUrl + '" alt="角印" style="width:' + sz + 'px; height:' + sz + 'px; opacity:' + op + ';" />';
     }
 
     function onStampFileSelected(e) {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (ev) { settings.stampDataUrl = String(ev.target.result || ""); persistSettingsOnly(); updateStampPreview(); renderInvoice(); };
+      reader.onload = function (ev) { settings.stampDataUrl = String(ev.target.result || ""); persistSettingsOnly(); updateStampPreview(); renderInvoice(); showToast("角印を取り込みました"); };
       reader.readAsDataURL(file);
     }
 
@@ -656,8 +710,8 @@
     function updateStampPreview() {
       const enabledEl = document.getElementById("stampEnabled"), sizeEl = document.getElementById("stampSize"), opEl = document.getElementById("stampOpacity");
       if (enabledEl) settings.stampEnabled = enabledEl.checked;
-      if (sizeEl) { settings.stampSize = Number(sizeEl.value) || 64; document.getElementById("stampSizeVal").textContent = String(settings.stampSize); }
-      if (opEl) { settings.stampOpacity = Number(opEl.value) || 82; document.getElementById("stampOpacityVal").textContent = String(settings.stampOpacity); }
+      if (sizeEl) { settings.stampSize = Number(sizeEl.value) || 68; document.getElementById("stampSizeVal").textContent = String(settings.stampSize); }
+      if (opEl) { settings.stampOpacity = Number(opEl.value) || 85; document.getElementById("stampOpacityVal").textContent = String(settings.stampOpacity); }
       const box = document.getElementById("stampPreviewBox"); if (!box) return;
       if (!settings.stampDataUrl) { box.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">未登録</span>'; return; }
       const sz = Math.min(84, Math.max(36, settings.stampSize)), op = settings.stampEnabled ? (settings.stampOpacity / 100) : 0.25;
@@ -939,7 +993,7 @@
             '<div class="preview-scaler mat-scaler">' +
               '<div class="a4-sheet frame-simple mat-sheet">' +
                 '<div>' +
-                  '<div class="doc-header"><div><h2 class="doc-title" style="font-size:17pt;">材料明細書（別紙・税別）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:4px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div>' + stampHtml + '</div></div>' +
+                  '<div class="doc-header"><div><h2 class="doc-title">材料明細書（別紙・税別）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:4px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div><div class="doc-stamp-overlay">' + stampHtml + '</div></div></div>' +
                   '<table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税別）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税別）</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' +
                 '</div>' +
                 '<div class="doc-footer-group">' + summaryHtml + '</div>' +
@@ -956,12 +1010,14 @@
       const detailMode = document.getElementById("invDetailMode").value, frameStyle = document.getElementById("invFrameStyle").value;
       const subject = document.getElementById("invSubject").value.trim() || "工事請負代金", remarks = document.getElementById("invRemarks").value;
       const attachMaterials = document.getElementById("invAttachMaterials").checked;
+      const issueDateRaw = document.getElementById("invIssueDate").value || document.getElementById("invEndDate").value || new Date().toISOString().slice(0, 10);
 
       const matList = getFilteredMaterialsForInvoice();
       const matTotalExTax = matList.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
       const matTotalTaxIncl = matTotalExTax + calcTax10(matTotalExTax);
 
       document.getElementById("a4Sheet").className = "a4-sheet " + frameStyle;
+      document.getElementById("docIssueDateText").textContent = formatJpDate(issueDateRaw);
       document.getElementById("docClientName").textContent = client + " 御中";
       document.getElementById("docSubjectText").textContent = "件名：" + subject;
       const companyHtml = buildCompanyHtml();
@@ -1017,24 +1073,11 @@
 
     function printInvoiceSheet() {
       const sheets = [...document.querySelectorAll(".a4-sheet")].map((el) => ({
-        el,
-        t: el.style.transform,
-        m: el.style.marginBottom,
-        mh: el.style.minHeight
+        el, t: el.style.transform, m: el.style.marginBottom, mh: el.style.minHeight
       }));
-      sheets.forEach((s) => {
-        s.el.style.transform = "none";
-        s.el.style.marginBottom = "0px";
-        s.el.style.minHeight = "0px";
-      });
+      sheets.forEach((s) => { s.el.style.transform = "none"; s.el.style.marginBottom = "0px"; s.el.style.minHeight = "0px"; });
       window.print();
-      setTimeout(() => {
-        sheets.forEach((s) => {
-          s.el.style.transform = s.t;
-          s.el.style.marginBottom = s.m;
-          s.el.style.minHeight = s.mh;
-        });
-      }, 400);
+      setTimeout(() => { sheets.forEach((s) => { s.el.style.transform = s.t; s.el.style.marginBottom = s.m; s.el.style.minHeight = s.mh; }); }, 400);
     }
 
     function renderDashboard() {
@@ -1095,8 +1138,8 @@
       ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || "");
       document.getElementById("setShowOwner").checked = Boolean(settings.showOwner);
       document.getElementById("stampEnabled").checked = settings.stampEnabled !== false;
-      document.getElementById("stampSize").value = String(settings.stampSize || 64);
-      document.getElementById("stampOpacity").value = String(settings.stampOpacity || 82);
+      document.getElementById("stampSize").value = String(settings.stampSize || 68);
+      document.getElementById("stampOpacity").value = String(settings.stampOpacity || 85);
       updateStampPreview(); updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList(); document.getElementById("settingsModal").classList.add("open");
     }
     function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
@@ -1105,8 +1148,8 @@
       ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim());
       settings.showOwner = document.getElementById("setShowOwner").checked;
       settings.stampEnabled = document.getElementById("stampEnabled").checked;
-      settings.stampSize = Number(document.getElementById("stampSize").value) || 64;
-      settings.stampOpacity = Number(document.getElementById("stampOpacity").value) || 82;
+      settings.stampSize = Number(document.getElementById("stampSize").value) || 68;
+      settings.stampOpacity = Number(document.getElementById("stampOpacity").value) || 85;
       persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice(); showToast("設定を保存しました");
     }
     function exportBackupJson() { const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, records, materialItems }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "aikata-san-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url); }
