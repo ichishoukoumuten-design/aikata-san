@@ -42,9 +42,9 @@
     .nav-tabs { display: flex; gap: 4px; padding: 8px 10px; background: var(--bg-card); border-bottom: 1px solid var(--border); overflow-x: auto; width: 100%; }
     .nav-tab { flex: 1 0 auto; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .nav-tab.active { background: var(--primary); color: #ffffff; border-color: var(--accent); }
-    .main-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px; overflow-x: hidden; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); width: 100%; max-width: 100%; overflow: hidden; }
-    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .main-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 8px; overflow-x: hidden; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-bottom: 12px; box-shadow: var(--shadow); width: 100%; max-width: 100%; overflow: hidden; }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 10px 0; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .title-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; position: relative; z-index: 3; }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
     @media (min-width: 680px) {
@@ -52,6 +52,8 @@
       .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
       .form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
       .header-actions { width: auto; margin-top: 0; }
+      .main-container { padding: 12px; }
+      .card { padding: 14px; }
     }
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
@@ -79,34 +81,42 @@
     .cal-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .cal-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main); }
     .cal-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: left; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: left; }
     .cal-dow { font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 0; text-align: center; }
     .cal-dow.sun { color: #dc2626; }
     .cal-dow.sat { color: #2563eb; }
     .cal-day {
-      border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 8px;
-      min-height: 78px; padding: 4px; cursor: pointer; display: flex; flex-direction: column;
-      align-items: stretch; justify-content: flex-start; gap: 2px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 6px;
+      min-height: 82px; padding: 2px 2px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: stretch; justify-content: flex-start; gap: 2px; font-size: 11px; font-weight: 700;
       color: var(--text-main); min-width: 0; overflow: hidden;
     }
     .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
-    .cal-num { font-size: 11.5px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+    .cal-day-top { display: flex; align-items: center; justify-content: space-between; gap: 1px; }
+    .cal-num { font-size: 10px; font-weight: 800; line-height: 1.1; white-space: nowrap; letter-spacing: -0.04em; }
     .cal-day.sun .cal-num { color: #dc2626; }
     .cal-day.sat .cal-num { color: #2563eb; }
-    .cal-total-man { font-size: 9.5px; font-weight: 800; color: var(--text-muted); line-height: 1.1; white-space: nowrap; }
+    .cal-total-man { font-size: 9px; font-weight: 800; color: var(--text-muted); line-height: 1.1; white-space: nowrap; letter-spacing: -0.03em; }
     .cal-day.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
     .cal-entry {
-      font-size: 10px; line-height: 1.2; font-weight: 700; padding: 2px 3px;
-      border-radius: 4px; border-left: 3px solid var(--primary);
-      background: rgba(255, 255, 255, 0.85); color: #0f172a;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 9px; line-height: 1.15; font-weight: 700; padding: 2px 2px 2px 3px;
+      border-radius: 3px; border-left: 2.5px solid var(--primary);
+      background: rgba(255, 255, 255, 0.9); color: #0f172a;
+      white-space: normal; word-break: break-all; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     body[data-theme="dark-gold"] .cal-entry,
     body[data-theme="high-contrast"] .cal-entry { background: rgba(15, 23, 42, 0.72); color: #f8fafc; }
-    .cal-more { font-size: 9.5px; font-weight: 800; color: var(--primary); padding: 0 2px; text-align: right; }
+    .cal-more { font-size: 9px; font-weight: 800; color: var(--primary); padding: 0 1px; text-align: right; }
     body[data-theme="dark-gold"] .cal-more,
     body[data-theme="high-contrast"] .cal-more { color: var(--accent); }
+    @media (min-width: 680px) {
+      .cal-grid { gap: 4px; }
+      .cal-day { padding: 4px; min-height: 92px; }
+      .cal-num { font-size: 12px; letter-spacing: 0; }
+      .cal-total-man { font-size: 10px; }
+      .cal-entry { font-size: 10.5px; padding: 2px 4px; }
+    }
     .color-presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .color-chip { width: 24px; height: 24px; border-radius: 999px; border: 2px solid rgba(0,0,0,0.18); cursor: pointer; padding: 0; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
@@ -227,7 +237,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.6・21日〜20日カレンダー</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.7・現場名2行表示</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -264,7 +274,7 @@
         <div class="cal-header">
           <button type="button" class="btn" onclick="shiftCalendarMonth(-1)">◀ 前月</button>
           <div class="cal-month-wrap">
-            <div class="cal-month-title" id="calMonthTitle">2026年12月</div>
+            <div class="cal-month-title" id="calMonthTitle">2026年12月度</div>
             <div class="cal-period-sub" id="calPeriodSub">2026/11/21 〜 2026/12/20</div>
           </div>
           <button type="button" class="btn" onclick="shiftCalendarMonth(1)">翌月 ▶</button>
@@ -582,19 +592,14 @@
 
     function shortenSiteName(siteName) {
       const s = String(siteName || "現場未指定").trim();
-      const cityMatch = s.match(/^(?:大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県)?(?:高石市|堺市|大阪市|大津市|京都市|神戸市|西宮市|尼崎市)/);
-      const rest = cityMatch ? s.slice(cityMatch[0].length) : s;
-      const core = (rest || s).replace(/(新築工事|改修工事|リフォーム工事|内装工事|造作工事)/g, "").trim() || s;
-      return core.length > 8 ? core.slice(0, 8) + "…" : core;
+      const core = s.replace(/^(?:大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県)?(?:高石市|堺市|大阪市|大津市|京都市|神戸市|西宮市|尼崎市)/, "").trim() || s;
+      return core.length > 14 ? core.slice(0, 14) + "…" : core;
     }
 
     function getCycleMonthForDate(ymd) {
       if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return { year: calViewYear, month: calViewMonth };
       const [y, m, d] = ymd.split("-").map(Number);
-      if (d >= 21) {
-        const next = new Date(y, m, 1);
-        return { year: next.getFullYear(), month: next.getMonth() };
-      }
+      if (d >= 21) { const next = new Date(y, m, 1); return { year: next.getFullYear(), month: next.getMonth() }; }
       return { year: y, month: m - 1 };
     }
 
@@ -610,7 +615,6 @@
     }
 
     function cleanHolderName(holder) { return String(holder || "").replace(/[（(][^）)]*[）)]/g, "").replace(/\s+/g, " ").trim(); }
-
     function formatBankText(bank) {
       if (!bank) return "";
       const lines = [];
@@ -621,148 +625,54 @@
       if (holder) lines.push(holder);
       return lines.join("\n");
     }
-
-    function sanitizeExtraNote(noteLine) {
-      const t = String(noteLine || "").trim();
-      if (!t) return "";
-      if (/^\d{1,2}日締め.*払[いり]?$/.test(t)) return "";
-      return t;
-    }
-
+    function sanitizeExtraNote(noteLine) { const t = String(noteLine || "").trim(); if (!t || /^\d{1,2}日締め.*払[いり]?$/.test(t)) return ""; return t; }
     function buildRemarksTemplate(master, bank, noteLine) {
-      const parts = [];
-      const bankStr = formatBankText(bank);
+      const parts = [], bankStr = formatBankText(bank);
       if (bankStr) parts.push("【お振込先】\n" + bankStr);
       parts.push("※ご入金日につきましては、取り決め通りお願い致します。");
       parts.push("※振込手数料は貴社にてご負担をお願い致します。");
-      const cleanNote = sanitizeExtraNote(noteLine);
-      if (cleanNote) parts.push(cleanNote);
+      const cleanNote = sanitizeExtraNote(noteLine); if (cleanNote) parts.push(cleanNote);
       return parts.join("\n");
     }
-
     function resolveActiveBankForClient(client) {
       const selectedBankId = document.getElementById("invBankSelect") ? document.getElementById("invBankSelect").value : "";
       if (selectedBankId) { const hit = settings.bankAccounts.find((b) => b.id === selectedBankId); if (hit) return hit; }
-      const master = client ? settings.clientMaster.find((c) => c.name === client) : null;
-      const mapCfg = client ? settings.clientBankMap[client] : null;
+      const master = client ? settings.clientMaster.find((c) => c.name === client) : null, mapCfg = client ? settings.clientBankMap[client] : null;
       const fallbackId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || "";
       if (fallbackId) { const hit = settings.bankAccounts.find((b) => b.id === fallbackId); if (hit) return hit; }
       return settings.bankAccounts[0] || null;
     }
-
     function resetRemarksFromBank() {
-      const client = document.getElementById("invClientSelect").value;
-      const master = client ? settings.clientMaster.find((c) => c.name === client) : null;
-      const bankObj = resolveActiveBankForClient(client);
+      const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null, bankObj = resolveActiveBankForClient(client);
       if (bankObj && document.getElementById("invBankSelect")) document.getElementById("invBankSelect").value = bankObj.id;
       const noteLine = (master && master.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || "";
-      document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine);
-      renderInvoice(); showToast("振込先文言を再生成しました");
+      document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine); renderInvoice(); showToast("振込先文言を再生成しました");
     }
-
     function syncClientMasterAndMap() {
       if (!Array.isArray(settings.clientMaster)) settings.clientMaster = [];
       if (!settings.clientBankMap || typeof settings.clientBankMap !== "object") settings.clientBankMap = {};
-      Object.keys(settings.clientBankMap).forEach((name) => {
-        if (!settings.clientMaster.some((c) => c.name === name)) {
-          const cfg = settings.clientBankMap[name] || {};
-          settings.clientMaster.push({ name, defaultSite: "", unitPrice: 22000, closingDay: 31, paymentTerms: "翌月末払い", bankId: cfg.bankId || "", note: cfg.note || "", color: getClientColor(name) });
-        }
-      });
-      settings.clientMaster.forEach((c, i) => {
-        if (!c.closingDay) c.closingDay = 31;
-        if (!c.paymentTerms) c.paymentTerms = "翌月末払い";
-        if (!c.color) c.color = COLOR_PALETTE[i % COLOR_PALETTE.length];
-        settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" };
-      });
+      Object.keys(settings.clientBankMap).forEach((name) => { if (!settings.clientMaster.some((c) => c.name === name)) { const cfg = settings.clientBankMap[name] || {}; settings.clientMaster.push({ name, defaultSite: "", unitPrice: 22000, closingDay: 31, paymentTerms: "翌月末払い", bankId: cfg.bankId || "", note: cfg.note || "", color: getClientColor(name) }); } });
+      settings.clientMaster.forEach((c, i) => { if (!c.closingDay) c.closingDay = 31; if (!c.paymentTerms) c.paymentTerms = "翌月末払い"; if (!c.color) c.color = COLOR_PALETTE[i % COLOR_PALETTE.length]; settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" }; });
     }
-
     function loadState() {
       try { const r = localStorage.getItem(STORAGE_KEY_RECORDS); if (r) records = JSON.parse(r); } catch (e) { records = []; }
       try { const m = localStorage.getItem(STORAGE_KEY_MATERIALS); if (m) materialItems = JSON.parse(m); } catch (e) { materialItems = []; }
-      try {
-        const s = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        if (s) {
-          const p = JSON.parse(s);
-          settings = {
-            ...settings, ...p,
-            showOwner: Boolean(p.showOwner), stampEnabled: p.stampEnabled !== false,
-            stampSize: Number(p.stampSize) || 68, stampOpacity: Number(p.stampOpacity) || 85,
-            bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [],
-            clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [],
-            clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {}
-          };
-        }
-      } catch (e) {}
-      syncClientMasterAndMap();
-      applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "navy-pro", false);
-      const today = new Date().toISOString().slice(0, 10);
-      selectedDateStr = today;
-      const cycle = getCycleMonthForDate(today);
-      calViewYear = cycle.year; calViewMonth = cycle.month;
-      document.getElementById("dDate").value = today;
-      document.getElementById("invRefMonth").value = today.slice(0, 7);
-      document.getElementById("invStartDate").value = today.slice(0, 7) + "-01"; document.getElementById("invEndDate").value = today;
+      try { const s = localStorage.getItem(STORAGE_KEY_SETTINGS); if (s) { const p = JSON.parse(s); settings = { ...settings, ...p, showOwner: Boolean(p.showOwner), stampEnabled: p.stampEnabled !== false, stampSize: Number(p.stampSize) || 68, stampOpacity: Number(p.stampOpacity) || 85, bankAccounts: Array.isArray(p.bankAccounts) ? p.bankAccounts : [], clientMaster: Array.isArray(p.clientMaster) ? p.clientMaster : [], clientBankMap: p.clientBankMap && typeof p.clientBankMap === "object" ? p.clientBankMap : {} }; } } catch (e) {}
+      syncClientMasterAndMap(); applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "navy-pro", false);
+      const today = new Date().toISOString().slice(0, 10); selectedDateStr = today; const cycle = getCycleMonthForDate(today); calViewYear = cycle.year; calViewMonth = cycle.month;
+      document.getElementById("dDate").value = today; document.getElementById("invRefMonth").value = today.slice(0, 7); document.getElementById("invStartDate").value = today.slice(0, 7) + "-01"; document.getElementById("invEndDate").value = today;
     }
-
     function saveRecords() { localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records)); }
     function saveMaterials() { localStorage.setItem(STORAGE_KEY_MATERIALS, JSON.stringify(materialItems)); }
     function persistSettingsOnly() { syncClientMasterAndMap(); localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings)); }
     function applyTheme(theme, persist = true) { document.body.setAttribute("data-theme", theme); const sel = document.getElementById("themeSelect"); if (sel) sel.value = theme; if (persist) localStorage.setItem(STORAGE_KEY_THEME, theme); }
     function changeTheme(theme) { applyTheme(theme, true); renderCalendar(); }
-
-    function buildCompanyHtml() {
-      const zipRaw = String(settings.zip || "").trim();
-      const zipText = zipRaw ? (zipRaw.startsWith("〒") ? zipRaw : "〒" + zipRaw) : "";
-      return [
-        zipText ? '<div class="doc-company-zip">' + escapeHtml(zipText) + '</div>' : "",
-        settings.address ? '<div class="doc-company-addr">' + escapeHtml(settings.address) + '</div>' : "",
-        settings.company ? '<div class="doc-company-name">' + escapeHtml(settings.company) + '</div>' : "",
-        (settings.showOwner && settings.owner) ? '<div class="doc-company-owner">' + escapeHtml(settings.owner) + '</div>' : "",
-        settings.tel ? '<div class="doc-company-tel">TEL：' + escapeHtml(settings.tel) + '</div>' : "",
-        settings.regNo ? '<div class="doc-company-tel">' + escapeHtml(settings.regNo) + '</div>' : ""
-      ].join("");
-    }
-
-    function buildStampHtml() {
-      if (!settings.stampEnabled || !settings.stampDataUrl) return "";
-      const sz = Math.max(36, Math.min(130, Number(settings.stampSize) || 68));
-      const op = Math.max(0.2, Math.min(1, (Number(settings.stampOpacity) || 85) / 100));
-      return '<img class="doc-stamp-img" src="' + settings.stampDataUrl + '" alt="角印" style="width:' + sz + 'px; height:' + sz + 'px; opacity:' + op + ';" />';
-    }
-
-    function onStampFileSelected(e) {
-      const file = e.target.files && e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) { settings.stampDataUrl = String(ev.target.result || ""); persistSettingsOnly(); updateStampPreview(); renderInvoice(); showToast("角印を取り込みました"); };
-      reader.readAsDataURL(file);
-    }
-
-    function clearStampImage() {
-      settings.stampDataUrl = "";
-      const fi = document.getElementById("stampFileInput"); if (fi) fi.value = "";
-      persistSettingsOnly(); updateStampPreview(); renderInvoice();
-    }
-
-    function updateStampPreview() {
-      const enabledEl = document.getElementById("stampEnabled"), sizeEl = document.getElementById("stampSize"), opEl = document.getElementById("stampOpacity");
-      if (enabledEl) settings.stampEnabled = enabledEl.checked;
-      if (sizeEl) { settings.stampSize = Number(sizeEl.value) || 68; document.getElementById("stampSizeVal").textContent = String(settings.stampSize); }
-      if (opEl) { settings.stampOpacity = Number(opEl.value) || 85; document.getElementById("stampOpacityVal").textContent = String(settings.stampOpacity); }
-      const box = document.getElementById("stampPreviewBox"); if (!box) return;
-      if (!settings.stampDataUrl) { box.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">未登録</span>'; return; }
-      const sz = Math.min(84, Math.max(36, settings.stampSize)), op = settings.stampEnabled ? (settings.stampOpacity / 100) : 0.25;
-      box.innerHTML = '<img src="' + settings.stampDataUrl + '" alt="角印プレビュー" style="width:' + sz + 'px; height:' + sz + 'px; object-fit:contain; opacity:' + op + '; mix-blend-mode:multiply;" />';
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".nav-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
-      document.querySelectorAll(".tab-panel").forEach((panel) => panel.style.display = panel.id === "tab-" + tabName ? "block" : "none");
-      if (tabName === "invoice") { refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); fitA4PreviewScale(); }
-      else if (tabName === "dashboard") { renderDashboard(); }
-      else if (tabName === "daily") { renderCalendar(); }
-    }
-
+    function buildCompanyHtml() { const zipRaw = String(settings.zip || "").trim(), zipText = zipRaw ? (zipRaw.startsWith("〒") ? zipRaw : "〒" + zipRaw) : ""; return [zipText ? '<div class="doc-company-zip">' + escapeHtml(zipText) + '</div>' : "", settings.address ? '<div class="doc-company-addr">' + escapeHtml(settings.address) + '</div>' : "", settings.company ? '<div class="doc-company-name">' + escapeHtml(settings.company) + '</div>' : "", (settings.showOwner && settings.owner) ? '<div class="doc-company-owner">' + escapeHtml(settings.owner) + '</div>' : "", settings.tel ? '<div class="doc-company-tel">TEL：' + escapeHtml(settings.tel) + '</div>' : "", settings.regNo ? '<div class="doc-company-tel">' + escapeHtml(settings.regNo) + '</div>' : ""].join(""); }
+    function buildStampHtml() { if (!settings.stampEnabled || !settings.stampDataUrl) return ""; const sz = Math.max(36, Math.min(130, Number(settings.stampSize) || 68)), op = Math.max(0.2, Math.min(1, (Number(settings.stampOpacity) || 85) / 100)); return '<img class="doc-stamp-img" src="' + settings.stampDataUrl + '" alt="角印" style="width:' + sz + 'px; height:' + sz + 'px; opacity:' + op + ';" />'; }
+    function onStampFileSelected(e) { const file = e.target.files && e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = function (ev) { settings.stampDataUrl = String(ev.target.result || ""); persistSettingsOnly(); updateStampPreview(); renderInvoice(); showToast("角印を取り込みました"); }; reader.readAsDataURL(file); }
+    function clearStampImage() { settings.stampDataUrl = ""; const fi = document.getElementById("stampFileInput"); if (fi) fi.value = ""; persistSettingsOnly(); updateStampPreview(); renderInvoice(); }
+    function updateStampPreview() { const enabledEl = document.getElementById("stampEnabled"), sizeEl = document.getElementById("stampSize"), opEl = document.getElementById("stampOpacity"); if (enabledEl) settings.stampEnabled = enabledEl.checked; if (sizeEl) { settings.stampSize = Number(sizeEl.value) || 68; document.getElementById("stampSizeVal").textContent = String(settings.stampSize); } if (opEl) { settings.stampOpacity = Number(opEl.value) || 85; document.getElementById("stampOpacityVal").textContent = String(settings.stampOpacity); } const box = document.getElementById("stampPreviewBox"); if (!box) return; if (!settings.stampDataUrl) { box.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">未登録</span>'; return; } const sz = Math.min(84, Math.max(36, settings.stampSize)), op = settings.stampEnabled ? (settings.stampOpacity / 100) : 0.25; box.innerHTML = '<img src="' + settings.stampDataUrl + '" alt="角印プレビュー" style="width:' + sz + 'px; height:' + sz + 'px; object-fit:contain; opacity:' + op + '; mix-blend-mode:multiply;" />'; }
+    function switchTab(tabName) { document.querySelectorAll(".nav-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName)); document.querySelectorAll(".tab-panel").forEach((panel) => panel.style.display = panel.id === "tab-" + tabName ? "block" : "none"); if (tabName === "invoice") { refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); fitA4PreviewScale(); } else if (tabName === "dashboard") { renderDashboard(); } else if (tabName === "daily") { renderCalendar(); } }
     function shiftCalendarMonth(delta) { calViewMonth += delta; if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; } else if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; } renderCalendar(); }
     function selectCalendarDay(ymd) { selectedDateStr = ymd; document.getElementById("dDate").value = ymd; renderCalendar(); document.getElementById("dailyForm").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     function onDailyDateInputChanged() { const val = document.getElementById("dDate").value; if (val) { selectedDateStr = val; const cycle = getCycleMonthForDate(val); calViewYear = cycle.year; calViewMonth = cycle.month; renderCalendar(); } }
@@ -770,9 +680,7 @@
     function renderCalendar() {
       const titleEl = document.getElementById("calMonthTitle"), subEl = document.getElementById("calPeriodSub"), gridEl = document.getElementById("calendarGrid"), badgeEl = document.getElementById("selectedDateBadge"), legendEl = document.getElementById("calLegend");
       if (!titleEl || !gridEl) return;
-
-      const refYm = calViewYear + "-" + pad2(calViewMonth + 1);
-      const period = computeClosingPeriod(20, refYm);
+      const refYm = calViewYear + "-" + pad2(calViewMonth + 1), period = computeClosingPeriod(20, refYm);
       titleEl.textContent = calViewYear + "年" + (calViewMonth + 1) + "月度";
       if (subEl) subEl.textContent = period.start.replace(/-/g, "/") + " 〜 " + period.end.replace(/-/g, "/");
       if (badgeEl) badgeEl.textContent = "選択中：" + (selectedDateStr || "-");
@@ -781,182 +689,54 @@
       const endObj = new Date(Number(period.end.slice(0, 4)), Number(period.end.slice(5, 7)) - 1, Number(period.end.slice(8, 10)));
       const totalDays = Math.round((endObj - startObj) / 86400000) + 1;
 
-      const periodClients = new Map();
-      const dayEntriesMap = new Map();
-
+      const periodClients = new Map(), dayEntriesMap = new Map();
       records.forEach((r) => {
         if (!r.date) return;
-        const client = (r.client || "未設定").trim();
-        const site = (r.site || "現場未指定").trim();
-        const man = Number(r.manDays) || 0;
-        if (r.date >= period.start && r.date <= period.end && !periodClients.has(client)) {
-          periodClients.set(client, getClientColor(client));
-        }
+        const client = (r.client || "未設定").trim(), site = (r.site || "現場未指定").trim(), man = Number(r.manDays) || 0;
+        if (r.date >= period.start && r.date <= period.end && !periodClients.has(client)) periodClients.set(client, getClientColor(client));
         if (!dayEntriesMap.has(r.date)) dayEntriesMap.set(r.date, new Map());
-        const dMap = dayEntriesMap.get(r.date);
-        const key = client + "｜" + site;
+        const dMap = dayEntriesMap.get(r.date), key = client + "｜" + site;
         if (!dMap.has(key)) dMap.set(key, { client, site, manDays: 0, color: getClientColor(client) });
         dMap.get(key).manDays = Number((dMap.get(key).manDays + man).toFixed(1));
       });
 
-      if (legendEl) {
-        legendEl.innerHTML = [...periodClients.entries()].map(([name, color]) =>
-          '<span class="cal-legend-item"><span class="cal-legend-dot" style="background:' + escapeHtml(color) + ';"></span>' + escapeHtml(name) + '</span>'
-        ).join("");
-      }
+      if (legendEl) legendEl.innerHTML = [...periodClients.entries()].map(([name, color]) => '<span class="cal-legend-item"><span class="cal-legend-dot" style="background:' + escapeHtml(color) + ';"></span>' + escapeHtml(name) + '</span>').join("");
 
-      const firstDay = startObj.getDay();
-      const cells = [];
+      const firstDay = startObj.getDay(), cells = [];
       for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-day empty"></div>');
-
       for (let i = 0; i < totalDays; i++) {
         const cur = new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + i);
         const ymd = cur.getFullYear() + "-" + pad2(cur.getMonth() + 1) + "-" + pad2(cur.getDate());
         const dow = cur.getDay(), dowCls = dow === 0 ? "sun" : (dow === 6 ? "sat" : "");
-        const dayLabel = (cur.getMonth() + 1 === calViewMonth + 1 ? "" : (cur.getMonth() + 1) + "/") + cur.getDate();
-
-        const dMap = dayEntriesMap.get(ymd);
-        const list = dMap ? [...dMap.values()] : [];
+        const dayLabel = (cur.getDate() === 21 && cur.getMonth() + 1 !== calViewMonth + 1) ? ((cur.getMonth() + 1) + "/" + cur.getDate()) : String(cur.getDate());
+        const dMap = dayEntriesMap.get(ymd), list = dMap ? [...dMap.values()] : [];
         const totalMan = Number(list.reduce((acc, item) => acc + item.manDays, 0).toFixed(1));
-        const shown = list.slice(0, 2);
-        const extra = list.length - shown.length;
-
-        const entriesHtml = shown.map((item) =>
-          '<div class="cal-entry" style="border-left-color:' + escapeHtml(item.color) + '; background:' + escapeHtml(item.color) + '22;" title="' + escapeHtml(item.client + " / " + item.site + " (" + item.manDays + "人工)") + '">' +
-            escapeHtml(shortenSiteName(item.site)) +
-          '</div>'
-        ).join("");
-
-        cells.push(
-          '<button type="button" class="cal-day ' + dowCls + (ymd === selectedDateStr ? " selected" : "") + '" onclick="selectCalendarDay(\'' + ymd + '\')">' +
-            '<div class="cal-day-top"><span class="cal-num">' + dayLabel + '</span>' + (totalMan > 0 ? '<span class="cal-total-man">' + totalMan + '人</span>' : '') + '</div>' +
-            entriesHtml +
-            (extra > 0 ? '<div class="cal-more">+' + extra + '件</div>' : '') +
-          '</button>'
-        );
+        const shown = list.slice(0, 2), extra = list.length - shown.length;
+        const entriesHtml = shown.map((item) => '<div class="cal-entry" style="border-left-color:' + escapeHtml(item.color) + '; background:' + escapeHtml(item.color) + '22;" title="' + escapeHtml(item.client + " / " + item.site + " (" + item.manDays + "人工)") + '">' + escapeHtml(shortenSiteName(item.site)) + '</div>').join("");
+        cells.push('<button type="button" class="cal-day ' + dowCls + (ymd === selectedDateStr ? " selected" : "") + '" onclick="selectCalendarDay(\'' + ymd + '\')"><div class="cal-day-top"><span class="cal-num">' + dayLabel + '</span>' + (totalMan > 0 ? '<span class="cal-total-man">' + totalMan + '人</span>' : '') + '</div>' + entriesHtml + (extra > 0 ? '<div class="cal-more">+' + extra + '件</div>' : '') + '</button>');
       }
       gridEl.innerHTML = cells.join("");
     }
 
-    function applyPreviousDayRecord() {
-      if (!records.length) { alert("コピー元となる過去の日報データがありません。"); return; }
-      const targetDate = document.getElementById("dDate").value || selectedDateStr || "", sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      const prevRec = targetDate ? (sorted.find((r) => (r.date || "") < targetDate) || sorted[0]) : sorted[0];
-      if (!prevRec) return;
-      document.getElementById("dClient").value = prevRec.client || ""; document.getElementById("dSite").value = prevRec.site || "";
-      document.getElementById("dWorkType").value = prevRec.workType || "工事作業"; document.getElementById("dManDays").value = Number(prevRec.manDays) || 1.0;
-      document.getElementById("dUnitPrice").value = Number(prevRec.unitPrice) || 22000;
-      ["dParking", "dHighway", "dMaterial", "dMisc"].forEach((id) => document.getElementById(id).value = "0"); document.getElementById("dMemo").value = ""; refreshDailyClientSelect();
-    }
-
-    function refreshDailyClientSelect() {
-      const sel = document.getElementById("dClientSelect"); if (!sel) return;
-      const cur = document.getElementById("dClient").value.trim();
-      sel.innerHTML = ['<option value="">-- 事前登録した取引先から選ぶ --</option>'].concat(settings.clientMaster.map((c) => '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(c.name + "（" + (c.closingDay || 31) + "日締・" + (c.paymentTerms || "翌月末払い") + "）") + '</option>')).join("");
-      sel.value = (cur && settings.clientMaster.some((c) => c.name === cur)) ? cur : "";
-    }
-
-    function onDailyClientSelectChanged() {
-      const chosenName = document.getElementById("dClientSelect").value; if (!chosenName) return;
-      document.getElementById("dClient").value = chosenName;
-      const master = settings.clientMaster.find((c) => c.name === chosenName);
-      if (master) { if (master.defaultSite && !document.getElementById("dSite").value.trim()) document.getElementById("dSite").value = master.defaultSite; if (Number(master.unitPrice) > 0) document.getElementById("dUnitPrice").value = Number(master.unitPrice); }
-    }
-
-    function addDailyRecord(e) {
-      e.preventDefault();
-      const dateVal = document.getElementById("dDate").value;
-      records.unshift({
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date: dateVal, client: document.getElementById("dClient").value.trim(), site: document.getElementById("dSite").value.trim(),
-        workType: document.getElementById("dWorkType").value.trim() || "工事作業", manDays: parseFloat(document.getElementById("dManDays").value) || 0,
-        unitPrice: parseFloat(document.getElementById("dUnitPrice").value) || 0, parking: parseFloat(document.getElementById("dParking").value) || 0,
-        highway: parseFloat(document.getElementById("dHighway").value) || 0, material: parseFloat(document.getElementById("dMaterial").value) || 0,
-        misc: parseFloat(document.getElementById("dMisc").value) || 0, memo: document.getElementById("dMemo").value.trim()
-      });
-      selectedDateStr = dateVal; saveRecords(); renderAll();
-      ["dParking", "dHighway", "dMaterial", "dMisc"].forEach((id) => document.getElementById(id).value = "0"); document.getElementById("dMemo").value = "";
-    }
-
+    function applyPreviousDayRecord() { if (!records.length) { alert("コピー元となる過去の日報データがありません。"); return; } const targetDate = document.getElementById("dDate").value || selectedDateStr || "", sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || "")); const prevRec = targetDate ? (sorted.find((r) => (r.date || "") < targetDate) || sorted[0]) : sorted[0]; if (!prevRec) return; document.getElementById("dClient").value = prevRec.client || ""; document.getElementById("dSite").value = prevRec.site || ""; document.getElementById("dWorkType").value = prevRec.workType || "工事作業"; document.getElementById("dManDays").value = Number(prevRec.manDays) || 1.0; document.getElementById("dUnitPrice").value = Number(prevRec.unitPrice) || 22000; ["dParking", "dHighway", "dMaterial", "dMisc"].forEach((id) => document.getElementById(id).value = "0"); document.getElementById("dMemo").value = ""; refreshDailyClientSelect(); }
+    function refreshDailyClientSelect() { const sel = document.getElementById("dClientSelect"); if (!sel) return; const cur = document.getElementById("dClient").value.trim(); sel.innerHTML = ['<option value="">-- 事前登録した取引先から選ぶ --</option>'].concat(settings.clientMaster.map((c) => '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(c.name + "（" + (c.closingDay || 31) + "日締・" + (c.paymentTerms || "翌月末払い") + "）") + '</option>')).join(""); sel.value = (cur && settings.clientMaster.some((c) => c.name === cur)) ? cur : ""; }
+    function onDailyClientSelectChanged() { const chosenName = document.getElementById("dClientSelect").value; if (!chosenName) return; document.getElementById("dClient").value = chosenName; const master = settings.clientMaster.find((c) => c.name === chosenName); if (master) { if (master.defaultSite && !document.getElementById("dSite").value.trim()) document.getElementById("dSite").value = master.defaultSite; if (Number(master.unitPrice) > 0) document.getElementById("dUnitPrice").value = Number(master.unitPrice); } }
+    function addDailyRecord(e) { e.preventDefault(); const dateVal = document.getElementById("dDate").value; records.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: dateVal, client: document.getElementById("dClient").value.trim(), site: document.getElementById("dSite").value.trim(), workType: document.getElementById("dWorkType").value.trim() || "工事作業", manDays: parseFloat(document.getElementById("dManDays").value) || 0, unitPrice: parseFloat(document.getElementById("dUnitPrice").value) || 0, parking: parseFloat(document.getElementById("dParking").value) || 0, highway: parseFloat(document.getElementById("dHighway").value) || 0, material: parseFloat(document.getElementById("dMaterial").value) || 0, misc: parseFloat(document.getElementById("dMisc").value) || 0, memo: document.getElementById("dMemo").value.trim() }); selectedDateStr = dateVal; saveRecords(); renderAll(); ["dParking", "dHighway", "dMaterial", "dMisc"].forEach((id) => document.getElementById(id).value = "0"); document.getElementById("dMemo").value = ""; }
     function deleteRecord(id) { records = records.filter((r) => r.id !== id); saveRecords(); renderAll(); }
     function clearAllRecords() { if (!confirm("登録済みの日報データをすべて削除しますか？")) return; records = []; saveRecords(); renderAll(); }
-
-    function updateMaterialEditUi() {
-      const banner = document.getElementById("matEditBanner"), submitBtn = document.getElementById("matSubmitBtn"), cancelBtn = document.getElementById("matCancelBtn");
-      if (!banner || !submitBtn || !cancelBtn) return;
-      if (editingMaterialId) {
-        const cur = materialItems.find((m) => m.id === editingMaterialId);
-        banner.style.display = "block"; banner.textContent = "編集中：" + (cur ? cur.name : "材料明細");
-        submitBtn.textContent = "✓ 材料を更新"; cancelBtn.style.display = "inline-flex";
-      } else {
-        banner.style.display = "none"; submitBtn.textContent = "＋ 材料を追加"; cancelBtn.style.display = "none";
-      }
-    }
-
-    function editMaterialItem(id) {
-      const item = materialItems.find((m) => m.id === id); if (!item) return;
-      editingMaterialId = item.id;
-      document.getElementById("mName").value = item.name || ""; document.getElementById("mSite").value = item.site || ""; document.getElementById("mNote").value = item.note || "";
-      document.getElementById("mUnitPrice").value = Number(item.unitPrice) || 0; document.getElementById("mQty").value = Number(item.qty) || 0; document.getElementById("mUnit").value = item.unit || "個";
-      updateMaterialEditUi(); document.getElementById("materialForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
+    function updateMaterialEditUi() { const banner = document.getElementById("matEditBanner"), submitBtn = document.getElementById("matSubmitBtn"), cancelBtn = document.getElementById("matCancelBtn"); if (!banner || !submitBtn || !cancelBtn) return; if (editingMaterialId) { const cur = materialItems.find((m) => m.id === editingMaterialId); banner.style.display = "block"; banner.textContent = "編集中：" + (cur ? cur.name : "材料明細"); submitBtn.textContent = "✓ 材料を更新"; cancelBtn.style.display = "inline-flex"; } else { banner.style.display = "none"; submitBtn.textContent = "＋ 材料を追加"; cancelBtn.style.display = "none"; } }
+    function editMaterialItem(id) { const item = materialItems.find((m) => m.id === id); if (!item) return; editingMaterialId = item.id; document.getElementById("mName").value = item.name || ""; document.getElementById("mSite").value = item.site || ""; document.getElementById("mNote").value = item.note || ""; document.getElementById("mUnitPrice").value = Number(item.unitPrice) || 0; document.getElementById("mQty").value = Number(item.qty) || 0; document.getElementById("mUnit").value = item.unit || "個"; updateMaterialEditUi(); document.getElementById("materialForm").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     function cancelMaterialEdit() { editingMaterialId = ""; document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = ""; updateMaterialEditUi(); }
-
-    function addOrUpdateMaterialItem(e) {
-      e.preventDefault();
-      const client = document.getElementById("invClientSelect").value || "";
-      const payload = { client, name: document.getElementById("mName").value.trim(), site: (document.getElementById("mSite").value || "").trim() || "現場未指定", unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0, qty: parseFloat(document.getElementById("mQty").value) || 0, unit: document.getElementById("mUnit").value.trim() || "個", note: document.getElementById("mNote").value.trim() };
-      if (editingMaterialId) { const idx = materialItems.findIndex((m) => m.id === editingMaterialId); if (idx >= 0) { materialItems[idx] = { ...materialItems[idx], ...payload }; showToast("材料明細を更新しました"); } editingMaterialId = ""; }
-      else { materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload }); showToast("材料明細を追加しました"); }
-      saveMaterials(); updateMaterialEditUi(); document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = "";
-      renderMaterialTable(); renderInvoice();
-    }
-
+    function addOrUpdateMaterialItem(e) { e.preventDefault(); const client = document.getElementById("invClientSelect").value || ""; const payload = { client, name: document.getElementById("mName").value.trim(), site: (document.getElementById("mSite").value || "").trim() || "現場未指定", unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0, qty: parseFloat(document.getElementById("mQty").value) || 0, unit: document.getElementById("mUnit").value.trim() || "個", note: document.getElementById("mNote").value.trim() }; if (editingMaterialId) { const idx = materialItems.findIndex((m) => m.id === editingMaterialId); if (idx >= 0) { materialItems[idx] = { ...materialItems[idx], ...payload }; showToast("材料明細を更新しました"); } editingMaterialId = ""; } else { materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload }); showToast("材料明細を追加しました"); } saveMaterials(); updateMaterialEditUi(); document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = ""; renderMaterialTable(); renderInvoice(); }
     function deleteMaterialItem(id) { if (editingMaterialId === id) cancelMaterialEdit(); materialItems = materialItems.filter((m) => m.id !== id); saveMaterials(); renderMaterialTable(); renderInvoice(); }
-
-    function loadSampleMaterials() {
-      const client = document.getElementById("invClientSelect").value || "";
-      materialItems = [{ id: "m1", client, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" }, { id: "m2", client, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" }, ...materialItems];
-      saveMaterials(); renderMaterialTable(); renderInvoice();
-    }
-
+    function loadSampleMaterials() { const client = document.getElementById("invClientSelect").value || ""; materialItems = [{ id: "m1", client, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" }, { id: "m2", client, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" }, ...materialItems]; saveMaterials(); renderMaterialTable(); renderInvoice(); }
     function getFilteredMaterialsForInvoice() { const client = document.getElementById("invClientSelect").value; return materialItems.filter((m) => !client || !m.client || m.client === client); }
     function groupMaterialsBySiteSorted(list) { const map = new Map(); list.forEach((m) => { const site = (m.site || "現場未指定").trim() || "現場未指定"; if (!map.has(site)) map.set(site, []); map.get(site).push(m); }); return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja")); }
-
-    function renderMaterialTable() {
-      const tbody = document.getElementById("materialTableBody"); if (!tbody) return;
-      const list = getFilteredMaterialsForInvoice(); document.getElementById("matCountLabel").textContent = list.length + "件";
-      if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; }
-      const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja"));
-      tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join("");
-    }
-
+    function renderMaterialTable() { const tbody = document.getElementById("materialTableBody"); if (!tbody) return; const list = getFilteredMaterialsForInvoice(); document.getElementById("matCountLabel").textContent = list.length + "件"; if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; } const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja")); tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join(""); }
     function loadSampleData() { const ymd = new Date().toISOString().slice(0, 7); records = [{ id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 0, misc: 800, memo: "" }, ...records]; saveRecords(); renderAll(); }
-
-    function renderKPIs() {
-      const cur = new Date().toISOString().slice(0, 7); let days = 0, labor = 0, travel = 0, mat = 0;
-      records.forEach((r) => { if ((r.date || "").startsWith(cur)) { const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0; days += md; labor += md * up; travel += (Number(r.parking) || 0) + (Number(r.highway) || 0); mat += (Number(r.material) || 0) + (Number(r.misc) || 0); } });
-      document.getElementById("kpiWorkDays").textContent = days.toFixed(1) + " 人工"; document.getElementById("kpiLabor").textContent = formatYen(labor); document.getElementById("kpiTravel").textContent = formatYen(travel); document.getElementById("kpiMaterialMisc").textContent = formatYen(mat);
-    }
-
-    function renderSuggestions() {
-      const clients = [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client)].filter(Boolean))];
-      const sites = [...new Set([...settings.clientMaster.map((c) => c.defaultSite), ...records.map((r) => r.site), ...materialItems.map((m) => m.site)].filter(Boolean))];
-      document.getElementById("clientSuggestions").innerHTML = clients.map((c) => '<option value="' + escapeHtml(c) + '"></option>').join("");
-      document.getElementById("siteSuggestions").innerHTML = sites.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join("");
-    }
-
-    function renderDailyTable() {
-      const tbody = document.getElementById("dailyTableBody"); document.getElementById("recordCountLabel").textContent = records.length + "件";
-      if (!records.length) { tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:18px;">日報データがありません。</td></tr>'; return; }
-      tbody.innerHTML = records.map((r) => {
-        const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
-        const cColor = getClientColor(r.client);
-        return '<tr><td>' + escapeHtml(r.date) + '</td><td><span class="cal-legend-dot" style="display:inline-block; vertical-align:middle; margin-right:5px; background:' + escapeHtml(cColor) + ';"></span>' + escapeHtml(r.client) + '</td><td><strong>' + escapeHtml(r.site) + '</strong></td><td class="num">' + md + '</td><td class="num">' + formatYen(up) + '</td><td class="num">' + formatYen(p) + '</td><td class="num">' + formatYen(h) + '</td><td class="num">' + formatYen(m) + '</td><td class="num">' + formatYen(misc) + '</td><td class="num"><strong>' + formatYen(md * up + p + h + m + misc) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteRecord(\'' + r.id + '\')">削除</button></td></tr>';
-      }).join("");
-    }
-
+    function renderKPIs() { const cur = new Date().toISOString().slice(0, 7); let days = 0, labor = 0, travel = 0, mat = 0; records.forEach((r) => { if ((r.date || "").startsWith(cur)) { const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0; days += md; labor += md * up; travel += (Number(r.parking) || 0) + (Number(r.highway) || 0); mat += (Number(r.material) || 0) + (Number(r.misc) || 0); } }); document.getElementById("kpiWorkDays").textContent = days.toFixed(1) + " 人工"; document.getElementById("kpiLabor").textContent = formatYen(labor); document.getElementById("kpiTravel").textContent = formatYen(travel); document.getElementById("kpiMaterialMisc").textContent = formatYen(mat); }
+    function renderSuggestions() { const clients = [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client)].filter(Boolean))]; const sites = [...new Set([...settings.clientMaster.map((c) => c.defaultSite), ...records.map((r) => r.site), ...materialItems.map((m) => m.site)].filter(Boolean))]; document.getElementById("clientSuggestions").innerHTML = clients.map((c) => '<option value="' + escapeHtml(c) + '"></option>').join(""); document.getElementById("siteSuggestions").innerHTML = sites.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join(""); }
+    function renderDailyTable() { const tbody = document.getElementById("dailyTableBody"); document.getElementById("recordCountLabel").textContent = records.length + "件"; if (!records.length) { tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:18px;">日報データがありません。</td></tr>'; return; } tbody.innerHTML = records.map((r) => { const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0, cColor = getClientColor(r.client); return '<tr><td>' + escapeHtml(r.date) + '</td><td><span class="cal-legend-dot" style="display:inline-block; vertical-align:middle; margin-right:5px; background:' + escapeHtml(cColor) + ';"></span>' + escapeHtml(r.client) + '</td><td><strong>' + escapeHtml(r.site) + '</strong></td><td class="num">' + md + '</td><td class="num">' + formatYen(up) + '</td><td class="num">' + formatYen(p) + '</td><td class="num">' + formatYen(h) + '</td><td class="num">' + formatYen(m) + '</td><td class="num">' + formatYen(misc) + '</td><td class="num"><strong>' + formatYen(md * up + p + h + m + misc) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteRecord(\'' + r.id + '\')">削除</button></td></tr>'; }).join(""); }
     function getAllClients() { return [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client), ...Object.keys(settings.clientBankMap || {})].filter(Boolean))]; }
     function refreshClientDropdown() { const sel = document.getElementById("invClientSelect"), prev = sel.value, clients = getAllClients(); sel.innerHTML = clients.length ? clients.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("") : '<option value="">（取引先データなし）</option>'; if (prev && clients.includes(prev)) sel.value = prev; }
     function refreshBankDropdowns() { const opts = ['<option value="">（口座を指定しない・手入力備考のみ）</option>'].concat(settings.bankAccounts.map((b) => '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber) + '</option>')).join(""); ["invBankSelect", "cmBankSelect"].forEach((id) => { const el = document.getElementById(id); if (!el) return; const prev = el.value; el.innerHTML = opts; if (prev && settings.bankAccounts.some((b) => b.id === prev)) el.value = prev; }); }
@@ -971,31 +751,13 @@
 
     function buildInvoiceRows(filtered, detailMode, subjectText, attachMaterials, matSubtotalTaxIncl) {
       let pSum = 0, hSum = 0, mSum = 0, miscSum = 0, lSum = 0; const siteMap = new Map();
-      filtered.forEach((r) => {
-        const siteName = (r.site || "現場名未入力").trim(), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
-        pSum += p; hSum += h; mSum += m; miscSum += misc; lSum += md * up;
-        if (!siteMap.has(siteName)) siteMap.set(siteName, { name: siteName, manDays: 0, laborAmount: 0, unitPrice: up, parking: 0, highway: 0, material: 0, misc: 0 });
-        const entry = siteMap.get(siteName); entry.manDays = Number((entry.manDays + md).toFixed(2)); entry.laborAmount += md * up; if (up > 0) entry.unitPrice = up; entry.parking += p; entry.highway += h; entry.material += m; entry.misc += misc;
-      });
+      filtered.forEach((r) => { const siteName = (r.site || "現場名未入力").trim(), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0; pSum += p; hSum += h; mSum += m; miscSum += misc; lSum += md * up; if (!siteMap.has(siteName)) siteMap.set(siteName, { name: siteName, manDays: 0, laborAmount: 0, unitPrice: up, parking: 0, highway: 0, material: 0, misc: 0 }); const entry = siteMap.get(siteName); entry.manDays = Number((entry.manDays + md).toFixed(2)); entry.laborAmount += md * up; if (up > 0) entry.unitPrice = up; entry.parking += p; entry.highway += h; entry.material += m; entry.misc += misc; });
       const matTotalForInvoice = attachMaterials ? matSubtotalTaxIncl : mSum, grandTotal = lSum + pSum + hSum + miscSum + matTotalForInvoice;
       if (!filtered.length && (!attachMaterials || matSubtotalTaxIncl <= 0)) return { rows: [], grandTotal: 0 };
       if (detailMode === "summary") return { grandTotal, rows: [{ type: "site", name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: grandTotal, amount: grandTotal, note: "" }] };
       const rows = [], sites = [...siteMap.values()].sort((a, b) => a.name.localeCompare(b.name, "ja"));
-      if (detailMode === "grouped") {
-        sites.forEach((s) => { if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" }); });
-        if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" });
-        if (hSum > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: hSum, amount: hSum, note: "" });
-        if (miscSum > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: miscSum, amount: miscSum, note: "" });
-      } else {
-        sites.forEach((s, idx) => {
-          if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" });
-          if (s.parking > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: s.parking, amount: s.parking, note: "" });
-          if (s.highway > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: s.highway, amount: s.highway, note: "" });
-          if (s.misc > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: s.misc, amount: s.misc, note: "" });
-          if (!attachMaterials && s.material > 0) rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: s.material, amount: s.material, note: "" });
-          if (idx < sites.length - 1) rows.push({ type: "spacer" });
-        });
-      }
+      if (detailMode === "grouped") { sites.forEach((s) => { if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" }); }); if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" }); if (hSum > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: hSum, amount: hSum, note: "" }); if (miscSum > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: miscSum, amount: miscSum, note: "" }); }
+      else { sites.forEach((s, idx) => { if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" }); if (s.parking > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: s.parking, amount: s.parking, note: "" }); if (s.highway > 0) rows.push({ type: "sub", name: "高速代", qty: 1, unit: "式", unitPrice: s.highway, amount: s.highway, note: "" }); if (s.misc > 0) rows.push({ type: "sub", name: "諸経費", qty: 1, unit: "式", unitPrice: s.misc, amount: s.misc, note: "" }); if (!attachMaterials && s.material > 0) rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: s.material, amount: s.material, note: "" }); if (idx < sites.length - 1) rows.push({ type: "spacer" }); }); }
       if (attachMaterials && matSubtotalTaxIncl > 0) rows.push({ type: "sub", name: "材料費（材料明細書参照）", qty: 1, unit: "式", unitPrice: matSubtotalTaxIncl, amount: matSubtotalTaxIncl, note: "別紙税込計" });
       else if (!attachMaterials && mSum > 0 && detailMode === "grouped") rows.push({ type: "sub", name: "材料費", qty: 1, unit: "式", unitPrice: mSum, amount: mSum, note: "" });
       return { grandTotal, rows };
@@ -1008,14 +770,8 @@
       let cursor = 0, pageIdx = 0;
       while (cursor < flatBlocks.length) {
         pageIdx += 1; const slice = flatBlocks.slice(cursor, cursor + MAX_MAT_ROWS_PER_PAGE); cursor += slice.length; const isLastPage = cursor >= flatBlocks.length;
-        const rowHtmls = slice.map((blk) => {
-          if (blk.type === "banner") return '<tr class="site-row"><td colspan="6" style="background:#f1f5f9; color:#162a4a;">現場：' + escapeHtml(blk.siteName) + '</td></tr>';
-          if (blk.type === "subtotal") return '<tr class="sub-row"><td colspan="5" style="text-align:right; font-weight:700; background:#f8fafc;">現場計（税別）</td><td class="num" style="font-weight:800; background:#f8fafc;">' + formatYen(blk.siteTotal) + '</td></tr>';
-          const m = blk.item;
-          return '<tr class="data-row"><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.note || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>';
-        });
-        const neededMatBlank = Math.max(0, MIN_MAT_BLANK_ROWS - slice.length);
-        for (let i = 0; i < neededMatBlank; i++) rowHtmls.push('<tr class="blank-row"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
+        const rowHtmls = slice.map((blk) => { if (blk.type === "banner") return '<tr class="site-row"><td colspan="6" style="background:#f1f5f9; color:#162a4a;">現場：' + escapeHtml(blk.siteName) + '</td></tr>'; if (blk.type === "subtotal") return '<tr class="sub-row"><td colspan="5" style="text-align:right; font-weight:700; background:#f8fafc;">現場計（税別）</td><td class="num" style="font-weight:800; background:#f8fafc;">' + formatYen(blk.siteTotal) + '</td></tr>'; const m = blk.item; return '<tr class="data-row"><td>' + escapeHtml(m.name) + '</td><td>' + escapeHtml(m.note || "-") + '</td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td style="text-align:center;">' + escapeHtml(m.unit) + '</td><td class="num">' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</td></tr>'; });
+        const neededMatBlank = Math.max(0, MIN_MAT_BLANK_ROWS - slice.length); for (let i = 0; i < neededMatBlank; i++) rowHtmls.push('<tr class="blank-row"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
         const summaryHtml = isLastPage ? '<table class="doc-summary"><tr><th>材料合計（税別）</th><td class="num">' + formatYen(totalExTax) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(taxAmount) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">材料合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalTaxIncl) + '</td></tr></table>' : '<div style="text-align:right; font-size:8.5pt; color:#64748b;">次ページへ続きます…</div>';
         pages.push('<div class="preview-outer page-break"><div class="preview-scaler mat-scaler"><div class="a4-sheet frame-simple mat-sheet"><div><div class="doc-header"><div><h2 class="doc-title">材料明細書（別紙・税別）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:4px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div><div class="doc-stamp-overlay">' + stampHtml + '</div></div></div><table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税別）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税別）</th></tr></thead><tbody>' + rowHtmls.join("") + '</tbody></table></div><div class="doc-footer-group">' + summaryHtml + '</div></div></div></div>');
       }
