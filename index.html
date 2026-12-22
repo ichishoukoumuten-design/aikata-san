@@ -255,7 +255,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.3・明細編集対応</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.4・件名＆備考調整</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -387,7 +387,7 @@
           <div class="field"><label for="invBankSelect">振込先口座（請求書に反映）</label><select id="invBankSelect" onchange="onInvoiceBankChanged()"></select></div>
         </div>
         <div class="invoice-toolbar">
-          <div class="field"><label for="invSubject">工事名・件名（対象期間を含めて自由変更可）</label><input type="text" id="invSubject" value="工事請負代金（2026-11-21〜2026-12-20）" oninput="onSubjectManualInput()" /></div>
+          <div class="field"><label for="invSubject">工事名・件名（締め日期間が自動反映・自由変更可）</label><input type="text" id="invSubject" value="2026-11-21〜2026-12-20" oninput="onSubjectManualInput()" /></div>
           <div class="field" style="flex:0 1 190px;"><label for="invIssueDate">発行日（空欄時は終了日）</label><input type="date" id="invIssueDate" onchange="renderInvoice()" /></div>
         </div>
         <label class="check-row">
@@ -441,7 +441,7 @@
                     <div class="doc-left-pdf">
                       <div class="doc-date-line" id="docIssueDateText">2026年12月20日</div>
                       <div class="doc-client-pdf" id="docClientName">御請求先 様</div>
-                      <div class="doc-subject-pdf" id="docSubjectText">件名：工事請負代金</div>
+                      <div class="doc-subject-pdf" id="docSubjectText">件名：2026-11-21〜2026-12-20</div>
                       <div class="doc-greeting-pdf">毎度ありがとうございます。<br>下記の通り、ご請求申し上げます。</div>
                     </div>
                     <div class="doc-company-wrap-pdf">
@@ -612,13 +612,21 @@
       return lines.join("\n");
     }
 
+    function sanitizeExtraNote(noteLine) {
+      const t = String(noteLine || "").trim();
+      if (!t) return "";
+      if (/^\d{1,2}日締め.*払[いり]?$/.test(t)) return "";
+      return t;
+    }
+
     function buildRemarksTemplate(master, bank, noteLine) {
       const parts = [];
       const bankStr = formatBankText(bank);
       if (bankStr) parts.push("【お振込先】\n" + bankStr);
       parts.push("※ご入金日につきましては、取り決め通りお願い致します。");
       parts.push("※振込手数料は貴社にてご負担をお願い致します。");
-      if (noteLine) parts.push(noteLine);
+      const cleanNote = sanitizeExtraNote(noteLine);
+      if (cleanNote) parts.push(cleanNote);
       return parts.join("\n");
     }
 
@@ -952,8 +960,7 @@
       const subjEl = document.getElementById("invSubject"); if (!subjEl) return;
       if (!force && subjectManuallyEdited) return;
       const start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
-      const rangeStr = (start || end) ? "（" + (start || "") + "〜" + (end || "") + "）" : "";
-      subjEl.value = "工事請負代金" + rangeStr;
+      subjEl.value = (start || end) ? ((start || "") + "〜" + (end || "")) : "工事請負代金";
       subjectManuallyEdited = false;
     }
     function onSubjectManualInput() { subjectManuallyEdited = true; renderInvoice(); }
