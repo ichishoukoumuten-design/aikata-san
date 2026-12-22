@@ -56,6 +56,7 @@
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
     .field input, .field select, .field textarea { width: 100%; max-width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-subtle); color: var(--text-main); font-size: 14px; font-family: inherit; }
+    .field input[type="color"] { padding: 3px; height: 38px; cursor: pointer; }
     .field textarea { min-height: 92px; resize: vertical; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 8px 10px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 10px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
@@ -71,19 +72,44 @@
     .kpi-box { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 11px 12px; }
     .kpi-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
     .kpi-value { font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--text-main); word-break: break-all; }
-    .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .cal-month-title { font-size: 15px; font-weight: 800; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-    .cal-dow { font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 0; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .cal-legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main); }
+    .cal-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: left; }
+    .cal-dow { font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 0; text-align: center; }
     .cal-dow.sun { color: #dc2626; }
     .cal-dow.sat { color: #2563eb; }
-    .cal-day { border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 8px; min-height: 54px; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .cal-day {
+      border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 8px;
+      min-height: 78px; padding: 4px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: stretch; justify-content: flex-start; gap: 2px; font-size: 12px; font-weight: 700;
+      color: var(--text-main); min-width: 0; overflow: hidden;
+    }
     .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+    .cal-num { font-size: 12px; font-weight: 800; line-height: 1.1; }
     .cal-day.sun .cal-num { color: #dc2626; }
     .cal-day.sat .cal-num { color: #2563eb; }
+    .cal-total-man { font-size: 9.5px; font-weight: 800; color: var(--text-muted); line-height: 1.1; white-space: nowrap; }
     .cal-day.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
-    .cal-day.has-rec { box-shadow: inset 0 -3px 0 var(--primary); }
-    .cal-badge { font-size: 10px; font-weight: 800; background: var(--primary); color: #ffffff; border-radius: 999px; padding: 1px 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cal-entry {
+      font-size: 10px; line-height: 1.2; font-weight: 700; padding: 2px 3px;
+      border-radius: 4px; border-left: 3px solid var(--primary);
+      background: rgba(255, 255, 255, 0.85); color: #0f172a;
+      display: flex; align-items: center; justify-content: space-between; gap: 2px;
+      overflow: hidden;
+    }
+    body[data-theme="dark-gold"] .cal-entry,
+    body[data-theme="high-contrast"] .cal-entry { background: rgba(15, 23, 42, 0.72); color: #f8fafc; }
+    .cal-entry-site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+    .cal-entry-man { flex-shrink: 0; font-size: 9px; font-weight: 800; opacity: 0.9; }
+    .cal-more { font-size: 9.5px; font-weight: 800; color: var(--primary); padding: 0 2px; text-align: right; }
+    body[data-theme="dark-gold"] .cal-more,
+    body[data-theme="high-contrast"] .cal-more { color: var(--accent); }
+    .color-presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+    .color-chip { width: 24px; height: 24px; border-radius: 999px; border: 2px solid rgba(0,0,0,0.18); cursor: pointer; padding: 0; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
     table.data-table th, table.data-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
@@ -107,58 +133,21 @@
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
 
     /* ===== PDF風 中央表題ヘッダー＆右端寄せ自社情報 ===== */
-    .doc-title-center {
-      text-align: center;
-      font-size: 23pt;
-      font-weight: 800;
-      letter-spacing: 0.32em;
-      color: #162a4a;
-      margin: 0 0 8px 0;
-      padding-bottom: 4px;
-      border-bottom: 2.5px solid #162a4a;
-    }
-    .doc-header-pdf {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 8px;
-      gap: 12px;
-    }
+    .doc-title-center { text-align: center; font-size: 23pt; font-weight: 800; letter-spacing: 0.32em; color: #162a4a; margin: 0 0 8px 0; padding-bottom: 4px; border-bottom: 2.5px solid #162a4a; }
+    .doc-header-pdf { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 12px; }
     .doc-left-pdf { flex: 1 1 48%; }
     .doc-date-line { font-size: 9pt; color: #334155; margin-bottom: 4px; font-weight: 600; }
     .doc-client-pdf { font-size: 13.5pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 3px; display: inline-block; min-width: 240px; margin-bottom: 5px; }
     .doc-subject-pdf { font-size: 9.8pt; color: #1e293b; font-weight: 700; margin-top: 2px; }
     .doc-greeting-pdf { font-size: 8.6pt; color: #334155; margin-top: 5px; line-height: 1.4; }
-    .doc-company-wrap-pdf {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-end;
-      flex: 0 0 49%;
-      margin-left: auto;
-      padding-top: 4px;
-      padding-right: 0;
-    }
-    .doc-company-pdf {
-      text-align: left;
-      font-size: 8.6pt;
-      line-height: 1.45;
-      width: auto;
-      padding-right: 78px;
-      z-index: 2;
-    }
+    .doc-company-wrap-pdf { position: relative; display: flex; align-items: flex-start; justify-content: flex-end; flex: 0 0 49%; margin-left: auto; padding-top: 4px; padding-right: 0; }
+    .doc-company-pdf { text-align: left; font-size: 8.6pt; line-height: 1.45; width: auto; padding-right: 78px; z-index: 2; }
     .doc-company-zip { font-size: 8.3pt; color: #334155; }
     .doc-company-addr { font-size: 8.6pt; color: #1e293b; }
     .doc-company-name { font-size: 12.2pt; font-weight: 800; color: #162a4a; margin-top: 2px; letter-spacing: 0.08em; }
     .doc-company-owner { font-size: 8.8pt; color: #1e293b; }
     .doc-company-tel { font-size: 8.6pt; color: #334155; }
-    .doc-stamp-overlay {
-      position: absolute;
-      right: 2px;
-      top: 28px;
-      z-index: 1;
-      pointer-events: none;
-    }
+    .doc-stamp-overlay { position: absolute; right: 2px; top: 28px; z-index: 1; pointer-events: none; }
     .doc-stamp-img { object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
 
     /* 別紙ヘッダー */
@@ -211,23 +200,7 @@
       .preview-stack { display: block !important; gap: 0 !important; }
       .preview-outer { background: transparent !important; padding: 0 !important; display: block !important; overflow: visible !important; border-radius: 0 !important; }
       .preview-scaler { overflow: visible !important; max-width: none !important; width: 100% !important; }
-      .a4-sheet {
-        width: 100% !important;
-        min-height: 0 !important;
-        height: auto !important;
-        box-shadow: none !important;
-        transform: none !important;
-        zoom: 1;
-        margin: 0 !important;
-        padding: 3.5mm 4.5mm !important;
-        visibility: visible !important;
-        font-size: 8.4pt !important;
-        line-height: 1.18 !important;
-        overflow: visible !important;
-        display: block !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
+      .a4-sheet { width: 100% !important; min-height: 0 !important; height: auto !important; box-shadow: none !important; transform: none !important; zoom: 1; margin: 0 !important; padding: 3.5mm 4.5mm !important; visibility: visible !important; font-size: 8.4pt !important; line-height: 1.18 !important; overflow: visible !important; display: block !important; break-inside: avoid !important; page-break-inside: avoid !important; }
       .doc-title-center { font-size: 19pt !important; margin-bottom: 5px !important; padding-bottom: 3px !important; }
       .doc-header-pdf { margin-bottom: 5px !important; }
       .doc-client-pdf { font-size: 12pt !important; margin-bottom: 3px !important; }
@@ -255,7 +228,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.4・件名＆備考調整</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.5・色分けカレンダー</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -288,12 +261,13 @@
 
     <section id="tab-daily" class="tab-panel">
       <div class="card">
-        <h2 class="card-title"><span>📅 カレンダーから日付を選んで日報入力</span><span style="font-size:12px; color:var(--text-muted);" id="selectedDateBadge">選択中：-</span></h2>
+        <h2 class="card-title"><span>📅 カレンダー（取引先色＋現場名・人工）</span><span style="font-size:12px; color:var(--text-muted);" id="selectedDateBadge">選択中：-</span></h2>
         <div class="cal-header">
           <button type="button" class="btn" onclick="shiftCalendarMonth(-1)">◀ 前月</button>
           <div class="cal-month-title" id="calMonthTitle">2026年12月</div>
           <button type="button" class="btn" onclick="shiftCalendarMonth(1)">翌月 ▶</button>
         </div>
+        <div class="cal-legend" id="calLegend"></div>
         <div class="cal-grid" id="calDowRow">
           <div class="cal-dow sun">日</div><div class="cal-dow">月</div><div class="cal-dow">火</div><div class="cal-dow">水</div><div class="cal-dow">木</div><div class="cal-dow">金</div><div class="cal-dow sat">土</div>
         </div>
@@ -502,8 +476,13 @@
         <div class="form-grid cols-3" style="margin-top:8px;">
           <div class="field"><label for="cmPaymentTerms">支払いサイト</label><select id="cmPaymentTerms"><option value="翌月末払い">翌月末払い</option><option value="当月末払い">当月末払い</option><option value="翌月20日払い">翌月20日払い</option><option value="翌月25日払い">翌月25日払い</option><option value="翌々月末払い">翌々月末払い</option></select></div>
           <div class="field"><label for="cmBankSelect">この取引先に使う振込先口座</label><select id="cmBankSelect"></select></div>
-          <div class="field"><label for="cmNote">追加の請求書備考（任意）</label><input type="text" id="cmNote" /></div>
+          <div class="field">
+            <label for="cmColor">カレンダーラベル色</label>
+            <input type="color" id="cmColor" value="#2563eb" />
+            <div class="color-presets" id="cmColorPresets"></div>
+          </div>
         </div>
+        <div class="field" style="margin-top:8px;"><label for="cmNote">追加の請求書備考（任意）</label><input type="text" id="cmNote" /></div>
         <div class="btn-row">
           <button type="button" class="btn btn-accent" id="cmSubmitBtn" onclick="addOrUpdateClientMaster()">＋ 取引先を登録・更新</button>
           <button type="button" class="btn" id="cmCancelBtn" style="display:none;" onclick="cancelClientEdit()">編集キャンセル</button>
@@ -559,6 +538,7 @@
     const STORAGE_KEY_MATERIALS = "aikata_san_materials_v1";
     const STORAGE_KEY_SETTINGS = "aikata_san_settings_v2";
     const STORAGE_KEY_THEME = "aikata_san_theme_v1";
+    const COLOR_PALETTE = ["#2563eb", "#15803d", "#b45309", "#7c3aed", "#be123c", "#0f766e"];
     const MIN_INVOICE_ROWS = 21;
     const MIN_MAT_BLANK_ROWS = 30;
     const MAX_MAT_ROWS_PER_PAGE = 32;
@@ -587,6 +567,24 @@
       return y + "年" + m + "月" + d + "日";
     }
     function calcTax10(subtotalExTax) { return Math.floor((Number(subtotalExTax) || 0) * 0.1); }
+
+    function getClientColor(clientName) {
+      const name = String(clientName || "").trim();
+      const master = settings.clientMaster.find((c) => c.name === name);
+      if (master && master.color) return master.color;
+      if (!name) return "#64748b";
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+      return COLOR_PALETTE[hash % COLOR_PALETTE.length];
+    }
+
+    function shortenSiteName(siteName) {
+      const s = String(siteName || "現場未指定").trim();
+      const cityMatch = s.match(/^(?:大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県)?(?:高石市|堺市|大阪市|大津市|京都市|神戸市|西宮市|尼崎市)/);
+      const rest = cityMatch ? s.slice(cityMatch[0].length) : s;
+      const core = (rest || s).replace(/(新築工事|改修工事|リフォーム工事|内装工事|造作工事)/g, "").trim() || s;
+      return core.length > 7 ? core.slice(0, 7) + "…" : core;
+    }
 
     function computeClosingPeriod(closingDay, refMonthStr) {
       const cd = Number(closingDay) || 31;
@@ -656,10 +654,15 @@
       Object.keys(settings.clientBankMap).forEach((name) => {
         if (!settings.clientMaster.some((c) => c.name === name)) {
           const cfg = settings.clientBankMap[name] || {};
-          settings.clientMaster.push({ name, defaultSite: "", unitPrice: 22000, closingDay: 31, paymentTerms: "翌月末払い", bankId: cfg.bankId || "", note: cfg.note || "" });
+          settings.clientMaster.push({ name, defaultSite: "", unitPrice: 22000, closingDay: 31, paymentTerms: "翌月末払い", bankId: cfg.bankId || "", note: cfg.note || "", color: getClientColor(name) });
         }
       });
-      settings.clientMaster.forEach((c) => { if (!c.closingDay) c.closingDay = 31; if (!c.paymentTerms) c.paymentTerms = "翌月末払い"; settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" }; });
+      settings.clientMaster.forEach((c, i) => {
+        if (!c.closingDay) c.closingDay = 31;
+        if (!c.paymentTerms) c.paymentTerms = "翌月末払い";
+        if (!c.color) c.color = COLOR_PALETTE[i % COLOR_PALETTE.length];
+        settings.clientBankMap[c.name] = { bankId: c.bankId || "", note: c.note || "" };
+      });
     }
 
     function loadState() {
@@ -692,7 +695,7 @@
     function saveMaterials() { localStorage.setItem(STORAGE_KEY_MATERIALS, JSON.stringify(materialItems)); }
     function persistSettingsOnly() { syncClientMasterAndMap(); localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings)); }
     function applyTheme(theme, persist = true) { document.body.setAttribute("data-theme", theme); const sel = document.getElementById("themeSelect"); if (sel) sel.value = theme; if (persist) localStorage.setItem(STORAGE_KEY_THEME, theme); }
-    function changeTheme(theme) { applyTheme(theme, true); }
+    function changeTheme(theme) { applyTheme(theme, true); renderCalendar(); }
 
     function buildCompanyHtml() {
       const zipRaw = String(settings.zip || "").trim();
@@ -751,18 +754,61 @@
     function onDailyDateInputChanged() { const val = document.getElementById("dDate").value; if (val) { selectedDateStr = val; calViewYear = Number(val.slice(0, 4)); calViewMonth = Number(val.slice(5, 7)) - 1; renderCalendar(); } }
 
     function renderCalendar() {
-      const titleEl = document.getElementById("calMonthTitle"), gridEl = document.getElementById("calendarGrid"), badgeEl = document.getElementById("selectedDateBadge");
+      const titleEl = document.getElementById("calMonthTitle"), gridEl = document.getElementById("calendarGrid"), badgeEl = document.getElementById("selectedDateBadge"), legendEl = document.getElementById("calLegend");
       if (!titleEl || !gridEl) return;
       titleEl.textContent = calViewYear + "年" + (calViewMonth + 1) + "月";
       if (badgeEl) badgeEl.textContent = "選択中：" + (selectedDateStr || "-");
+
+      const monthPrefix = calViewYear + "-" + pad2(calViewMonth + 1);
+      const monthClients = new Map();
+      const dayEntriesMap = new Map();
+
+      records.forEach((r) => {
+        if (!r.date) return;
+        const client = (r.client || "未設定").trim();
+        const site = (r.site || "現場未指定").trim();
+        const man = Number(r.manDays) || 0;
+        if (r.date.startsWith(monthPrefix) && !monthClients.has(client)) {
+          monthClients.set(client, getClientColor(client));
+        }
+        if (!dayEntriesMap.has(r.date)) dayEntriesMap.set(r.date, new Map());
+        const dMap = dayEntriesMap.get(r.date);
+        const key = client + "｜" + site;
+        if (!dMap.has(key)) dMap.set(key, { client, site, manDays: 0, color: getClientColor(client) });
+        dMap.get(key).manDays = Number((dMap.get(key).manDays + man).toFixed(1));
+      });
+
+      if (legendEl) {
+        legendEl.innerHTML = [...monthClients.entries()].map(([name, color]) =>
+          '<span class="cal-legend-item"><span class="cal-legend-dot" style="background:' + escapeHtml(color) + ';"></span>' + escapeHtml(name) + '</span>'
+        ).join("");
+      }
+
       const firstDay = new Date(calViewYear, calViewMonth, 1).getDay(), daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
-      const dayManMap = new Map();
-      records.forEach((r) => { if (!r.date) return; dayManMap.set(r.date, Number(((dayManMap.get(r.date) || 0) + (Number(r.manDays) || 0)).toFixed(1))); });
       const cells = [];
       for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-day empty"></div>');
       for (let d = 1; d <= daysInMonth; d++) {
-        const ymd = toYmd(calViewYear, calViewMonth, d), dow = (firstDay + d - 1) % 7, dowCls = dow === 0 ? "sun" : (dow === 6 ? "sat" : ""), manSum = dayManMap.get(ymd) || 0;
-        cells.push('<button type="button" class="cal-day ' + dowCls + (ymd === selectedDateStr ? " selected" : "") + (manSum > 0 ? " has-rec" : "") + '" onclick="selectCalendarDay(\'' + ymd + '\')"><span class="cal-num">' + d + '</span>' + (manSum > 0 ? '<span class="cal-badge">' + manSum + '人</span>' : '<span style="font-size:10px; color:var(--text-muted);">-</span>') + '</button>');
+        const ymd = toYmd(calViewYear, calViewMonth, d), dow = (firstDay + d - 1) % 7, dowCls = dow === 0 ? "sun" : (dow === 6 ? "sat" : "");
+        const dMap = dayEntriesMap.get(ymd);
+        const list = dMap ? [...dMap.values()] : [];
+        const totalMan = Number(list.reduce((acc, item) => acc + item.manDays, 0).toFixed(1));
+        const shown = list.slice(0, 2);
+        const extra = list.length - shown.length;
+
+        const entriesHtml = shown.map((item) =>
+          '<div class="cal-entry" style="border-left-color:' + escapeHtml(item.color) + '; background:' + escapeHtml(item.color) + '22;" title="' + escapeHtml(item.client + " / " + item.site + " (" + item.manDays + "人工)") + '">' +
+            '<span class="cal-entry-site">' + escapeHtml(shortenSiteName(item.site)) + '</span>' +
+            '<span class="cal-entry-man">' + item.manDays + '</span>' +
+          '</div>'
+        ).join("");
+
+        cells.push(
+          '<button type="button" class="cal-day ' + dowCls + (ymd === selectedDateStr ? " selected" : "") + '" onclick="selectCalendarDay(\'' + ymd + '\')">' +
+            '<div class="cal-day-top"><span class="cal-num">' + d + '</span>' + (totalMan > 0 ? '<span class="cal-total-man">' + totalMan + '人</span>' : '') + '</div>' +
+            entriesHtml +
+            (extra > 0 ? '<div class="cal-more">+' + extra + '件</div>' : '') +
+          '</button>'
+        );
       }
       gridEl.innerHTML = cells.join("");
     }
@@ -815,119 +861,58 @@
       if (!banner || !submitBtn || !cancelBtn) return;
       if (editingMaterialId) {
         const cur = materialItems.find((m) => m.id === editingMaterialId);
-        banner.style.display = "block";
-        banner.textContent = "編集中：" + (cur ? cur.name : "材料明細");
-        submitBtn.textContent = "✓ 材料を更新";
-        cancelBtn.style.display = "inline-flex";
+        banner.style.display = "block"; banner.textContent = "編集中：" + (cur ? cur.name : "材料明細");
+        submitBtn.textContent = "✓ 材料を更新"; cancelBtn.style.display = "inline-flex";
       } else {
-        banner.style.display = "none";
-        submitBtn.textContent = "＋ 材料を追加";
-        cancelBtn.style.display = "none";
+        banner.style.display = "none"; submitBtn.textContent = "＋ 材料を追加"; cancelBtn.style.display = "none";
       }
     }
 
     function editMaterialItem(id) {
       const item = materialItems.find((m) => m.id === id); if (!item) return;
       editingMaterialId = item.id;
-      document.getElementById("mName").value = item.name || "";
-      document.getElementById("mSite").value = item.site || "";
-      document.getElementById("mNote").value = item.note || "";
-      document.getElementById("mUnitPrice").value = Number(item.unitPrice) || 0;
-      document.getElementById("mQty").value = Number(item.qty) || 0;
-      document.getElementById("mUnit").value = item.unit || "個";
-      updateMaterialEditUi();
-      document.getElementById("materialForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("mName").value = item.name || ""; document.getElementById("mSite").value = item.site || ""; document.getElementById("mNote").value = item.note || "";
+      document.getElementById("mUnitPrice").value = Number(item.unitPrice) || 0; document.getElementById("mQty").value = Number(item.qty) || 0; document.getElementById("mUnit").value = item.unit || "個";
+      updateMaterialEditUi(); document.getElementById("materialForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function cancelMaterialEdit() {
-      editingMaterialId = "";
-      document.getElementById("mName").value = "";
-      document.getElementById("mUnitPrice").value = "0";
-      document.getElementById("mQty").value = "1";
-      document.getElementById("mNote").value = "";
-      updateMaterialEditUi();
-    }
+    function cancelMaterialEdit() { editingMaterialId = ""; document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = ""; updateMaterialEditUi(); }
 
     function addOrUpdateMaterialItem(e) {
       e.preventDefault();
       const client = document.getElementById("invClientSelect").value || "";
-      const payload = {
-        client,
-        name: document.getElementById("mName").value.trim(),
-        site: (document.getElementById("mSite").value || "").trim() || "現場未指定",
-        unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0,
-        qty: parseFloat(document.getElementById("mQty").value) || 0,
-        unit: document.getElementById("mUnit").value.trim() || "個",
-        note: document.getElementById("mNote").value.trim()
-      };
-      if (editingMaterialId) {
-        const idx = materialItems.findIndex((m) => m.id === editingMaterialId);
-        if (idx >= 0) {
-          materialItems[idx] = { ...materialItems[idx], ...payload };
-          showToast("材料明細を更新しました");
-        }
-        editingMaterialId = "";
-      } else {
-        materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload });
-        showToast("材料明細を追加しました");
-      }
-      saveMaterials();
-      updateMaterialEditUi();
-      document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = "";
+      const payload = { client, name: document.getElementById("mName").value.trim(), site: (document.getElementById("mSite").value || "").trim() || "現場未指定", unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0, qty: parseFloat(document.getElementById("mQty").value) || 0, unit: document.getElementById("mUnit").value.trim() || "個", note: document.getElementById("mNote").value.trim() };
+      if (editingMaterialId) { const idx = materialItems.findIndex((m) => m.id === editingMaterialId); if (idx >= 0) { materialItems[idx] = { ...materialItems[idx], ...payload }; showToast("材料明細を更新しました"); } editingMaterialId = ""; }
+      else { materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload }); showToast("材料明細を追加しました"); }
+      saveMaterials(); updateMaterialEditUi(); document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = "";
       renderMaterialTable(); renderInvoice();
     }
 
-    function deleteMaterialItem(id) {
-      if (editingMaterialId === id) cancelMaterialEdit();
-      materialItems = materialItems.filter((m) => m.id !== id);
-      saveMaterials(); renderMaterialTable(); renderInvoice();
-    }
+    function deleteMaterialItem(id) { if (editingMaterialId === id) cancelMaterialEdit(); materialItems = materialItems.filter((m) => m.id !== id); saveMaterials(); renderMaterialTable(); renderInvoice(); }
 
     function loadSampleMaterials() {
       const client = document.getElementById("invClientSelect").value || "";
-      materialItems = [
-        { id: "m1", client, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" },
-        { id: "m2", client, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" },
-        ...materialItems
-      ];
+      materialItems = [{ id: "m1", client, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" }, { id: "m2", client, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" }, ...materialItems];
       saveMaterials(); renderMaterialTable(); renderInvoice();
     }
 
-    function getFilteredMaterialsForInvoice() {
-      const client = document.getElementById("invClientSelect").value;
-      return materialItems.filter((m) => !client || !m.client || m.client === client);
-    }
-
-    function groupMaterialsBySiteSorted(list) {
-      const map = new Map();
-      list.forEach((m) => { const site = (m.site || "現場未指定").trim() || "現場未指定"; if (!map.has(site)) map.set(site, []); map.get(site).push(m); });
-      return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja"));
-    }
+    function getFilteredMaterialsForInvoice() { const client = document.getElementById("invClientSelect").value; return materialItems.filter((m) => !client || !m.client || m.client === client); }
+    function groupMaterialsBySiteSorted(list) { const map = new Map(); list.forEach((m) => { const site = (m.site || "現場未指定").trim() || "現場未指定"; if (!map.has(site)) map.set(site, []); map.get(site).push(m); }); return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja")); }
 
     function renderMaterialTable() {
       const tbody = document.getElementById("materialTableBody"); if (!tbody) return;
-      const list = getFilteredMaterialsForInvoice();
-      document.getElementById("matCountLabel").textContent = list.length + "件";
+      const list = getFilteredMaterialsForInvoice(); document.getElementById("matCountLabel").textContent = list.length + "件";
       if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; }
       const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja"));
       tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join("");
     }
 
-    function loadSampleData() {
-      const ymd = new Date().toISOString().slice(0, 7);
-      records = [
-        { id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 0, misc: 800, memo: "" },
-        ...records
-      ];
-      saveRecords(); renderAll();
-    }
+    function loadSampleData() { const ymd = new Date().toISOString().slice(0, 7); records = [{ id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 0, misc: 800, memo: "" }, ...records]; saveRecords(); renderAll(); }
 
     function renderKPIs() {
-      const cur = new Date().toISOString().slice(0, 7);
-      let days = 0, labor = 0, travel = 0, mat = 0;
+      const cur = new Date().toISOString().slice(0, 7); let days = 0, labor = 0, travel = 0, mat = 0;
       records.forEach((r) => { if ((r.date || "").startsWith(cur)) { const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0; days += md; labor += md * up; travel += (Number(r.parking) || 0) + (Number(r.highway) || 0); mat += (Number(r.material) || 0) + (Number(r.misc) || 0); } });
-      document.getElementById("kpiWorkDays").textContent = days.toFixed(1) + " 人工"; document.getElementById("kpiLabor").textContent = formatYen(labor);
-      document.getElementById("kpiTravel").textContent = formatYen(travel); document.getElementById("kpiMaterialMisc").textContent = formatYen(mat);
+      document.getElementById("kpiWorkDays").textContent = days.toFixed(1) + " 人工"; document.getElementById("kpiLabor").textContent = formatYen(labor); document.getElementById("kpiTravel").textContent = formatYen(travel); document.getElementById("kpiMaterialMisc").textContent = formatYen(mat);
     }
 
     function renderSuggestions() {
@@ -942,71 +927,35 @@
       if (!records.length) { tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:18px;">日報データがありません。</td></tr>'; return; }
       tbody.innerHTML = records.map((r) => {
         const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
-        return '<tr><td>' + escapeHtml(r.date) + '</td><td>' + escapeHtml(r.client) + '</td><td><strong>' + escapeHtml(r.site) + '</strong></td><td class="num">' + md + '</td><td class="num">' + formatYen(up) + '</td><td class="num">' + formatYen(p) + '</td><td class="num">' + formatYen(h) + '</td><td class="num">' + formatYen(m) + '</td><td class="num">' + formatYen(misc) + '</td><td class="num"><strong>' + formatYen(md * up + p + h + m + misc) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteRecord(\'' + r.id + '\')">削除</button></td></tr>';
+        const cColor = getClientColor(r.client);
+        return '<tr><td>' + escapeHtml(r.date) + '</td><td><span class="cal-legend-dot" style="display:inline-block; vertical-align:middle; margin-right:5px; background:' + escapeHtml(cColor) + ';"></span>' + escapeHtml(r.client) + '</td><td><strong>' + escapeHtml(r.site) + '</strong></td><td class="num">' + md + '</td><td class="num">' + formatYen(up) + '</td><td class="num">' + formatYen(p) + '</td><td class="num">' + formatYen(h) + '</td><td class="num">' + formatYen(m) + '</td><td class="num">' + formatYen(misc) + '</td><td class="num"><strong>' + formatYen(md * up + p + h + m + misc) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteRecord(\'' + r.id + '\')">削除</button></td></tr>';
       }).join("");
     }
 
     function getAllClients() { return [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client), ...Object.keys(settings.clientBankMap || {})].filter(Boolean))]; }
-    function refreshClientDropdown() {
-      const sel = document.getElementById("invClientSelect"), prev = sel.value, clients = getAllClients();
-      sel.innerHTML = clients.length ? clients.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("") : '<option value="">（取引先データなし）</option>';
-      if (prev && clients.includes(prev)) sel.value = prev;
-    }
-    function refreshBankDropdowns() {
-      const opts = ['<option value="">（口座を指定しない・手入力備考のみ）</option>'].concat(settings.bankAccounts.map((b) => '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber) + '</option>')).join("");
-      ["invBankSelect", "cmBankSelect"].forEach((id) => { const el = document.getElementById(id); if (!el) return; const prev = el.value; el.innerHTML = opts; if (prev && settings.bankAccounts.some((b) => b.id === prev)) el.value = prev; });
-    }
-    function syncSubjectWithPeriod(force) {
-      const subjEl = document.getElementById("invSubject"); if (!subjEl) return;
-      if (!force && subjectManuallyEdited) return;
-      const start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
-      subjEl.value = (start || end) ? ((start || "") + "〜" + (end || "")) : "工事請負代金";
-      subjectManuallyEdited = false;
-    }
+    function refreshClientDropdown() { const sel = document.getElementById("invClientSelect"), prev = sel.value, clients = getAllClients(); sel.innerHTML = clients.length ? clients.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("") : '<option value="">（取引先データなし）</option>'; if (prev && clients.includes(prev)) sel.value = prev; }
+    function refreshBankDropdowns() { const opts = ['<option value="">（口座を指定しない・手入力備考のみ）</option>'].concat(settings.bankAccounts.map((b) => '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber) + '</option>')).join(""); ["invBankSelect", "cmBankSelect"].forEach((id) => { const el = document.getElementById(id); if (!el) return; const prev = el.value; el.innerHTML = opts; if (prev && settings.bankAccounts.some((b) => b.id === prev)) el.value = prev; }); }
+    function syncSubjectWithPeriod(force) { const subjEl = document.getElementById("invSubject"); if (!subjEl) return; if (!force && subjectManuallyEdited) return; const start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value; subjEl.value = (start || end) ? ((start || "") + "〜" + (end || "")) : "工事請負代金"; subjectManuallyEdited = false; }
     function onSubjectManualInput() { subjectManuallyEdited = true; renderInvoice(); }
     function onManualPeriodChanged() { if (!subjectManuallyEdited) syncSubjectWithPeriod(false); renderInvoice(); }
-    function applyClosingPeriodForSelectedClient(forceSubjectSync = true) {
-      const client = document.getElementById("invClientSelect").value, refMonth = document.getElementById("invRefMonth").value || new Date().toISOString().slice(0, 7);
-      const master = settings.clientMaster.find((c) => c.name === client), period = computeClosingPeriod(master ? master.closingDay : 31, refMonth);
-      document.getElementById("invStartDate").value = period.start; document.getElementById("invEndDate").value = period.end;
-      if (forceSubjectSync) subjectManuallyEdited = false;
-      syncSubjectWithPeriod(forceSubjectSync);
-      renderMaterialTable(); renderInvoice();
-      if (forceSubjectSync) showToast("締め日期間＆件名を反映しました");
-    }
-    function applyClientDefaultBankToInvoice() {
-      const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null;
-      const mapCfg = client ? settings.clientBankMap[client] : null, targetBankId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || "";
-      document.getElementById("invBankSelect").value = targetBankId;
-      const bankObj = resolveActiveBankForClient(client);
-      const noteLine = (master && master.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || "";
-      document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine);
-    }
+    function applyClosingPeriodForSelectedClient(forceSubjectSync = true) { const client = document.getElementById("invClientSelect").value, refMonth = document.getElementById("invRefMonth").value || new Date().toISOString().slice(0, 7); const master = settings.clientMaster.find((c) => c.name === client), period = computeClosingPeriod(master ? master.closingDay : 31, refMonth); document.getElementById("invStartDate").value = period.start; document.getElementById("invEndDate").value = period.end; if (forceSubjectSync) subjectManuallyEdited = false; syncSubjectWithPeriod(forceSubjectSync); renderMaterialTable(); renderInvoice(); if (forceSubjectSync) showToast("締め日期間＆件名を反映しました"); }
+    function applyClientDefaultBankToInvoice() { const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null; const mapCfg = client ? settings.clientBankMap[client] : null, targetBankId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || ""; document.getElementById("invBankSelect").value = targetBankId; const bankObj = resolveActiveBankForClient(client); const noteLine = (master && master.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || ""; document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine); }
     function onInvoiceClientChanged() { subjectManuallyEdited = false; applyClosingPeriodForSelectedClient(true); applyClientDefaultBankToInvoice(); renderInvoice(); }
     function onInvoiceBankChanged() { resetRemarksFromBank(); }
-    function getFilteredRecordsForInvoice() {
-      const client = document.getElementById("invClientSelect").value, start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value;
-      return records.filter((r) => (!client || r.client === client) && (!start || r.date >= start) && (!end || r.date <= end));
-    }
+    function getFilteredRecordsForInvoice() { const client = document.getElementById("invClientSelect").value, start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value; return records.filter((r) => (!client || r.client === client) && (!start || r.date >= start) && (!end || r.date <= end)); }
 
     function buildInvoiceRows(filtered, detailMode, subjectText, attachMaterials, matSubtotalTaxIncl) {
       let pSum = 0, hSum = 0, mSum = 0, miscSum = 0, lSum = 0; const siteMap = new Map();
       filtered.forEach((r) => {
-        const siteName = (r.site || "現場名未入力").trim(), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
-        const p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
+        const siteName = (r.site || "現場名未入力").trim(), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0;
         pSum += p; hSum += h; mSum += m; miscSum += misc; lSum += md * up;
         if (!siteMap.has(siteName)) siteMap.set(siteName, { name: siteName, manDays: 0, laborAmount: 0, unitPrice: up, parking: 0, highway: 0, material: 0, misc: 0 });
-        const entry = siteMap.get(siteName);
-        entry.manDays = Number((entry.manDays + md).toFixed(2)); entry.laborAmount += md * up; if (up > 0) entry.unitPrice = up;
-        entry.parking += p; entry.highway += h; entry.material += m; entry.misc += misc;
+        const entry = siteMap.get(siteName); entry.manDays = Number((entry.manDays + md).toFixed(2)); entry.laborAmount += md * up; if (up > 0) entry.unitPrice = up; entry.parking += p; entry.highway += h; entry.material += m; entry.misc += misc;
       });
-      const matTotalForInvoice = attachMaterials ? matSubtotalTaxIncl : mSum;
-      const grandTotal = lSum + pSum + hSum + miscSum + matTotalForInvoice;
+      const matTotalForInvoice = attachMaterials ? matSubtotalTaxIncl : mSum, grandTotal = lSum + pSum + hSum + miscSum + matTotalForInvoice;
       if (!filtered.length && (!attachMaterials || matSubtotalTaxIncl <= 0)) return { rows: [], grandTotal: 0 };
       if (detailMode === "summary") return { grandTotal, rows: [{ type: "site", name: subjectText || "工事一式", qty: 1, unit: "式", unitPrice: grandTotal, amount: grandTotal, note: "" }] };
-
-      const rows = [];
-      const sites = [...siteMap.values()].sort((a, b) => a.name.localeCompare(b.name, "ja"));
+      const rows = [], sites = [...siteMap.values()].sort((a, b) => a.name.localeCompare(b.name, "ja"));
       if (detailMode === "grouped") {
         sites.forEach((s) => { if (s.laborAmount > 0 || s.manDays > 0) rows.push({ type: "site", name: s.name, qty: s.manDays, unit: "人工", unitPrice: s.unitPrice, amount: s.laborAmount, note: "" }); });
         if (pSum > 0) rows.push({ type: "sub", name: "駐車場代", qty: 1, unit: "式", unitPrice: pSum, amount: pSum, note: "" });
@@ -1028,25 +977,12 @@
     }
 
     function buildMaterialPagesCombined(groupedSites, client, subjectText, companyHtml, stampHtml) {
-      const flatBlocks = [];
-      let totalExTax = 0;
-      groupedSites.forEach(([siteName, items]) => {
-        const siteTotal = items.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
-        totalExTax += siteTotal;
-        flatBlocks.push({ type: "banner", siteName, count: items.length, siteTotal });
-        items.forEach((m) => flatBlocks.push({ type: "item", siteName, item: m }));
-        flatBlocks.push({ type: "subtotal", siteName, siteTotal });
-      });
-      const taxAmount = calcTax10(totalExTax);
-      const totalTaxIncl = totalExTax + taxAmount;
-
-      const pages = [];
+      const flatBlocks = []; let totalExTax = 0;
+      groupedSites.forEach(([siteName, items]) => { const siteTotal = items.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0); totalExTax += siteTotal; flatBlocks.push({ type: "banner", siteName, count: items.length, siteTotal }); items.forEach((m) => flatBlocks.push({ type: "item", siteName, item: m })); flatBlocks.push({ type: "subtotal", siteName, siteTotal }); });
+      const taxAmount = calcTax10(totalExTax), totalTaxIncl = totalExTax + taxAmount, pages = [];
       let cursor = 0, pageIdx = 0;
       while (cursor < flatBlocks.length) {
-        pageIdx += 1;
-        const slice = flatBlocks.slice(cursor, cursor + MAX_MAT_ROWS_PER_PAGE);
-        cursor += slice.length;
-        const isLastPage = cursor >= flatBlocks.length;
+        pageIdx += 1; const slice = flatBlocks.slice(cursor, cursor + MAX_MAT_ROWS_PER_PAGE); cursor += slice.length; const isLastPage = cursor >= flatBlocks.length;
         const rowHtmls = slice.map((blk) => {
           if (blk.type === "banner") return '<tr class="site-row"><td colspan="6" style="background:#f1f5f9; color:#162a4a;">現場：' + escapeHtml(blk.siteName) + '</td></tr>';
           if (blk.type === "subtotal") return '<tr class="sub-row"><td colspan="5" style="text-align:right; font-weight:700; background:#f8fafc;">現場計（税別）</td><td class="num" style="font-weight:800; background:#f8fafc;">' + formatYen(blk.siteTotal) + '</td></tr>';
@@ -1055,176 +991,64 @@
         });
         const neededMatBlank = Math.max(0, MIN_MAT_BLANK_ROWS - slice.length);
         for (let i = 0; i < neededMatBlank; i++) rowHtmls.push('<tr class="blank-row"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
-        const bodyHtml = rowHtmls.join("");
-
-        const summaryHtml = isLastPage
-          ? '<table class="doc-summary"><tr><th>材料合計（税別）</th><td class="num">' + formatYen(totalExTax) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(taxAmount) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">材料合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalTaxIncl) + '</td></tr></table>'
-          : '<div style="text-align:right; font-size:8.5pt; color:#64748b;">次ページへ続きます…</div>';
-
-        pages.push(
-          '<div class="preview-outer page-break">' +
-            '<div class="preview-scaler mat-scaler">' +
-              '<div class="a4-sheet frame-simple mat-sheet">' +
-                '<div>' +
-                  '<div class="doc-header"><div><h2 class="doc-title">材料明細書（別紙・税別）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:4px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div><div class="doc-stamp-overlay">' + stampHtml + '</div></div></div>' +
-                  '<table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税別）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税別）</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' +
-                '</div>' +
-                '<div class="doc-footer-group">' + summaryHtml + '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>'
-        );
+        const summaryHtml = isLastPage ? '<table class="doc-summary"><tr><th>材料合計（税別）</th><td class="num">' + formatYen(totalExTax) + '</td></tr><tr><th>消費税（10%）</th><td class="num">' + formatYen(taxAmount) + '</td></tr><tr><th style="background:#162a4a; color:#fff;">材料合計（税込）</th><td class="num" style="font-weight:800;">' + formatYen(totalTaxIncl) + '</td></tr></table>' : '<div style="text-align:right; font-size:8.5pt; color:#64748b;">次ページへ続きます…</div>';
+        pages.push('<div class="preview-outer page-break"><div class="preview-scaler mat-scaler"><div class="a4-sheet frame-simple mat-sheet"><div><div class="doc-header"><div><h2 class="doc-title">材料明細書（別紙・税別）</h2><div class="doc-client">' + escapeHtml(client) + ' 御中</div><div style="font-size:8.8pt; color:#475569; margin-top:4px;">件名：' + escapeHtml(subjectText) + '（' + pageIdx + '枚目）</div></div><div class="doc-company-wrap"><div class="doc-company">' + companyHtml + '</div><div class="doc-stamp-overlay">' + stampHtml + '</div></div></div><table class="doc-table"><thead><tr><th style="width:36%;">品名・型番</th><th style="width:16%;">備考</th><th style="width:13%;">単価（税別）</th><th style="width:9%;">数量</th><th style="width:9%;">単位</th><th style="width:17%;">金額（税別）</th></tr></thead><tbody>' + rowHtmls.join("") + '</tbody></table></div><div class="doc-footer-group">' + summaryHtml + '</div></div></div></div>');
       }
       return pages;
     }
 
     function renderInvoice() {
-      const client = document.getElementById("invClientSelect").value || "御請求先";
-      const detailMode = document.getElementById("invDetailMode").value, frameStyle = document.getElementById("invFrameStyle").value;
-      const subject = document.getElementById("invSubject").value.trim() || "工事請負代金", remarks = document.getElementById("invRemarks").value;
-      const attachMaterials = document.getElementById("invAttachMaterials").checked;
-      const issueDateRaw = document.getElementById("invIssueDate").value || document.getElementById("invEndDate").value || new Date().toISOString().slice(0, 10);
-
-      const matList = getFilteredMaterialsForInvoice();
-      const matTotalExTax = matList.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0);
-      const matTotalTaxIncl = matTotalExTax + calcTax10(matTotalExTax);
-
-      document.getElementById("a4Sheet").className = "a4-sheet " + frameStyle;
-      document.getElementById("docIssueDateText").textContent = formatJpDate(issueDateRaw);
-      document.getElementById("docClientName").textContent = client + " 御中";
-      document.getElementById("docSubjectText").textContent = "件名：" + subject;
-      const companyHtml = buildCompanyHtml();
-      document.getElementById("docCompanyBlock").innerHTML = companyHtml;
-      const stampHtml = buildStampHtml();
-      document.getElementById("docStampSlot").innerHTML = stampHtml;
-
-      const built = buildInvoiceRows(getFilteredRecordsForInvoice(), detailMode, subject, attachMaterials, matTotalTaxIncl);
-      const tbody = document.getElementById("docLineItems");
-      const rowHtmls = [];
-      if (!built.rows.length) {
-        rowHtmls.push('<tr class="data-row"><td colspan="6" style="text-align:center; color:#64748b; padding:12px;">指定条件に該当する日報データがありません。</td></tr>');
-      } else {
-        built.rows.forEach((r) => {
-          if (r.type === "spacer") rowHtmls.push('<tr class="spacer-row"><td colspan="6"></td></tr>');
-          else rowHtmls.push('<tr class="data-row ' + (r.type === "site" ? "site-row" : "sub-row") + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>');
-        });
-      }
-      const neededBlank = Math.max(0, MIN_INVOICE_ROWS - built.rows.length);
-      for (let i = 0; i < neededBlank; i++) rowHtmls.push('<tr class="blank-row"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
+      const client = document.getElementById("invClientSelect").value || "御請求先", detailMode = document.getElementById("invDetailMode").value, frameStyle = document.getElementById("invFrameStyle").value, subject = document.getElementById("invSubject").value.trim() || "工事請負代金", remarks = document.getElementById("invRemarks").value, attachMaterials = document.getElementById("invAttachMaterials").checked, issueDateRaw = document.getElementById("invIssueDate").value || document.getElementById("invEndDate").value || new Date().toISOString().slice(0, 10);
+      const matList = getFilteredMaterialsForInvoice(), matTotalExTax = matList.reduce((acc, m) => acc + (Number(m.unitPrice) || 0) * (Number(m.qty) || 0), 0), matTotalTaxIncl = matTotalExTax + calcTax10(matTotalExTax);
+      document.getElementById("a4Sheet").className = "a4-sheet " + frameStyle; document.getElementById("docIssueDateText").textContent = formatJpDate(issueDateRaw); document.getElementById("docClientName").textContent = client + " 御中"; document.getElementById("docSubjectText").textContent = "件名：" + subject;
+      const companyHtml = buildCompanyHtml(), stampHtml = buildStampHtml(); document.getElementById("docCompanyBlock").innerHTML = companyHtml; document.getElementById("docStampSlot").innerHTML = stampHtml;
+      const built = buildInvoiceRows(getFilteredRecordsForInvoice(), detailMode, subject, attachMaterials, matTotalTaxIncl), tbody = document.getElementById("docLineItems"), rowHtmls = [];
+      if (!built.rows.length) rowHtmls.push('<tr class="data-row"><td colspan="6" style="text-align:center; color:#64748b; padding:12px;">指定条件に該当する日報データがありません。</td></tr>');
+      else built.rows.forEach((r) => { if (r.type === "spacer") rowHtmls.push('<tr class="spacer-row"><td colspan="6"></td></tr>'); else rowHtmls.push('<tr class="data-row ' + (r.type === "site" ? "site-row" : "sub-row") + '"><td>' + escapeHtml(r.name) + '</td><td class="num">' + r.qty + '</td><td style="text-align:center;">' + escapeHtml(r.unit) + '</td><td class="num">' + formatYen(r.unitPrice) + '</td><td class="num">' + formatYen(r.amount) + '</td><td style="font-size:8pt; color:#475569;">' + escapeHtml(r.note) + '</td></tr>'); });
+      const neededBlank = Math.max(0, MIN_INVOICE_ROWS - built.rows.length); for (let i = 0; i < neededBlank; i++) rowHtmls.push('<tr class="blank-row"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
       tbody.innerHTML = rowHtmls.join("");
-
-      const grandTotal = built.grandTotal;
-      document.getElementById("docSummaryTotal").textContent = formatYen(grandTotal);
-      document.getElementById("docGrandTotal").textContent = formatYen(grandTotal);
-      document.getElementById("docRemarksBox").textContent = remarks || "";
-
+      document.getElementById("docSummaryTotal").textContent = formatYen(built.grandTotal); document.getElementById("docGrandTotal").textContent = formatYen(built.grandTotal); document.getElementById("docRemarksBox").textContent = remarks || "";
       const matPagesContainer = document.getElementById("materialPagesContainer");
-      if (attachMaterials && matList.length) {
-        const groupedSites = groupMaterialsBySiteSorted(matList);
-        const pages = buildMaterialPagesCombined(groupedSites, client, subject, companyHtml, stampHtml);
-        matPagesContainer.innerHTML = pages.join("");
-        document.getElementById("sheetPagesHint").textContent = "全" + (1 + pages.length) + "枚（請求書＋別紙" + pages.length + "枚）";
-      } else {
-        matPagesContainer.innerHTML = "";
-        document.getElementById("sheetPagesHint").textContent = "1枚目：請求書";
-      }
+      if (attachMaterials && matList.length) { const pages = buildMaterialPagesCombined(groupMaterialsBySiteSorted(matList), client, subject, companyHtml, stampHtml); matPagesContainer.innerHTML = pages.join(""); document.getElementById("sheetPagesHint").textContent = "全" + (1 + pages.length) + "枚（請求書＋別紙" + pages.length + "枚）"; }
+      else { matPagesContainer.innerHTML = ""; document.getElementById("sheetPagesHint").textContent = "1枚目：請求書"; }
       fitA4PreviewScale();
     }
 
-    function fitA4PreviewScale() {
-      const pairs = [[document.getElementById("previewScaler"), document.getElementById("a4Sheet")]];
-      document.querySelectorAll("#materialPagesContainer .preview-outer").forEach((outer) => {
-        pairs.push([outer.querySelector(".mat-scaler"), outer.querySelector(".mat-sheet")]);
-      });
-      pairs.forEach(([scaler, sheet]) => {
-        if (!scaler || !sheet) return;
-        const avail = scaler.clientWidth || window.innerWidth - 48, sheetPx = 794;
-        if (avail < sheetPx) { const scale = Math.max(0.35, avail / sheetPx); sheet.style.transform = "scale(" + scale + ")"; sheet.style.marginBottom = "-" + ((1 - scale) * sheet.scrollHeight) + "px"; }
-        else { sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; }
-      });
-    }
+    function fitA4PreviewScale() { const pairs = [[document.getElementById("previewScaler"), document.getElementById("a4Sheet")]]; document.querySelectorAll("#materialPagesContainer .preview-outer").forEach((outer) => pairs.push([outer.querySelector(".mat-scaler"), outer.querySelector(".mat-sheet")])); pairs.forEach(([scaler, sheet]) => { if (!scaler || !sheet) return; const avail = scaler.clientWidth || window.innerWidth - 48, sheetPx = 794; if (avail < sheetPx) { const scale = Math.max(0.35, avail / sheetPx); sheet.style.transform = "scale(" + scale + ")"; sheet.style.marginBottom = "-" + ((1 - scale) * sheet.scrollHeight) + "px"; } else { sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; } }); }
+    function printInvoiceSheet() { const sheets = [...document.querySelectorAll(".a4-sheet")].map((el) => ({ el, t: el.style.transform, m: el.style.marginBottom, mh: el.style.minHeight })); sheets.forEach((s) => { s.el.style.transform = "none"; s.el.style.marginBottom = "0px"; s.el.style.minHeight = "0px"; }); window.print(); setTimeout(() => { sheets.forEach((s) => { s.el.style.transform = s.t; s.el.style.marginBottom = s.m; s.el.style.minHeight = s.mh; }); }, 400); }
+    function renderDashboard() { const monthMap = new Map(); records.forEach((r) => { const ym = (r.date || "").slice(0, 7) || "不明"; if (!monthMap.has(ym)) monthMap.set(ym, { ym, days: 0, labor: 0, parking: 0, highway: 0, material: 0, misc: 0 }); const m = monthMap.get(ym), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0; m.days += md; m.labor += md * up; m.parking += Number(r.parking) || 0; m.highway += Number(r.highway) || 0; m.material += Number(r.material) || 0; m.misc += Number(r.misc) || 0; }); const rows = [...monthMap.values()].sort((a, b) => b.ym.localeCompare(a.ym)); document.getElementById("monthlyTableBody").innerHTML = rows.length ? rows.map((m) => '<tr><td><strong>' + escapeHtml(m.ym) + '</strong></td><td class="num">' + m.days.toFixed(1) + '</td><td class="num">' + formatYen(m.labor) + '</td><td class="num">' + formatYen(m.parking) + '</td><td class="num">' + formatYen(m.highway) + '</td><td class="num">' + formatYen(m.material) + '</td><td class="num">' + formatYen(m.misc) + '</td><td class="num"><strong>' + formatYen(m.labor + m.parking + m.highway + m.material + m.misc) + '</strong></td></tr>').join("") : '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:16px;">集計データがありません。</td></tr>'; }
 
-    function printInvoiceSheet() {
-      const sheets = [...document.querySelectorAll(".a4-sheet")].map((el) => ({
-        el, t: el.style.transform, m: el.style.marginBottom, mh: el.style.minHeight
-      }));
-      sheets.forEach((s) => { s.el.style.transform = "none"; s.el.style.marginBottom = "0px"; s.el.style.minHeight = "0px"; });
-      window.print();
-      setTimeout(() => { sheets.forEach((s) => { s.el.style.transform = s.t; s.el.style.marginBottom = s.m; s.el.style.minHeight = s.mh; }); }, 400);
+    function renderColorPresets() {
+      const box = document.getElementById("cmColorPresets"); if (!box) return;
+      box.innerHTML = COLOR_PALETTE.map((hex) => '<button type="button" class="color-chip" style="background:' + hex + ';" aria-label="' + hex + '" onclick="document.getElementById(\'cmColor\').value=\'' + hex + '\'"></button>').join("");
     }
-
-    function renderDashboard() {
-      const monthMap = new Map();
-      records.forEach((r) => {
-        const ym = (r.date || "").slice(0, 7) || "不明";
-        if (!monthMap.has(ym)) monthMap.set(ym, { ym, days: 0, labor: 0, parking: 0, highway: 0, material: 0, misc: 0 });
-        const m = monthMap.get(ym), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
-        m.days += md; m.labor += md * up; m.parking += Number(r.parking) || 0; m.highway += Number(r.highway) || 0; m.material += Number(r.material) || 0; m.misc += Number(r.misc) || 0;
-      });
-      const rows = [...monthMap.values()].sort((a, b) => b.ym.localeCompare(a.ym));
-      document.getElementById("monthlyTableBody").innerHTML = rows.length ? rows.map((m) => '<tr><td><strong>' + escapeHtml(m.ym) + '</strong></td><td class="num">' + m.days.toFixed(1) + '</td><td class="num">' + formatYen(m.labor) + '</td><td class="num">' + formatYen(m.parking) + '</td><td class="num">' + formatYen(m.highway) + '</td><td class="num">' + formatYen(m.material) + '</td><td class="num">' + formatYen(m.misc) + '</td><td class="num"><strong>' + formatYen(m.labor + m.parking + m.highway + m.material + m.misc) + '</strong></td></tr>').join("") : '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:16px;">集計データがありません。</td></tr>';
-    }
-
-    function updateClientEditUi() {
-      const banner = document.getElementById("clientEditBanner"), submitBtn = document.getElementById("cmSubmitBtn"), cancelBtn = document.getElementById("cmCancelBtn");
-      if (editingClientOriginalName) { banner.style.display = "block"; banner.textContent = "編集中：" + editingClientOriginalName; submitBtn.textContent = "✓ 編集内容を保存"; cancelBtn.style.display = "inline-flex"; }
-      else { banner.style.display = "none"; submitBtn.textContent = "＋ 取引先を登録・更新"; cancelBtn.style.display = "none"; }
-    }
-    function editClientMaster(name) {
-      const c = settings.clientMaster.find((item) => item.name === name); if (!c) return;
-      editingClientOriginalName = c.name;
-      document.getElementById("cmName").value = c.name || ""; document.getElementById("cmDefaultSite").value = c.defaultSite || ""; document.getElementById("cmUnitPrice").value = Number(c.unitPrice) || 22000;
-      document.getElementById("cmClosingDay").value = String(c.closingDay || 31); document.getElementById("cmPaymentTerms").value = c.paymentTerms || "翌月末払い";
-      document.getElementById("cmBankSelect").value = c.bankId || ""; document.getElementById("cmNote").value = c.note || ""; updateClientEditUi();
-    }
-    function cancelClientEdit() { editingClientOriginalName = ""; ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = ""); updateClientEditUi(); }
+    function updateClientEditUi() { const banner = document.getElementById("clientEditBanner"), submitBtn = document.getElementById("cmSubmitBtn"), cancelBtn = document.getElementById("cmCancelBtn"); if (editingClientOriginalName) { banner.style.display = "block"; banner.textContent = "編集中：" + editingClientOriginalName; submitBtn.textContent = "✓ 編集内容を保存"; cancelBtn.style.display = "inline-flex"; } else { banner.style.display = "none"; submitBtn.textContent = "＋ 取引先を登録・更新"; cancelBtn.style.display = "none"; } }
+    function editClientMaster(name) { const c = settings.clientMaster.find((item) => item.name === name); if (!c) return; editingClientOriginalName = c.name; document.getElementById("cmName").value = c.name || ""; document.getElementById("cmDefaultSite").value = c.defaultSite || ""; document.getElementById("cmUnitPrice").value = Number(c.unitPrice) || 22000; document.getElementById("cmClosingDay").value = String(c.closingDay || 31); document.getElementById("cmPaymentTerms").value = c.paymentTerms || "翌月末払い"; document.getElementById("cmBankSelect").value = c.bankId || ""; document.getElementById("cmColor").value = c.color || getClientColor(c.name); document.getElementById("cmNote").value = c.note || ""; updateClientEditUi(); }
+    function cancelClientEdit() { editingClientOriginalName = ""; ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = ""); document.getElementById("cmColor").value = COLOR_PALETTE[settings.clientMaster.length % COLOR_PALETTE.length]; updateClientEditUi(); }
     function renderClientMasterList() {
       const el = document.getElementById("clientMasterList"); if (!el) return;
       if (!settings.clientMaster.length) { el.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">事前登録された取引先はまだありません。</div>'; return; }
       el.innerHTML = settings.clientMaster.map((c) => {
-        const bankObj = settings.bankAccounts.find((b) => b.id === c.bankId), safeName = escapeHtml(c.name).replace(/'/g, "\\'");
-        return '<div class="bank-card"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(c.name) + '</span><span class="bank-badge">' + (c.closingDay || 31) + '日締・' + escapeHtml(c.paymentTerms || "翌月末払い") + '</span><span class="bank-badge">単価 ' + formatYen(c.unitPrice || 22000) + '</span></div><div style="color:var(--text-muted); margin-top:2px;">現場：' + escapeHtml(c.defaultSite || "未指定") + ' / 口座：' + escapeHtml(bankObj ? (bankObj.label || (bankObj.bankName + " " + bankObj.bankBranch)) : "未指定") + '</div></div><div class="btn-row" style="margin-top:0;"><button type="button" class="btn-edit" onclick="editClientMaster(\'' + safeName + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteClientMaster(\'' + safeName + '\')">削除</button></div></div>';
+        const bankObj = settings.bankAccounts.find((b) => b.id === c.bankId), safeName = escapeHtml(c.name).replace(/'/g, "\\'"), col = c.color || getClientColor(c.name);
+        return '<div class="bank-card" style="border-left:5px solid ' + escapeHtml(col) + ';"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(c.name) + '</span><span class="bank-badge">' + (c.closingDay || 31) + '日締・' + escapeHtml(c.paymentTerms || "翌月末払い") + '</span><span class="bank-badge">単価 ' + formatYen(c.unitPrice || 22000) + '</span></div><div style="color:var(--text-muted); margin-top:2px;">現場：' + escapeHtml(c.defaultSite || "未指定") + ' / 口座：' + escapeHtml(bankObj ? (bankObj.label || (bankObj.bankName + " " + bankObj.bankBranch)) : "未指定") + '</div></div><div class="btn-row" style="margin-top:0;"><button type="button" class="btn-edit" onclick="editClientMaster(\'' + safeName + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteClientMaster(\'' + safeName + '\')">削除</button></div></div>';
       }).join("");
     }
     function addOrUpdateClientMaster() {
       const name = document.getElementById("cmName").value.trim(); if (!name) { alert("会社名・取引先名を入力してください。"); return; }
-      const entry = { name, defaultSite: document.getElementById("cmDefaultSite").value.trim(), unitPrice: parseFloat(document.getElementById("cmUnitPrice").value) || 22000, closingDay: Number(document.getElementById("cmClosingDay").value) || 31, paymentTerms: document.getElementById("cmPaymentTerms").value || "翌月末払い", bankId: document.getElementById("cmBankSelect").value, note: document.getElementById("cmNote").value.trim() };
+      const entry = { name, defaultSite: document.getElementById("cmDefaultSite").value.trim(), unitPrice: parseFloat(document.getElementById("cmUnitPrice").value) || 22000, closingDay: Number(document.getElementById("cmClosingDay").value) || 31, paymentTerms: document.getElementById("cmPaymentTerms").value || "翌月末払い", bankId: document.getElementById("cmBankSelect").value, color: document.getElementById("cmColor").value || getClientColor(name), note: document.getElementById("cmNote").value.trim() };
       if (editingClientOriginalName) { const oldIdx = settings.clientMaster.findIndex((c) => c.name === editingClientOriginalName); if (oldIdx >= 0) settings.clientMaster[oldIdx] = entry; else settings.clientMaster.push(entry); editingClientOriginalName = ""; }
       else { const idx = settings.clientMaster.findIndex((c) => c.name === name); if (idx >= 0) settings.clientMaster[idx] = entry; else settings.clientMaster.push(entry); }
-      persistSettingsOnly(); updateClientEditUi(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions(); ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = "");
+      persistSettingsOnly(); updateClientEditUi(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions(); renderCalendar(); renderDailyTable(); ["cmName", "cmDefaultSite", "cmNote"].forEach((id) => document.getElementById(id).value = "");
     }
-    function deleteClientMaster(name) { settings.clientMaster = settings.clientMaster.filter((c) => c.name !== name); if (editingClientOriginalName === name) cancelClientEdit(); persistSettingsOnly(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions(); }
-    function renderBankList() {
-      const container = document.getElementById("bankListContainer"); if (!container) return;
-      if (!settings.bankAccounts.length) { container.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">登録済みの銀行口座はありません。</div>'; return; }
-      container.innerHTML = settings.bankAccounts.map((b) => '<div class="bank-card"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(b.label || (b.bankName + " " + b.bankBranch)) + '</span>' + (settings.defaultBankId === b.id ? '<span class="bank-badge">既定口座</span>' : '') + '</div><div style="color:var(--text-muted); margin-top:2px;">' + escapeHtml(b.bankName) + ' ' + escapeHtml(b.bankBranch) + ' / ' + escapeHtml(b.accountType) + ' ' + escapeHtml(b.accountNumber) + '</div></div><div class="btn-row" style="margin-top:0;">' + (settings.defaultBankId !== b.id ? '<button type="button" class="btn" style="padding:4px 8px; min-height:28px; font-size:12px;" onclick="setDefaultBank(\'' + b.id + '\')">既定にする</button>' : '') + '<button type="button" class="btn-danger" onclick="deleteBankAccount(\'' + b.id + '\')">削除</button></div></div>').join("");
-    }
-    function addBankAccount() {
-      const bankName = document.getElementById("bankName").value.trim(), accountNumber = document.getElementById("bankAccountNumber").value.trim(); if (!bankName && !accountNumber) { alert("銀行名または口座番号を入力してください。"); return; }
-      const id = "bank_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      settings.bankAccounts.push({ id, label: document.getElementById("bankLabel").value.trim(), bankName, bankBranch: document.getElementById("bankBranch").value.trim(), accountType: document.getElementById("bankAccountType").value, accountNumber, accountHolder: document.getElementById("bankHolder").value.trim() });
-      if (!settings.defaultBankId) settings.defaultBankId = id; persistSettingsOnly(); renderBankList(); refreshBankDropdowns(); ["bankLabel", "bankName", "bankBranch", "bankAccountNumber", "bankHolder"].forEach((id) => document.getElementById(id).value = "");
-    }
+    function deleteClientMaster(name) { settings.clientMaster = settings.clientMaster.filter((c) => c.name !== name); if (editingClientOriginalName === name) cancelClientEdit(); persistSettingsOnly(); renderClientMasterList(); refreshDailyClientSelect(); refreshClientDropdown(); renderSuggestions(); renderCalendar(); }
+    function renderBankList() { const container = document.getElementById("bankListContainer"); if (!container) return; if (!settings.bankAccounts.length) { container.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">登録済みの銀行口座はありません。</div>'; return; } container.innerHTML = settings.bankAccounts.map((b) => '<div class="bank-card"><div class="bank-card-main"><div class="bank-card-title"><span>' + escapeHtml(b.label || (b.bankName + " " + b.bankBranch)) + '</span>' + (settings.defaultBankId === b.id ? '<span class="bank-badge">既定口座</span>' : '') + '</div><div style="color:var(--text-muted); margin-top:2px;">' + escapeHtml(b.bankName) + ' ' + escapeHtml(b.bankBranch) + ' / ' + escapeHtml(b.accountType) + ' ' + escapeHtml(b.accountNumber) + '</div></div><div class="btn-row" style="margin-top:0;">' + (settings.defaultBankId !== b.id ? '<button type="button" class="btn" style="padding:4px 8px; min-height:28px; font-size:12px;" onclick="setDefaultBank(\'' + b.id + '\')">既定にする</button>' : '') + '<button type="button" class="btn-danger" onclick="deleteBankAccount(\'' + b.id + '\')">削除</button></div></div>').join(""); }
+    function addBankAccount() { const bankName = document.getElementById("bankName").value.trim(), accountNumber = document.getElementById("bankAccountNumber").value.trim(); if (!bankName && !accountNumber) { alert("銀行名または口座番号を入力してください。"); return; } const id = "bank_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); settings.bankAccounts.push({ id, label: document.getElementById("bankLabel").value.trim(), bankName, bankBranch: document.getElementById("bankBranch").value.trim(), accountType: document.getElementById("bankAccountType").value, accountNumber, accountHolder: document.getElementById("bankHolder").value.trim() }); if (!settings.defaultBankId) settings.defaultBankId = id; persistSettingsOnly(); renderBankList(); refreshBankDropdowns(); ["bankLabel", "bankName", "bankBranch", "bankAccountNumber", "bankHolder"].forEach((id) => document.getElementById(id).value = ""); }
     function setDefaultBank(id) { settings.defaultBankId = id; persistSettingsOnly(); renderBankList(); refreshBankDropdowns(); }
     function deleteBankAccount(id) { settings.bankAccounts = settings.bankAccounts.filter((b) => b.id !== id); if (settings.defaultBankId === id) settings.defaultBankId = settings.bankAccounts[0] ? settings.bankAccounts[0].id : ""; persistSettingsOnly(); renderBankList(); renderClientMasterList(); refreshBankDropdowns(); }
-    function openSettingsModal(focusSection) {
-      ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || "");
-      document.getElementById("setShowOwner").checked = Boolean(settings.showOwner);
-      document.getElementById("stampEnabled").checked = settings.stampEnabled !== false;
-      document.getElementById("stampSize").value = String(settings.stampSize || 68);
-      document.getElementById("stampOpacity").value = String(settings.stampOpacity || 85);
-      updateStampPreview(); updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList(); document.getElementById("settingsModal").classList.add("open");
-    }
+    function openSettingsModal(focusSection) { ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value = settings[k] || ""); document.getElementById("setShowOwner").checked = Boolean(settings.showOwner); document.getElementById("stampEnabled").checked = settings.stampEnabled !== false; document.getElementById("stampSize").value = String(settings.stampSize || 68); document.getElementById("stampOpacity").value = String(settings.stampOpacity || 85); document.getElementById("cmColor").value = COLOR_PALETTE[settings.clientMaster.length % COLOR_PALETTE.length]; renderColorPresets(); updateStampPreview(); updateClientEditUi(); refreshBankDropdowns(); renderClientMasterList(); renderBankList(); document.getElementById("settingsModal").classList.add("open"); }
     function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
     function closeSettingsOnBackdrop(e) { if (e.target.id === "settingsModal") closeSettingsModal(); }
-    function saveSettings() {
-      ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim());
-      settings.showOwner = document.getElementById("setShowOwner").checked;
-      settings.stampEnabled = document.getElementById("stampEnabled").checked;
-      settings.stampSize = Number(document.getElementById("stampSize").value) || 68;
-      settings.stampOpacity = Number(document.getElementById("stampOpacity").value) || 85;
-      persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice(); showToast("設定を保存しました");
-    }
+    function saveSettings() { ["company", "owner", "zip", "address", "tel", "regNo"].forEach((k) => settings[k] = document.getElementById("set" + k.charAt(0).toUpperCase() + k.slice(1)).value.trim()); settings.showOwner = document.getElementById("setShowOwner").checked; settings.stampEnabled = document.getElementById("stampEnabled").checked; settings.stampSize = Number(document.getElementById("stampSize").value) || 68; settings.stampOpacity = Number(document.getElementById("stampOpacity").value) || 85; persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderCalendar(); renderDailyTable(); renderInvoice(); showToast("設定を保存しました"); }
     function exportBackupJson() { const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, records, materialItems }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "aikata-san-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url); }
     function renderAll() { renderKPIs(); renderCalendar(); renderSuggestions(); refreshDailyClientSelect(); renderDailyTable(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); updateMaterialEditUi(); renderMaterialTable(); renderInvoice(); renderDashboard(); }
     window.addEventListener("resize", fitA4PreviewScale);
