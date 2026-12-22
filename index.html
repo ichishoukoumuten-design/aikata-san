@@ -65,6 +65,7 @@
     .btn-quick { background: var(--accent-soft); color: var(--primary); border: 1px solid var(--accent); padding: 6px 11px; min-height: 34px; font-size: 12px; font-weight: 800; position: relative; z-index: 4; touch-action: manipulation; cursor: pointer; }
     .btn-edit { background: var(--bg-card); color: var(--primary); border: 1px solid var(--primary); padding: 5px 9px; min-height: 30px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; }
     .btn-danger { background: transparent; color: var(--danger); border-color: rgba(185,28,28,0.35); padding: 5px 9px; min-height: 30px; font-size: 12px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .action-cell { display: flex; gap: 6px; flex-wrap: wrap; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 760px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-box { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 11px 12px; }
@@ -254,7 +255,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.2・角印位置調整済</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.3・明細編集対応</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -402,7 +403,8 @@
           <span>📦 材料明細書（別紙・税別入力 → 税込合算して請求書へ反映）</span>
           <span style="font-size:12px; color:var(--text-muted);" id="matCountLabel">0件</span>
         </h2>
-        <form id="materialForm" onsubmit="addMaterialItem(event)">
+        <div class="edit-banner" id="matEditBanner"></div>
+        <form id="materialForm" onsubmit="addOrUpdateMaterialItem(event)">
           <div class="form-grid cols-3">
             <div class="field"><label for="mName">品名・型番</label><input type="text" id="mName" placeholder="例：バイオラン養生テープ 緑" required /></div>
             <div class="field"><label for="mSite">現場名（出力時に現場順で自動整理）</label><input type="text" id="mSite" list="siteSuggestions" placeholder="例：プラネスーペリアグラン大津瀬田" /></div>
@@ -414,7 +416,8 @@
             <div class="field"><label for="mUnit">単位</label><input type="text" id="mUnit" value="個" /></div>
           </div>
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary">＋ 材料を追加</button>
+            <button type="submit" class="btn btn-primary" id="matSubmitBtn">＋ 材料を追加</button>
+            <button type="button" class="btn" id="matCancelBtn" style="display:none;" onclick="cancelMaterialEdit()">編集キャンセル</button>
             <button type="button" class="btn" onclick="loadSampleMaterials()">🧪 サンプル材料を入れる</button>
           </div>
         </form>
@@ -560,7 +563,7 @@
     const MIN_MAT_BLANK_ROWS = 30;
     const MAX_MAT_ROWS_PER_PAGE = 32;
 
-    let records = [], materialItems = [], editingClientOriginalName = "", subjectManuallyEdited = false, toastTimer = null;
+    let records = [], materialItems = [], editingClientOriginalName = "", editingMaterialId = "", subjectManuallyEdited = false, toastTimer = null;
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth(), selectedDateStr = new Date().toISOString().slice(0, 10);
     let settings = {
       company: "壱翔工務店", owner: "", showOwner: false, zip: "", address: "大阪府", tel: "", regNo: "",
@@ -799,24 +802,78 @@
     function deleteRecord(id) { records = records.filter((r) => r.id !== id); saveRecords(); renderAll(); }
     function clearAllRecords() { if (!confirm("登録済みの日報データをすべて削除しますか？")) return; records = []; saveRecords(); renderAll(); }
 
-    function addMaterialItem(e) {
+    function updateMaterialEditUi() {
+      const banner = document.getElementById("matEditBanner"), submitBtn = document.getElementById("matSubmitBtn"), cancelBtn = document.getElementById("matCancelBtn");
+      if (!banner || !submitBtn || !cancelBtn) return;
+      if (editingMaterialId) {
+        const cur = materialItems.find((m) => m.id === editingMaterialId);
+        banner.style.display = "block";
+        banner.textContent = "編集中：" + (cur ? cur.name : "材料明細");
+        submitBtn.textContent = "✓ 材料を更新";
+        cancelBtn.style.display = "inline-flex";
+      } else {
+        banner.style.display = "none";
+        submitBtn.textContent = "＋ 材料を追加";
+        cancelBtn.style.display = "none";
+      }
+    }
+
+    function editMaterialItem(id) {
+      const item = materialItems.find((m) => m.id === id); if (!item) return;
+      editingMaterialId = item.id;
+      document.getElementById("mName").value = item.name || "";
+      document.getElementById("mSite").value = item.site || "";
+      document.getElementById("mNote").value = item.note || "";
+      document.getElementById("mUnitPrice").value = Number(item.unitPrice) || 0;
+      document.getElementById("mQty").value = Number(item.qty) || 0;
+      document.getElementById("mUnit").value = item.unit || "個";
+      updateMaterialEditUi();
+      document.getElementById("materialForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function cancelMaterialEdit() {
+      editingMaterialId = "";
+      document.getElementById("mName").value = "";
+      document.getElementById("mUnitPrice").value = "0";
+      document.getElementById("mQty").value = "1";
+      document.getElementById("mNote").value = "";
+      updateMaterialEditUi();
+    }
+
+    function addOrUpdateMaterialItem(e) {
       e.preventDefault();
       const client = document.getElementById("invClientSelect").value || "";
-      materialItems.unshift({
-        id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-        client, name: document.getElementById("mName").value.trim(),
+      const payload = {
+        client,
+        name: document.getElementById("mName").value.trim(),
         site: (document.getElementById("mSite").value || "").trim() || "現場未指定",
         unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0,
         qty: parseFloat(document.getElementById("mQty").value) || 0,
         unit: document.getElementById("mUnit").value.trim() || "個",
         note: document.getElementById("mNote").value.trim()
-      });
+      };
+      if (editingMaterialId) {
+        const idx = materialItems.findIndex((m) => m.id === editingMaterialId);
+        if (idx >= 0) {
+          materialItems[idx] = { ...materialItems[idx], ...payload };
+          showToast("材料明細を更新しました");
+        }
+        editingMaterialId = "";
+      } else {
+        materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload });
+        showToast("材料明細を追加しました");
+      }
       saveMaterials();
+      updateMaterialEditUi();
       document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = "";
       renderMaterialTable(); renderInvoice();
     }
 
-    function deleteMaterialItem(id) { materialItems = materialItems.filter((m) => m.id !== id); saveMaterials(); renderMaterialTable(); renderInvoice(); }
+    function deleteMaterialItem(id) {
+      if (editingMaterialId === id) cancelMaterialEdit();
+      materialItems = materialItems.filter((m) => m.id !== id);
+      saveMaterials(); renderMaterialTable(); renderInvoice();
+    }
 
     function loadSampleMaterials() {
       const client = document.getElementById("invClientSelect").value || "";
@@ -845,7 +902,7 @@
       document.getElementById("matCountLabel").textContent = list.length + "件";
       if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; }
       const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja"));
-      tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></td></tr>').join("");
+      tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join("");
     }
 
     function loadSampleData() {
@@ -1162,7 +1219,7 @@
       persistSettingsOnly(); refreshDailyClientSelect(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); closeSettingsModal(); renderInvoice(); showToast("設定を保存しました");
     }
     function exportBackupJson() { const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), settings, records, materialItems }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "aikata-san-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url); }
-    function renderAll() { renderKPIs(); renderCalendar(); renderSuggestions(); refreshDailyClientSelect(); renderDailyTable(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); renderDashboard(); }
+    function renderAll() { renderKPIs(); renderCalendar(); renderSuggestions(); refreshDailyClientSelect(); renderDailyTable(); refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); updateMaterialEditUi(); renderMaterialTable(); renderInvoice(); renderDashboard(); }
     window.addEventListener("resize", fitA4PreviewScale);
     loadState(); renderAll();
   </script>
