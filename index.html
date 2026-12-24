@@ -141,7 +141,6 @@
     .a4-sheet.frame-double { border: 3px double #162a4a; }
     .a4-sheet.frame-wafuu { border: 2px solid #2b2623; outline: 1px solid #a67c52; outline-offset: -5px; }
 
-    /* ===== PDF風 中央表題ヘッダー＆右端寄せ自社情報 ===== */
     .doc-title-center { text-align: center; font-size: 23pt; font-weight: 800; letter-spacing: 0.32em; color: #162a4a; margin: 0 0 8px 0; padding-bottom: 4px; border-bottom: 2.5px solid #162a4a; }
     .doc-header-pdf { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 12px; }
     .doc-left-pdf { flex: 1 1 48%; }
@@ -159,7 +158,6 @@
     .doc-stamp-overlay { position: absolute; right: 2px; top: 28px; z-index: 1; pointer-events: none; }
     .doc-stamp-img { object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
 
-    /* 別紙ヘッダー */
     .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #162a4a; padding-bottom: 6px; margin-bottom: 7px; gap: 10px; }
     .doc-title { font-size: 17pt; font-weight: 800; letter-spacing: 0.14em; color: #162a4a; margin: 0 0 4px 0; }
     .doc-client { font-size: 12.5pt; font-weight: 800; border-bottom: 2px solid #1e293b; padding-bottom: 2px; display: inline-block; min-width: 210px; }
@@ -237,7 +235,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.7・現場名2行表示</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.9・21〜20日集計連動</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -262,15 +260,15 @@
 
   <main class="main-container">
     <div class="kpi-grid" id="kpiGrid">
-      <div class="kpi-box"><div class="kpi-label">今月 稼働人工</div><div class="kpi-value" id="kpiWorkDays">0.0 人工</div></div>
-      <div class="kpi-box"><div class="kpi-label">今月 労務売上（税込目安）</div><div class="kpi-value" id="kpiLabor">¥0</div></div>
-      <div class="kpi-box"><div class="kpi-label">今月 駐車場・高速代</div><div class="kpi-value" id="kpiTravel">¥0</div></div>
-      <div class="kpi-box"><div class="kpi-label">今月 材料・諸経費</div><div class="kpi-value" id="kpiMaterialMisc">¥0</div></div>
+      <div class="kpi-box"><div class="kpi-label" id="kpiLabelWorkDays">今月度 稼働人工（21〜20日）</div><div class="kpi-value" id="kpiWorkDays">0.0 人工</div></div>
+      <div class="kpi-box"><div class="kpi-label" id="kpiLabelLabor">今月度 労務売上（税込目安）</div><div class="kpi-value" id="kpiLabor">¥0</div></div>
+      <div class="kpi-box"><div class="kpi-label" id="kpiLabelTravel">今月度 駐車場・高速代</div><div class="kpi-value" id="kpiTravel">¥0</div></div>
+      <div class="kpi-box"><div class="kpi-label" id="kpiLabelMaterialMisc">今月度 材料・諸経費</div><div class="kpi-value" id="kpiMaterialMisc">¥0</div></div>
     </div>
 
     <section id="tab-daily" class="tab-panel">
       <div class="card">
-        <h2 class="card-title"><span>📅 カレンダー（21日〜20日・色＋現場名）</span><span style="font-size:12px; color:var(--text-muted);" id="selectedDateBadge">選択中：-</span></h2>
+        <h2 class="card-title"><span>📅 カレンダー（21日〜20日・月曜始まり）</span><span style="font-size:12px; color:var(--text-muted);" id="selectedDateBadge">選択中：-</span></h2>
         <div class="cal-header">
           <button type="button" class="btn" onclick="shiftCalendarMonth(-1)">◀ 前月</button>
           <div class="cal-month-wrap">
@@ -281,7 +279,7 @@
         </div>
         <div class="cal-legend" id="calLegend"></div>
         <div class="cal-grid" id="calDowRow">
-          <div class="cal-dow sun">日</div><div class="cal-dow">月</div><div class="cal-dow">火</div><div class="cal-dow">水</div><div class="cal-dow">木</div><div class="cal-dow">金</div><div class="cal-dow sat">土</div>
+          <div class="cal-dow">月</div><div class="cal-dow">火</div><div class="cal-dow">水</div><div class="cal-dow">木</div><div class="cal-dow">金</div><div class="cal-dow sat">土</div><div class="cal-dow sun">日</div>
         </div>
         <div class="cal-grid" id="calendarGrid" style="margin-top:4px;"></div>
       </div>
@@ -462,10 +460,10 @@
 
     <section id="tab-dashboard" class="tab-panel" style="display:none;">
       <div class="card">
-        <h2 class="card-title">📊 月別 売上・人工・経費集計（税込）</h2>
+        <h2 class="card-title">📊 月度別 売上・人工・経費集計（21日〜20日締め・税込）</h2>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>対象月</th><th class="num">稼働人工</th><th class="num">労務売上</th><th class="num">駐車場代</th><th class="num">高速代</th><th class="num">材料費</th><th class="num">諸経費</th><th class="num">月間合計</th></tr></thead>
+            <thead><tr><th>対象月度（期間）</th><th class="num">稼働人工</th><th class="num">労務売上</th><th class="num">駐車場代</th><th class="num">高速代</th><th class="num">材料費</th><th class="num">諸経費</th><th class="num">月間合計</th></tr></thead>
             <tbody id="monthlyTableBody"></tbody>
           </table>
         </div>
@@ -672,10 +670,10 @@
     function onStampFileSelected(e) { const file = e.target.files && e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = function (ev) { settings.stampDataUrl = String(ev.target.result || ""); persistSettingsOnly(); updateStampPreview(); renderInvoice(); showToast("角印を取り込みました"); }; reader.readAsDataURL(file); }
     function clearStampImage() { settings.stampDataUrl = ""; const fi = document.getElementById("stampFileInput"); if (fi) fi.value = ""; persistSettingsOnly(); updateStampPreview(); renderInvoice(); }
     function updateStampPreview() { const enabledEl = document.getElementById("stampEnabled"), sizeEl = document.getElementById("stampSize"), opEl = document.getElementById("stampOpacity"); if (enabledEl) settings.stampEnabled = enabledEl.checked; if (sizeEl) { settings.stampSize = Number(sizeEl.value) || 68; document.getElementById("stampSizeVal").textContent = String(settings.stampSize); } if (opEl) { settings.stampOpacity = Number(opEl.value) || 85; document.getElementById("stampOpacityVal").textContent = String(settings.stampOpacity); } const box = document.getElementById("stampPreviewBox"); if (!box) return; if (!settings.stampDataUrl) { box.innerHTML = '<span style="font-size:11px; color:var(--text-muted);">未登録</span>'; return; } const sz = Math.min(84, Math.max(36, settings.stampSize)), op = settings.stampEnabled ? (settings.stampOpacity / 100) : 0.25; box.innerHTML = '<img src="' + settings.stampDataUrl + '" alt="角印プレビュー" style="width:' + sz + 'px; height:' + sz + 'px; object-fit:contain; opacity:' + op + '; mix-blend-mode:multiply;" />'; }
-    function switchTab(tabName) { document.querySelectorAll(".nav-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName)); document.querySelectorAll(".tab-panel").forEach((panel) => panel.style.display = panel.id === "tab-" + tabName ? "block" : "none"); if (tabName === "invoice") { refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); fitA4PreviewScale(); } else if (tabName === "dashboard") { renderDashboard(); } else if (tabName === "daily") { renderCalendar(); } }
-    function shiftCalendarMonth(delta) { calViewMonth += delta; if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; } else if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; } renderCalendar(); }
+    function switchTab(tabName) { document.querySelectorAll(".nav-tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName)); document.querySelectorAll(".tab-panel").forEach((panel) => panel.style.display = panel.id === "tab-" + tabName ? "block" : "none"); if (tabName === "invoice") { refreshClientDropdown(); refreshBankDropdowns(); applyClosingPeriodForSelectedClient(false); applyClientDefaultBankToInvoice(); renderMaterialTable(); renderInvoice(); fitA4PreviewScale(); } else if (tabName === "dashboard") { renderDashboard(); } else if (tabName === "daily") { renderCalendar(); renderKPIs(); } }
+    function shiftCalendarMonth(delta) { calViewMonth += delta; if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; } else if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; } renderCalendar(); renderKPIs(); }
     function selectCalendarDay(ymd) { selectedDateStr = ymd; document.getElementById("dDate").value = ymd; renderCalendar(); document.getElementById("dailyForm").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
-    function onDailyDateInputChanged() { const val = document.getElementById("dDate").value; if (val) { selectedDateStr = val; const cycle = getCycleMonthForDate(val); calViewYear = cycle.year; calViewMonth = cycle.month; renderCalendar(); } }
+    function onDailyDateInputChanged() { const val = document.getElementById("dDate").value; if (val) { selectedDateStr = val; const cycle = getCycleMonthForDate(val); calViewYear = cycle.year; calViewMonth = cycle.month; renderCalendar(); renderKPIs(); } }
 
     function renderCalendar() {
       const titleEl = document.getElementById("calMonthTitle"), subEl = document.getElementById("calPeriodSub"), gridEl = document.getElementById("calendarGrid"), badgeEl = document.getElementById("selectedDateBadge"), legendEl = document.getElementById("calLegend");
@@ -702,8 +700,8 @@
 
       if (legendEl) legendEl.innerHTML = [...periodClients.entries()].map(([name, color]) => '<span class="cal-legend-item"><span class="cal-legend-dot" style="background:' + escapeHtml(color) + ';"></span>' + escapeHtml(name) + '</span>').join("");
 
-      const firstDay = startObj.getDay(), cells = [];
-      for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-day empty"></div>');
+      const monFirstOffset = (startObj.getDay() + 6) % 7, cells = [];
+      for (let i = 0; i < monFirstOffset; i++) cells.push('<div class="cal-day empty"></div>');
       for (let i = 0; i < totalDays; i++) {
         const cur = new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + i);
         const ymd = cur.getFullYear() + "-" + pad2(cur.getMonth() + 1) + "-" + pad2(cur.getDate());
@@ -734,7 +732,35 @@
     function groupMaterialsBySiteSorted(list) { const map = new Map(); list.forEach((m) => { const site = (m.site || "現場未指定").trim() || "現場未指定"; if (!map.has(site)) map.set(site, []); map.get(site).push(m); }); return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja")); }
     function renderMaterialTable() { const tbody = document.getElementById("materialTableBody"); if (!tbody) return; const list = getFilteredMaterialsForInvoice(); document.getElementById("matCountLabel").textContent = list.length + "件"; if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; } const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja")); tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join(""); }
     function loadSampleData() { const ymd = new Date().toISOString().slice(0, 7); records = [{ id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 0, misc: 800, memo: "" }, ...records]; saveRecords(); renderAll(); }
-    function renderKPIs() { const cur = new Date().toISOString().slice(0, 7); let days = 0, labor = 0, travel = 0, mat = 0; records.forEach((r) => { if ((r.date || "").startsWith(cur)) { const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0; days += md; labor += md * up; travel += (Number(r.parking) || 0) + (Number(r.highway) || 0); mat += (Number(r.material) || 0) + (Number(r.misc) || 0); } }); document.getElementById("kpiWorkDays").textContent = days.toFixed(1) + " 人工"; document.getElementById("kpiLabor").textContent = formatYen(labor); document.getElementById("kpiTravel").textContent = formatYen(travel); document.getElementById("kpiMaterialMisc").textContent = formatYen(mat); }
+
+    function renderKPIs() {
+      const refYm = calViewYear + "-" + pad2(calViewMonth + 1);
+      const period = computeClosingPeriod(20, refYm);
+      const mLabel = (calViewMonth + 1) + "月度";
+      let days = 0, labor = 0, travel = 0, mat = 0;
+      records.forEach((r) => {
+        if (r.date && r.date >= period.start && r.date <= period.end) {
+          const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
+          days += md;
+          labor += md * up;
+          travel += (Number(r.parking) || 0) + (Number(r.highway) || 0);
+          mat += (Number(r.material) || 0) + (Number(r.misc) || 0);
+        }
+      });
+      const lblDays = document.getElementById("kpiLabelWorkDays");
+      const lblLabor = document.getElementById("kpiLabelLabor");
+      const lblTravel = document.getElementById("kpiLabelTravel");
+      const lblMat = document.getElementById("kpiLabelMaterialMisc");
+      if (lblDays) lblDays.textContent = mLabel + " 稼働人工（21〜20日）";
+      if (lblLabor) lblLabor.textContent = mLabel + " 労務売上（税込目安）";
+      if (lblTravel) lblTravel.textContent = mLabel + " 駐車場・高速代";
+      if (lblMat) lblMat.textContent = mLabel + " 材料・諸経費";
+      document.getElementById("kpiWorkDays").textContent = days.toFixed(1) + " 人工";
+      document.getElementById("kpiLabor").textContent = formatYen(labor);
+      document.getElementById("kpiTravel").textContent = formatYen(travel);
+      document.getElementById("kpiMaterialMisc").textContent = formatYen(mat);
+    }
+
     function renderSuggestions() { const clients = [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client)].filter(Boolean))]; const sites = [...new Set([...settings.clientMaster.map((c) => c.defaultSite), ...records.map((r) => r.site), ...materialItems.map((m) => m.site)].filter(Boolean))]; document.getElementById("clientSuggestions").innerHTML = clients.map((c) => '<option value="' + escapeHtml(c) + '"></option>').join(""); document.getElementById("siteSuggestions").innerHTML = sites.map((s) => '<option value="' + escapeHtml(s) + '"></option>').join(""); }
     function renderDailyTable() { const tbody = document.getElementById("dailyTableBody"); document.getElementById("recordCountLabel").textContent = records.length + "件"; if (!records.length) { tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text-muted); padding:18px;">日報データがありません。</td></tr>'; return; } tbody.innerHTML = records.map((r) => { const md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0, p = Number(r.parking) || 0, h = Number(r.highway) || 0, m = Number(r.material) || 0, misc = Number(r.misc) || 0, cColor = getClientColor(r.client); return '<tr><td>' + escapeHtml(r.date) + '</td><td><span class="cal-legend-dot" style="display:inline-block; vertical-align:middle; margin-right:5px; background:' + escapeHtml(cColor) + ';"></span>' + escapeHtml(r.client) + '</td><td><strong>' + escapeHtml(r.site) + '</strong></td><td class="num">' + md + '</td><td class="num">' + formatYen(up) + '</td><td class="num">' + formatYen(p) + '</td><td class="num">' + formatYen(h) + '</td><td class="num">' + formatYen(m) + '</td><td class="num">' + formatYen(misc) + '</td><td class="num"><strong>' + formatYen(md * up + p + h + m + misc) + '</strong></td><td><button type="button" class="btn-danger" onclick="deleteRecord(\'' + r.id + '\')">削除</button></td></tr>'; }).join(""); }
     function getAllClients() { return [...new Set([...settings.clientMaster.map((c) => c.name), ...records.map((r) => r.client), ...Object.keys(settings.clientBankMap || {})].filter(Boolean))]; }
@@ -797,7 +823,35 @@
 
     function fitA4PreviewScale() { const pairs = [[document.getElementById("previewScaler"), document.getElementById("a4Sheet")]]; document.querySelectorAll("#materialPagesContainer .preview-outer").forEach((outer) => pairs.push([outer.querySelector(".mat-scaler"), outer.querySelector(".mat-sheet")])); pairs.forEach(([scaler, sheet]) => { if (!scaler || !sheet) return; const avail = scaler.clientWidth || window.innerWidth - 48, sheetPx = 794; if (avail < sheetPx) { const scale = Math.max(0.35, avail / sheetPx); sheet.style.transform = "scale(" + scale + ")"; sheet.style.marginBottom = "-" + ((1 - scale) * sheet.scrollHeight) + "px"; } else { sheet.style.transform = "none"; sheet.style.marginBottom = "0px"; } }); }
     function printInvoiceSheet() { const sheets = [...document.querySelectorAll(".a4-sheet")].map((el) => ({ el, t: el.style.transform, m: el.style.marginBottom, mh: el.style.minHeight })); sheets.forEach((s) => { s.el.style.transform = "none"; s.el.style.marginBottom = "0px"; s.el.style.minHeight = "0px"; }); window.print(); setTimeout(() => { sheets.forEach((s) => { s.el.style.transform = s.t; s.el.style.marginBottom = s.m; s.el.style.minHeight = s.mh; }); }, 400); }
-    function renderDashboard() { const monthMap = new Map(); records.forEach((r) => { const ym = (r.date || "").slice(0, 7) || "不明"; if (!monthMap.has(ym)) monthMap.set(ym, { ym, days: 0, labor: 0, parking: 0, highway: 0, material: 0, misc: 0 }); const m = monthMap.get(ym), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0; m.days += md; m.labor += md * up; m.parking += Number(r.parking) || 0; m.highway += Number(r.highway) || 0; m.material += Number(r.material) || 0; m.misc += Number(r.misc) || 0; }); const rows = [...monthMap.values()].sort((a, b) => b.ym.localeCompare(a.ym)); document.getElementById("monthlyTableBody").innerHTML = rows.length ? rows.map((m) => '<tr><td><strong>' + escapeHtml(m.ym) + '</strong></td><td class="num">' + m.days.toFixed(1) + '</td><td class="num">' + formatYen(m.labor) + '</td><td class="num">' + formatYen(m.parking) + '</td><td class="num">' + formatYen(m.highway) + '</td><td class="num">' + formatYen(m.material) + '</td><td class="num">' + formatYen(m.misc) + '</td><td class="num"><strong>' + formatYen(m.labor + m.parking + m.highway + m.material + m.misc) + '</strong></td></tr>').join("") : '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:16px;">集計データがありません。</td></tr>'; }
+
+    function renderDashboard() {
+      const monthMap = new Map();
+      records.forEach((r) => {
+        if (!r.date || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return;
+        const cycle = getCycleMonthForDate(r.date);
+        const ym = cycle.year + "-" + pad2(cycle.month + 1);
+        if (!monthMap.has(ym)) {
+          const period = computeClosingPeriod(20, ym);
+          monthMap.set(ym, {
+            ym,
+            label: cycle.year + "年" + (cycle.month + 1) + "月度",
+            periodText: period.start.replace(/-/g, "/") + "〜" + period.end.replace(/-/g, "/"),
+            days: 0, labor: 0, parking: 0, highway: 0, material: 0, misc: 0
+          });
+        }
+        const m = monthMap.get(ym), md = Number(r.manDays) || 0, up = Number(r.unitPrice) || 0;
+        m.days += md;
+        m.labor += md * up;
+        m.parking += Number(r.parking) || 0;
+        m.highway += Number(r.highway) || 0;
+        m.material += Number(r.material) || 0;
+        m.misc += Number(r.misc) || 0;
+      });
+      const rows = [...monthMap.values()].sort((a, b) => b.ym.localeCompare(a.ym));
+      document.getElementById("monthlyTableBody").innerHTML = rows.length ? rows.map((m) =>
+        '<tr><td><strong>' + escapeHtml(m.label) + '</strong><div style="font-size:11px; color:var(--text-muted);">' + escapeHtml(m.periodText) + '</div></td><td class="num">' + m.days.toFixed(1) + '</td><td class="num">' + formatYen(m.labor) + '</td><td class="num">' + formatYen(m.parking) + '</td><td class="num">' + formatYen(m.highway) + '</td><td class="num">' + formatYen(m.material) + '</td><td class="num">' + formatYen(m.misc) + '</td><td class="num"><strong>' + formatYen(m.labor + m.parking + m.highway + m.material + m.misc) + '</strong></td></tr>'
+      ).join("") : '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:16px;">集計データがありません。</td></tr>';
+    }
 
     function renderColorPresets() { const box = document.getElementById("cmColorPresets"); if (!box) return; box.innerHTML = COLOR_PALETTE.map((hex) => '<button type="button" class="color-chip" style="background:' + hex + ';" aria-label="' + hex + '" onclick="document.getElementById(\'cmColor\').value=\'' + hex + '\'"></button>').join(""); }
     function updateClientEditUi() { const banner = document.getElementById("clientEditBanner"), submitBtn = document.getElementById("cmSubmitBtn"), cancelBtn = document.getElementById("cmCancelBtn"); if (editingClientOriginalName) { banner.style.display = "block"; banner.textContent = "編集中：" + editingClientOriginalName; submitBtn.textContent = "✓ 編集内容を保存"; cancelBtn.style.display = "inline-flex"; } else { banner.style.display = "none"; submitBtn.textContent = "＋ 取引先を登録・更新"; cancelBtn.style.display = "none"; } }
