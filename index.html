@@ -235,7 +235,7 @@
       <div class="brand-box">
         <div class="brand-badge">相</div>
         <div class="brand-title-wrap">
-          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.9・21〜20日集計連動</span></div>
+          <div class="brand-title"><span>相方さん</span><span class="brand-pill">v31.10・別紙期間連動</span></div>
           <div class="brand-sub">自己完結型 日報・経費・締日請求管理</div>
         </div>
       </div>
@@ -725,12 +725,63 @@
     function updateMaterialEditUi() { const banner = document.getElementById("matEditBanner"), submitBtn = document.getElementById("matSubmitBtn"), cancelBtn = document.getElementById("matCancelBtn"); if (!banner || !submitBtn || !cancelBtn) return; if (editingMaterialId) { const cur = materialItems.find((m) => m.id === editingMaterialId); banner.style.display = "block"; banner.textContent = "編集中：" + (cur ? cur.name : "材料明細"); submitBtn.textContent = "✓ 材料を更新"; cancelBtn.style.display = "inline-flex"; } else { banner.style.display = "none"; submitBtn.textContent = "＋ 材料を追加"; cancelBtn.style.display = "none"; } }
     function editMaterialItem(id) { const item = materialItems.find((m) => m.id === id); if (!item) return; editingMaterialId = item.id; document.getElementById("mName").value = item.name || ""; document.getElementById("mSite").value = item.site || ""; document.getElementById("mNote").value = item.note || ""; document.getElementById("mUnitPrice").value = Number(item.unitPrice) || 0; document.getElementById("mQty").value = Number(item.qty) || 0; document.getElementById("mUnit").value = item.unit || "個"; updateMaterialEditUi(); document.getElementById("materialForm").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     function cancelMaterialEdit() { editingMaterialId = ""; document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = ""; updateMaterialEditUi(); }
-    function addOrUpdateMaterialItem(e) { e.preventDefault(); const client = document.getElementById("invClientSelect").value || ""; const payload = { client, name: document.getElementById("mName").value.trim(), site: (document.getElementById("mSite").value || "").trim() || "現場未指定", unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0, qty: parseFloat(document.getElementById("mQty").value) || 0, unit: document.getElementById("mUnit").value.trim() || "個", note: document.getElementById("mNote").value.trim() }; if (editingMaterialId) { const idx = materialItems.findIndex((m) => m.id === editingMaterialId); if (idx >= 0) { materialItems[idx] = { ...materialItems[idx], ...payload }; showToast("材料明細を更新しました"); } editingMaterialId = ""; } else { materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload }); showToast("材料明細を追加しました"); } saveMaterials(); updateMaterialEditUi(); document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = ""; renderMaterialTable(); renderInvoice(); }
+    function addOrUpdateMaterialItem(e) {
+      e.preventDefault();
+      const client = document.getElementById("invClientSelect").value || "";
+      const start = document.getElementById("invStartDate").value || "";
+      const end = document.getElementById("invEndDate").value || "";
+      const refDate = end || start || new Date().toISOString().slice(0, 10);
+      const payload = {
+        client,
+        date: refDate,
+        periodStart: start,
+        periodEnd: end,
+        name: document.getElementById("mName").value.trim(),
+        site: (document.getElementById("mSite").value || "").trim() || "現場未指定",
+        unitPrice: parseFloat(document.getElementById("mUnitPrice").value) || 0,
+        qty: parseFloat(document.getElementById("mQty").value) || 0,
+        unit: document.getElementById("mUnit").value.trim() || "個",
+        note: document.getElementById("mNote").value.trim()
+      };
+      if (editingMaterialId) {
+        const idx = materialItems.findIndex((m) => m.id === editingMaterialId);
+        if (idx >= 0) { materialItems[idx] = { ...materialItems[idx], ...payload }; showToast("材料明細を更新しました"); }
+        editingMaterialId = "";
+      } else {
+        materialItems.unshift({ id: "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ...payload });
+        showToast("材料明細を追加しました");
+      }
+      saveMaterials(); updateMaterialEditUi();
+      document.getElementById("mName").value = ""; document.getElementById("mUnitPrice").value = "0"; document.getElementById("mQty").value = "1"; document.getElementById("mNote").value = "";
+      renderMaterialTable(); renderInvoice();
+    }
     function deleteMaterialItem(id) { if (editingMaterialId === id) cancelMaterialEdit(); materialItems = materialItems.filter((m) => m.id !== id); saveMaterials(); renderMaterialTable(); renderInvoice(); }
-    function loadSampleMaterials() { const client = document.getElementById("invClientSelect").value || ""; materialItems = [{ id: "m1", client, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" }, { id: "m2", client, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" }, ...materialItems]; saveMaterials(); renderMaterialTable(); renderInvoice(); }
-    function getFilteredMaterialsForInvoice() { const client = document.getElementById("invClientSelect").value; return materialItems.filter((m) => !client || !m.client || m.client === client); }
+    function loadSampleMaterials() {
+      const client = document.getElementById("invClientSelect").value || "";
+      const start = document.getElementById("invStartDate").value || "";
+      const end = document.getElementById("invEndDate").value || new Date().toISOString().slice(0, 10);
+      materialItems = [
+        { id: "m1", client, date: end, periodStart: start, periodEnd: end, site: "プラネスーペリアグラン大津瀬田", name: "バイオラン 養生テープ 緑", unitPrice: 350, qty: 12, unit: "個", note: "" },
+        { id: "m2", client, date: end, periodStart: start, periodEnd: end, site: "プラネスーペリアグラン大津瀬田", name: "ガラ袋 #70", unitPrice: 60, qty: 75, unit: "枚", note: "" },
+        ...materialItems
+      ];
+      saveMaterials(); renderMaterialTable(); renderInvoice();
+    }
+    function getFilteredMaterialsForInvoice() {
+      const client = document.getElementById("invClientSelect").value;
+      const start = document.getElementById("invStartDate").value;
+      const end = document.getElementById("invEndDate").value;
+      return materialItems.filter((m) => {
+        if (client && m.client && m.client !== client) return false;
+        const d = m.date || m.periodEnd || m.periodStart || "";
+        if (!d) return true;
+        if (start && d < start) return false;
+        if (end && d > end) return false;
+        return true;
+      });
+    }
     function groupMaterialsBySiteSorted(list) { const map = new Map(); list.forEach((m) => { const site = (m.site || "現場未指定").trim() || "現場未指定"; if (!map.has(site)) map.set(site, []); map.get(site).push(m); }); return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja")); }
-    function renderMaterialTable() { const tbody = document.getElementById("materialTableBody"); if (!tbody) return; const list = getFilteredMaterialsForInvoice(); document.getElementById("matCountLabel").textContent = list.length + "件"; if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">材料明細の登録はありません。</td></tr>'; return; } const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja")); tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join(""); }
+    function renderMaterialTable() { const tbody = document.getElementById("materialTableBody"); if (!tbody) return; const list = getFilteredMaterialsForInvoice(); document.getElementById("matCountLabel").textContent = list.length + "件"; if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">この締め期間の材料明細はありません。</td></tr>'; return; } const sorted = [...list].sort((a, b) => (a.site || "現場未指定").localeCompare(b.site || "現場未指定", "ja")); tbody.innerHTML = sorted.map((m) => '<tr><td>' + escapeHtml(m.site || "現場未指定") + '</td><td><strong>' + escapeHtml(m.name) + '</strong></td><td class="num">' + formatYen(m.unitPrice) + '</td><td class="num">' + m.qty + '</td><td>' + escapeHtml(m.unit) + '</td><td class="num"><strong>' + formatYen((Number(m.unitPrice) || 0) * (Number(m.qty) || 0)) + '</strong></td><td><div class="action-cell"><button type="button" class="btn-edit" onclick="editMaterialItem(\'' + m.id + '\')">編集</button><button type="button" class="btn-danger" onclick="deleteMaterialItem(\'' + m.id + '\')">削除</button></div></td></tr>').join(""); }
     function loadSampleData() { const ymd = new Date().toISOString().slice(0, 7); records = [{ id: "s1", date: ymd + "-02", client: "〇〇建設株式会社", site: "堺市A邸新築工事", workType: "木工事", manDays: 1.0, unitPrice: 22000, parking: 1200, highway: 1480, material: 0, misc: 800, memo: "" }, ...records]; saveRecords(); renderAll(); }
 
     function renderKPIs() {
@@ -768,7 +819,7 @@
     function refreshBankDropdowns() { const opts = ['<option value="">（口座を指定しない・手入力備考のみ）</option>'].concat(settings.bankAccounts.map((b) => '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.label ? b.label + "（" + b.bankName + " " + b.bankBranch + "）" : b.bankName + " " + b.bankBranch + " " + b.accountType + " " + b.accountNumber) + '</option>')).join(""); ["invBankSelect", "cmBankSelect"].forEach((id) => { const el = document.getElementById(id); if (!el) return; const prev = el.value; el.innerHTML = opts; if (prev && settings.bankAccounts.some((b) => b.id === prev)) el.value = prev; }); }
     function syncSubjectWithPeriod(force) { const subjEl = document.getElementById("invSubject"); if (!subjEl) return; if (!force && subjectManuallyEdited) return; const start = document.getElementById("invStartDate").value, end = document.getElementById("invEndDate").value; subjEl.value = (start || end) ? ((start || "") + "〜" + (end || "")) : "工事請負代金"; subjectManuallyEdited = false; }
     function onSubjectManualInput() { subjectManuallyEdited = true; renderInvoice(); }
-    function onManualPeriodChanged() { if (!subjectManuallyEdited) syncSubjectWithPeriod(false); renderInvoice(); }
+    function onManualPeriodChanged() { if (!subjectManuallyEdited) syncSubjectWithPeriod(false); renderMaterialTable(); renderInvoice(); }
     function applyClosingPeriodForSelectedClient(forceSubjectSync = true) { const client = document.getElementById("invClientSelect").value, refMonth = document.getElementById("invRefMonth").value || new Date().toISOString().slice(0, 7); const master = settings.clientMaster.find((c) => c.name === client), period = computeClosingPeriod(master ? master.closingDay : 31, refMonth); document.getElementById("invStartDate").value = period.start; document.getElementById("invEndDate").value = period.end; if (forceSubjectSync) subjectManuallyEdited = false; syncSubjectWithPeriod(forceSubjectSync); renderMaterialTable(); renderInvoice(); if (forceSubjectSync) showToast("締め日期間＆件名を反映しました"); }
     function applyClientDefaultBankToInvoice() { const client = document.getElementById("invClientSelect").value, master = client ? settings.clientMaster.find((c) => c.name === client) : null; const mapCfg = client ? settings.clientBankMap[client] : null, targetBankId = (master && master.bankId) || (mapCfg && mapCfg.bankId) || settings.defaultBankId || ""; document.getElementById("invBankSelect").value = targetBankId; const bankObj = resolveActiveBankForClient(client); const noteLine = (master && master.note) || (client && settings.clientBankMap[client] && settings.clientBankMap[client].note) || ""; document.getElementById("invRemarks").value = buildRemarksTemplate(master, bankObj, noteLine); }
     function onInvoiceClientChanged() { subjectManuallyEdited = false; applyClosingPeriodForSelectedClient(true); applyClientDefaultBankToInvoice(); renderInvoice(); }
